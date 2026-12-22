@@ -1,0 +1,5 @@
+{
+  "name": "Polaris Player",
+  "description": "Polaris Player web application migrated from static frontend assets.",
+  "requestFramePermissions": []
+}
