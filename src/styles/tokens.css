@@ -1,0 +1,226 @@
+/* Meridian Design Tokens
+ * Synthesized from extracted reference tokens (colors, obsidian surfaces,
+ * Liquid Glass states, spacing, radii, shadows, easing curves, motion).
+ */
+
+:root {
+  /* ===== Brand & Semantic Colors (Gold strictly reserved for VIP/membership) ===== */
+  --mdn-gold: #D4AF37;
+  --mdn-gold-light: #F1D78A;
+  --mdn-gold-dark: #8A6E24;
+  --mdn-gold-glow: rgba(212, 175, 55, 0.28);
+  --mdn-gold-soft: rgba(212, 175, 55, 0.12);
+  --mdn-ambient-rgb: 64, 54, 42;
+
+  --mdn-play: #32D74B;
+  --mdn-blue: #0A84FF;
+  --mdn-green: #30D158;
+  --mdn-purple: #BF5AF2;
+  --mdn-orange: #FF9F0A;
+  --mdn-red: #FF453A;
+  --mdn-danger: #FF3B30;
+
+  /* ===== Obsidian Neutral Surfaces ===== */
+  --mdn-bg: #000000;
+  --mdn-bg-base: #050505;
+  --mdn-ink-0: #050405;
+  --mdn-ink-1: #0C0A0B;
+  --mdn-ink-2: #141213;
+  --mdn-surface-1: #111111;
+  --mdn-surface-2: #1A1A1A;
+  --mdn-surface-3: #1C1C1E;
+  --mdn-surface-4: #242428;
+
+  /* ===== Text & Contrast ===== */
+  --mdn-text: rgba(255, 255, 255, 0.95);
+  --mdn-text-alt: #F5F5F7;
+  --mdn-text-sub: rgba(255, 255, 255, 0.68);
+  --mdn-text-mute: rgba(235, 235, 245, 0.58);
+  --mdn-text-faint: rgba(235, 235, 245, 0.42);
+  --mdn-text-inverse: #1A1A1A;
+  --mdn-white: #FFFFFF;
+
+  /* ===== Hairlines & Specular Borders ===== */
+  --mdn-border-hairline: rgba(255, 255, 255, 0.06);
+  --mdn-border-1: rgba(255, 255, 255, 0.08);
+  --mdn-border-2: rgba(255, 255, 255, 0.10);
+  --mdn-border-3: rgba(255, 255, 255, 0.12);
+  --mdn-border-4: rgba(255, 255, 255, 0.22);
+  --mdn-highlight-top: rgba(255, 255, 255, 0.18);
+  --mdn-hairline-inner: rgba(255, 255, 255, 0.045);
+
+  /* ===== Liquid Glass System ===== */
+  --mdn-glass-bg: rgba(18, 18, 20, 0.56);
+  --mdn-glass-bg-rest: rgba(0, 0, 0, 0.28);
+  --mdn-glass-bg-bright: rgba(0, 0, 0, 0.52);
+  --mdn-glass-bg-strong: rgba(18, 17, 20, 0.80);
+  --mdn-glass-bg-stage: rgba(11, 11, 13, 0.90);
+  --mdn-glass-border: rgba(255, 255, 255, 0.12);
+  --mdn-glass-border-soft: rgba(255, 255, 255, 0.08);
+  --mdn-glass-filter-rest: blur(20px) saturate(110%);
+  --mdn-glass-filter-panel: blur(26px) saturate(155%);
+  --mdn-glass-filter-frost: blur(28px) saturate(170%);
+  --mdn-glass-hi-bg: rgba(255, 255, 255, 0.96);
+  --mdn-glass-hi-ink: #1A1A1A;
+  --mdn-glass-dim-bg: rgba(255, 255, 255, 0.12);
+  --mdn-glass-dim-ring: inset 0 0 0 1px rgba(255, 255, 255, 0.34);
+
+  /* ===== Typography ===== */
+  --mdn-font-display: "Plus Jakarta Sans", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+  --mdn-font-cinema: "Noto Serif SC", "Songti SC", "STSong", Georgia, serif;
+  --mdn-font-body: "DM Sans", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+  --mdn-font-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+
+  --mdn-text-label: 11px;
+  --mdn-text-small: 12px;
+  --mdn-text-body: 13.5px;
+  --mdn-text-base: 14.5px;
+  --mdn-text-button: 14px;
+  --mdn-text-subtitle: 16px;
+  --mdn-text-title: 20px;
+  --mdn-text-headline: 24px;
+  --mdn-text-display: 32px;
+  --mdn-text-hero: clamp(2.25rem, 4.4vw, 3.65rem);
+
+  --mdn-leading-tight: 1.15;
+  --mdn-leading-snug: 1.3;
+  --mdn-leading-normal: 1.45;
+  --mdn-leading-relaxed: 1.6;
+
+  /* ===== Spacing (2px/4px Grid) ===== */
+  --mdn-space-1: 2px;
+  --mdn-space-2: 4px;
+  --mdn-space-3: 6px;
+  --mdn-space-4: 8px;
+  --mdn-space-5: 10px;
+  --mdn-space-6: 12px;
+  --mdn-space-7: 14px;
+  --mdn-space-8: 16px;
+  --mdn-space-9: 20px;
+  --mdn-space-10: 24px;
+  --mdn-space-11: 32px;
+  --mdn-space-12: 40px;
+
+  /* ===== Radii (tighter native client geometry) ===== */
+  --mdn-radius-xs: 4px;
+  --mdn-radius-sm: 6px;
+  --mdn-radius-md: 10px;
+  --mdn-radius-lg: 12px;
+  --mdn-radius-xl: 14px;
+  --mdn-radius-2xl: 18px;
+  --mdn-radius-card: 20px;
+  --mdn-radius-pill: 999px;
+
+  /* ===== Elevation Shadows (grounded, crisp, non-puffy) ===== */
+  --mdn-shadow-elev: 0 8px 20px rgba(0, 0, 0, 0.36);
+  --mdn-shadow-popover: 0 6px 20px rgba(0, 0, 0, 0.36);
+  --mdn-shadow-modal: 0 18px 48px rgba(0, 0, 0, 0.56);
+  --mdn-shadow-panel: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 18px 44px rgba(0, 0, 0, 0.44);
+  --mdn-shadow-nav-inset: inset 0 1px 0 rgba(255, 255, 255, 0.16);
+  --mdn-shadow-pill: 0 2px 8px rgba(0, 0, 0, 0.22);
+
+  /* ===== Motion & Easing ===== */
+  --mdn-ease-ios: cubic-bezier(0.25, 1, 0.5, 1);
+  --mdn-ease-spring: cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  --mdn-ease-elastic: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --mdn-ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --mdn-ease-sheet: cubic-bezier(0.32, 0.72, 0, 1);
+  --mdn-ease-press: cubic-bezier(0.2, 0, 0, 1);
+
+  --mdn-dur-fast: 150ms;
+  --mdn-dur-base: 200ms;
+  --mdn-dur-slow: 300ms;
+  --mdn-dur-slower: 500ms;
+
+  /* ===== Layout Constants ===== */
+  --mdn-unit: clamp(0.78px, calc(100vw / 1280), 1px);
+  --mdn-sidebar-w: 260px;
+  --mdn-pad-x: clamp(20px, 4vw, 56px);
+  --mdn-card-w: clamp(280px, 22vw, 380px);
+  --mdn-header-h: 68px;
+
+  /* ===== Layering ===== */
+  --mdn-z-base: 0;
+  --mdn-z-raised: 10;
+  --mdn-z-nav: 50;
+  --mdn-z-popover: 100;
+  --mdn-z-overlay: 1000;
+  --mdn-z-player: 9000;
+  --mdn-z-toast: 9999;
+}
+
+/* ===== Keyframes ===== */
+@keyframes mdn-ken-burns {
+  0% {
+    transform: scale(1.04) translate3d(0%, 0%, 0);
+  }
+  100% {
+    transform: scale(1.11) translate3d(-1.5%, -1%, 0);
+  }
+}
+
+@keyframes mdn-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes mdn-sheet-in {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes mdn-bg-crossfade {
+  from {
+    opacity: 0;
+    transform: scale(1.03);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1.04);
+  }
+}
+
+@keyframes mdn-shimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -100% 0;
+  }
+}
+
+@keyframes mdn-danmaku-glide {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-140vw);
+  }
+}
+
+/* Reduced Motion Respect */
+@media (prefers-reduced-motion: reduce) {
+  .mdn-ken-burns,
+  .mdn-bg-crossfade,
+  .mdn-sheet-in,
+  .mdn-fade-in,
+  .mdn-danmaku-item {
+    animation: none !important;
+  }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

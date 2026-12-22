@@ -1,0 +1,67 @@
+/* Lucian UX/UI Prompt #228 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#228 */
+
+.u228-grid {
+  --o: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+@media (min-width: 1024px) {
+  .u228-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.u228-c {
+  position: relative;
+  border-radius: 22px;
+  padding: 1.5px;
+  background:
+    radial-gradient(
+      210px circle at var(--cx, -500px) var(--cy, -500px),
+      rgba(241, 215, 138, calc(var(--o) * 0.95)),
+      rgba(212, 175, 55, calc(var(--o) * 0.48)) 38%,
+      rgba(10, 132, 255, calc(var(--o) * 0.25)) 60%,
+      transparent 76%
+    ),
+    rgba(255, 255, 255, 0.11);
+  transition: transform 0.28s var(--ux-spring);
+}
+
+.u228-c[data-active="true"] {
+  background:
+    radial-gradient(
+      210px circle at var(--cx, -500px) var(--cy, -500px),
+      rgba(241, 215, 138, calc(var(--o) * 1)),
+      rgba(212, 175, 55, 0.72) 55%,
+      rgba(212, 175, 55, 0.45) 100%
+    );
+  box-shadow: 0 14px 36px rgba(212, 175, 55, 0.18);
+}
+
+.u228-in {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 20.5px;
+  overflow: hidden;
+  background: #101014;
+  text-align: left;
+  border: 0;
+  padding: 0;
+  display: block;
+}
+
+.u228-in::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 6;
+  background: radial-gradient(
+    240px circle at var(--cx, -500px) var(--cy, -500px),
+    rgba(241, 215, 138, calc(var(--o) * 0.16)),
+    transparent 62%
+  );
+}

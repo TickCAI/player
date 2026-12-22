@@ -1,0 +1,157 @@
+/* Lucian UX/UI Prompt #092 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#092 */
+
+.u092-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 40px 20px;
+  border-radius: 24px;
+  background: var(--ux-surface);
+  box-shadow: 0 0 0 1px var(--ux-line), 0 24px 48px -32px var(--ux-shadow-strong);
+}
+
+.u092-art {
+  width: 150px;
+  height: 92px;
+}
+
+.u092-art svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.u092-shelf {
+  stroke: var(--ux-line-2);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-dasharray: 2 9;
+}
+
+.u092-lens {
+  animation: u092-scan 3.6s ease-in-out infinite;
+}
+
+@keyframes u092-scan {
+  0%, 100% { transform: translate(0, 0) rotate(0); }
+  25% { transform: translate(46px, 10px) rotate(8deg); }
+  50% { transform: translate(78px, -4px) rotate(-4deg); }
+  75% { transform: translate(30px, -8px) rotate(-10deg); }
+}
+
+.u092-lens circle {
+  fill: color-mix(in srgb, var(--ux-accent) 16%, transparent);
+  stroke: var(--ux-ink);
+  stroke-width: 4.5;
+}
+
+.u092-lens path {
+  stroke: var(--ux-ink);
+  stroke-width: 6.5;
+  stroke-linecap: round;
+}
+
+.u092-lens .gl {
+  fill: none;
+  stroke: #fff;
+  stroke-opacity: 0.72;
+  stroke-width: 2.8;
+}
+
+.u092-nt {
+  margin: 12px 0 0;
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  color: var(--ux-ink);
+}
+
+.u092-ns {
+  margin: 6px 0 0;
+  font-size: 13px;
+  color: var(--ux-ink-3);
+}
+
+.u092-sgs {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+  max-width: 360px;
+  margin-top: 18px;
+}
+
+.u092-sg {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  height: 46px;
+  padding: 0 14px 0 8px;
+  border: 0;
+  border-radius: 14px;
+  background: var(--ux-surface-2);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ux-ink-2);
+  text-align: left;
+  animation: u092-up 0.45s var(--ux-spring) backwards;
+  animation-delay: calc(var(--i, 0) * 80ms + 0.08s);
+  transition: background-color 0.2s, transform 0.3s var(--ux-spring), color 0.2s;
+}
+
+@keyframes u092-up {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.96);
+  }
+}
+
+.u092-sg:hover {
+  background: var(--ux-surface-3);
+  color: var(--ux-ink);
+}
+
+.u092-sg:active {
+  transform: scale(0.97);
+}
+
+.u092-sg s {
+  height: 28px;
+  padding: 0 11px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.08);
+  box-shadow: inset 0 0 0 1px var(--ux-line-2);
+  text-decoration: line-through;
+  text-decoration-color: var(--ux-danger);
+  font-size: 12px;
+  font-weight: 650;
+  color: var(--ux-ink);
+}
+
+.u092-sg span {
+  flex: 1;
+}
+
+.u092-sg b {
+  color: var(--ux-accent);
+  font-variant-numeric: tabular-nums;
+}
+
+.u092-sg svg {
+  width: 15px;
+  height: 15px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform 0.3s var(--ux-spring);
+}
+
+.u092-sg:hover svg {
+  transform: translateX(3px);
+}

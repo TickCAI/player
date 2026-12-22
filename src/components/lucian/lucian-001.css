@@ -1,0 +1,221 @@
+/* Lucian UX/UI Prompt #001 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#001 */
+
+.u001 {
+  --g1: rgba(255, 255, 255, 0.22);
+  --g2: rgba(255, 255, 255, 0.04);
+  --g3: rgba(255, 255, 255, 0.12);
+  --hi: rgba(255, 255, 255, 0.52);
+  --rim: rgba(255, 255, 255, 0.18);
+  --drop: rgba(0, 0, 0, 0.72);
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  isolation: isolate;
+}
+
+.u001-mag {
+  transition: translate 0.8s var(--ux-spring);
+}
+
+.u001-btn {
+  position: relative;
+  display: block;
+  min-width: var(--u001-w, 152px);
+  width: var(--u001-w, 152px);
+  height: var(--u001-h, 42px);
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  overflow: hidden;
+  isolation: isolate;
+  color: var(--ux-ink);
+  background: linear-gradient(150deg, var(--g1), var(--g2) 55%, var(--g3));
+  -webkit-backdrop-filter: blur(18px) saturate(180%);
+  backdrop-filter: blur(18px) saturate(180%);
+  box-shadow: inset 0 1.5px 0 var(--hi), inset 0 -10px 18px -12px var(--hi), inset 0 0 0 1px var(--rim), 0 14px 28px -14px var(--drop), 0 3px 8px -4px var(--drop);
+  transition: width 0.7s var(--ux-ease), transform 0.55s var(--ux-spring), box-shadow 0.6s var(--ux-ease);
+}
+
+.u001-btn::before {
+  content: "";
+  position: absolute;
+  left: 9%;
+  right: 9%;
+  top: 7%;
+  height: 42%;
+  border-radius: 999px;
+  pointer-events: none;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.34), rgba(255, 255, 255, 0));
+}
+
+.u001-btn::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.4s var(--ux-ease);
+  background: radial-gradient(110px 56px at var(--mx, 50%) var(--my, 0%), rgba(255, 255, 255, 0.35), transparent 70%);
+}
+
+.u001-btn:hover::after {
+  opacity: 1;
+}
+
+.u001-btn:active {
+  transform: scale(1.03, 0.92);
+}
+
+.u001-btn:focus-visible {
+  outline: 2px solid var(--ux-accent);
+  outline-offset: 4px;
+}
+
+.u001-sheen {
+  position: absolute;
+  top: -40%;
+  bottom: -40%;
+  left: 0;
+  width: 38%;
+  pointer-events: none;
+  background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.42) 50%, transparent);
+  transform: translateX(-150%) skewX(-12deg);
+  transition: transform 1.1s var(--ux-ease);
+}
+
+.u001-btn:hover .u001-sheen {
+  transform: translateX(300%) skewX(-12deg);
+}
+
+.u001-txt,
+.u001-done {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  font-size: 13px;
+  font-weight: 650;
+  letter-spacing: -0.015em;
+  white-space: nowrap;
+  padding: 0 14px;
+  transition: opacity 0.35s var(--ux-ease), transform 0.55s var(--ux-ease), filter 0.4s var(--ux-ease);
+}
+
+.u001-done {
+  opacity: 0;
+  transform: translateY(12px);
+  filter: blur(4px);
+}
+
+.u001-done b {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--ux-mint);
+  color: #0b0c10;
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--ux-mint) 22%, transparent);
+}
+
+.u001-done svg {
+  width: 12px;
+  height: 12px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.u001-done path {
+  stroke-dasharray: 18;
+  stroke-dashoffset: 18;
+  transition: stroke-dashoffset 0.5s var(--ux-ease) 0.3s;
+}
+
+.u001-spin {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 22px;
+  height: 22px;
+  margin: -11px 0 0 -11px;
+  opacity: 0;
+  transform: scale(0.5);
+  transition: opacity 0.35s var(--ux-ease), transform 0.6s var(--ux-spring);
+}
+
+.u001-spin svg {
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  animation: u001-rot 1s linear infinite;
+}
+
+.u001-spin circle {
+  stroke-dasharray: 1 56;
+  animation: u001-arc 1.4s ease-in-out infinite;
+}
+
+@keyframes u001-rot {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes u001-arc {
+  0%, 100% { stroke-dasharray: 1 56; }
+  50% { stroke-dasharray: 38 19; }
+}
+
+.u001[data-state="load"] .u001-btn {
+  width: var(--u001-h, 42px);
+  min-width: var(--u001-h, 42px);
+  cursor: progress;
+}
+
+.u001[data-state="load"] .u001-txt {
+  opacity: 0;
+  transform: translateY(-12px);
+  filter: blur(5px);
+}
+
+.u001[data-state="load"] .u001-spin {
+  opacity: 1;
+  transform: none;
+}
+
+.u001[data-state="ok"] .u001-btn {
+  transition-timing-function: var(--ux-spring);
+  box-shadow: inset 0 1.5px 0 var(--hi), inset 0 0 0 1px var(--rim), 0 14px 28px -14px var(--drop), 0 0 36px -8px color-mix(in srgb, var(--ux-mint) 65%, transparent);
+}
+
+.u001[data-state="ok"] .u001-txt {
+  opacity: 0;
+  transform: translateY(-12px);
+  filter: blur(5px);
+}
+
+.u001[data-state="ok"] .u001-done {
+  opacity: 1;
+  transform: none;
+  filter: none;
+}
+
+.u001[data-state="ok"] .u001-done path {
+  stroke-dashoffset: 0;
+}
+
+.u001-live {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

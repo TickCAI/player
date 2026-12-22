@@ -1,0 +1,220 @@
+/* Lucian UX/UI Prompt #074 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#074 */
+
+.u074-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.u074-bell {
+  position: relative;
+  width: 32px;
+  height: 32px;
+  border: 0;
+  padding: 0;
+  border-radius: 999px;
+  display: grid;
+  place-items: center;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.9);
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.u074-bell:hover,
+.u074-bell[aria-expanded="true"] {
+  background: rgba(255, 255, 255, 0.95);
+  color: #141416;
+}
+
+.u074-bell svg {
+  width: 17px;
+  height: 17px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transform-origin: 50% 15%;
+}
+
+.u074-bell.ring svg {
+  animation: u074-ring 0.9s var(--ux-ease);
+}
+
+@keyframes u074-ring {
+  10% { transform: rotate(18deg); }
+  25% { transform: rotate(-16deg); }
+  40% { transform: rotate(12deg); }
+  55% { transform: rotate(-8deg); }
+  70% { transform: rotate(4deg); }
+}
+
+.u074-badge {
+  position: absolute;
+  right: -2px;
+  top: -2px;
+  min-width: 16px;
+  height: 16px;
+  padding: 0 4px;
+  border-radius: 999px;
+  background: #FF453A;
+  color: #fff;
+  font-size: 9.5px;
+  font-weight: 800;
+  line-height: 16px;
+  text-align: center;
+  box-shadow: 0 0 0 2px rgba(10, 10, 12, 0.8);
+  font-variant-numeric: tabular-nums;
+  transition: transform 0.4s var(--ux-spring);
+}
+
+.u074-badge.zero {
+  transform: scale(0);
+}
+
+.u074-pan {
+  position: absolute;
+  right: -46px;
+  top: 44px;
+  width: min(336px, calc(100vw - 24px));
+  max-height: 410px;
+  display: flex;
+  flex-direction: column;
+  border-radius: 22px;
+  background: rgba(14, 14, 18, 0.9);
+  -webkit-backdrop-filter: blur(28px) saturate(160%);
+  backdrop-filter: blur(28px) saturate(160%);
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 26px 56px -18px rgba(0, 0, 0, 0.72);
+  transform-origin: calc(100% - 62px) -8px;
+  transition: transform 0.4s var(--ux-spring), opacity 0.22s;
+  z-index: 60;
+}
+
+.u074-pan.is-closed {
+  transform: scale(0.86) translateY(-6px);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.u074-ph {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 12px 12px 8px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.u074-tab {
+  height: 28px;
+  padding: 0 11px;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  font-size: 12.5px;
+  font-weight: 650;
+  color: var(--ux-ink-3);
+  transition: background-color 0.22s, color 0.22s;
+}
+
+.u074-tab[aria-selected="true"] {
+  background: rgba(255, 255, 255, 0.95);
+  color: #141416;
+}
+
+.u074-all {
+  margin-left: auto;
+  border: 0;
+  padding: 4px 6px;
+  background: none;
+  font-size: 12px;
+  font-weight: 650;
+  color: var(--ux-accent);
+  transition: opacity 0.2s;
+}
+
+.u074-all:disabled {
+  color: var(--ux-ink-3);
+  opacity: 0.5;
+  cursor: default;
+}
+
+.u074-list {
+  flex: 1;
+  margin: 0;
+  padding: 8px;
+  list-style: none;
+  overflow-y: auto;
+  max-height: 320px;
+}
+
+.u074-row {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+  width: 100%;
+  padding: 10px 26px 10px 10px;
+  border: 0;
+  border-radius: 14px;
+  background: none;
+  text-align: left;
+  transition: background-color 0.2s;
+}
+
+.u074-row:hover {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.u074-av {
+  width: 34px;
+  height: 34px;
+  flex: none;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  font-size: 13px;
+  font-weight: 700;
+  color: #111;
+  background: linear-gradient(140deg, #F1D78A, #D4AF37);
+}
+
+.u074-tx {
+  flex: 1;
+  min-width: 0;
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: var(--ux-ink-2);
+}
+
+.u074-tx b {
+  display: block;
+  color: var(--ux-ink);
+  font-weight: 650;
+}
+
+.u074-tx small {
+  display: block;
+  margin-top: 2px;
+  font-size: 11px;
+  color: var(--ux-ink-3);
+}
+
+.u074-dot {
+  position: absolute;
+  right: 10px;
+  top: 18px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--ux-accent);
+  transition: transform 0.35s var(--ux-spring), opacity 0.25s;
+}
+
+.u074-row.read .u074-dot {
+  transform: scale(0);
+  opacity: 0;
+}
+
+.u074-row.read .u074-tx b {
+  color: var(--ux-ink-2);
+}

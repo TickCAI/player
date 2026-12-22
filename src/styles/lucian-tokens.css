@@ -1,0 +1,76 @@
+/* Lucian UX/UI Prompt theme tokens · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/
+ * Mapped to Meridian's dark obsidian & gold Liquid Glass design system.
+ */
+
+:root {
+  color-scheme: dark;
+  --ux-page: var(--mdn-bg-base, #050505);
+  --ux-surface: rgba(20, 20, 24, 0.86);
+  --ux-surface-2: rgba(32, 32, 38, 0.9);
+  --ux-surface-3: rgba(46, 46, 54, 0.92);
+  --ux-ink: var(--mdn-text, rgba(255, 255, 255, 0.95));
+  --ux-ink-2: var(--mdn-text-sub, rgba(255, 255, 255, 0.68));
+  --ux-ink-3: var(--mdn-text-mute, rgba(235, 235, 245, 0.52));
+  --ux-line: rgba(255, 255, 255, 0.1);
+  --ux-line-2: rgba(255, 255, 255, 0.18);
+  --ux-accent: var(--mdn-gold, #D4AF37);
+  --ux-accent-2: var(--mdn-blue, #0A84FF);
+  --ux-accent-soft: var(--mdn-gold-soft, rgba(212, 175, 55, 0.16));
+  --ux-accent-ink: #111111;
+  --ux-mint: var(--mdn-green, #30D158);
+  --ux-warn: var(--mdn-orange, #FF9F0A);
+  --ux-danger: var(--mdn-red, #FF453A);
+  --ux-glass: rgba(255, 255, 255, 0.08);
+  --ux-glass-line: rgba(255, 255, 255, 0.2);
+  --ux-shadow: rgba(0, 0, 0, 0.45);
+  --ux-shadow-strong: rgba(0, 0, 0, 0.72);
+  --ux-grad: linear-gradient(120deg, #D4AF37, #F1D78A 55%, #0A84FF);
+  --ux-ease: cubic-bezier(.2, .8, .2, 1);
+  --ux-spring: cubic-bezier(.34, 1.45, .64, 1);
+}
+
+.ux,
+.ux *,
+.ux *::before,
+.ux *::after {
+  box-sizing: border-box;
+}
+
+.ux {
+  font-family: inherit;
+  color: var(--ux-ink);
+  -webkit-font-smoothing: antialiased;
+  letter-spacing: -0.01em;
+  -webkit-tap-highlight-color: transparent;
+  overflow-wrap: break-word;
+}
+
+:where(.ux) :is(button, input, textarea, select) {
+  font: inherit;
+  color: inherit;
+}
+
+:where(.ux) button {
+  cursor: pointer;
+}
+
+.ux :focus-visible {
+  outline: 2px solid var(--ux-accent);
+  outline-offset: 3px;
+}
+
+.ux [hidden] {
+  display: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ux,
+  .ux *,
+  .ux *::before,
+  .ux *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
