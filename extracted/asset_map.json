@@ -1,0 +1,758 @@
+[
+ {
+  "path": "js/lib-category-browser.js",
+  "dataOff": "0xf5325b",
+  "len": 68116,
+  "outLen": 243508,
+  "file": "js/lib-category-browser.js"
+ },
+ {
+  "path": "js/polaris-census-data.js",
+  "dataOff": "0xf63c89",
+  "len": 2486,
+  "outLen": 10002,
+  "file": "js/polaris-census-data.js"
+ },
+ {
+  "path": "styles/nav-fangan1.css",
+  "dataOff": "0xf64656",
+  "len": 3710,
+  "outLen": 19834,
+  "file": "styles/nav-fangan1.css"
+ },
+ {
+  "path": "polaris-vendor/polaris-field-merge.js",
+  "dataOff": "0xf654fa",
+  "len": 2588,
+  "outLen": 9795,
+  "file": "polaris-vendor/polaris-field-merge.js"
+ },
+ {
+  "path": "js/voice-danmaku.js",
+  "dataOff": "0xf65f2a",
+  "len": 54594,
+  "outLen": 186849,
+  "file": "js/voice-danmaku.js"
+ },
+ {
+  "path": "styles/main.css",
+  "dataOff": "0xf7347c",
+  "len": 149831,
+  "outLen": 1200509,
+  "file": "styles/main.css"
+ },
+ {
+  "path": "index.html",
+  "dataOff": "0xf97dce",
+  "len": 205887,
+  "outLen": 498902,
+  "file": "index.html"
+ },
+ {
+  "path": "polaris-vendor/polaris-scrape-model.js",
+  "dataOff": "0xfca234",
+  "len": 10342,
+  "outLen": 43343,
+  "file": "polaris-vendor/polaris-scrape-model.js"
+ },
+ {
+  "path": "polaris-vendor/polaris-words.js",
+  "dataOff": "0xfccaba",
+  "len": 5884,
+  "outLen": 17396,
+  "file": "polaris-vendor/polaris-words.js"
+ },
+ {
+  "path": "styles/mid.css",
+  "dataOff": "0xfce1c5",
+  "len": 1057,
+  "outLen": 4454,
+  "file": "styles/mid.css"
+ },
+ {
+  "path": "js/agreement.js",
+  "dataOff": "0xfce5f6",
+  "len": 28877,
+  "outLen": 104168,
+  "file": "js/agreement.js"
+ },
+ {
+  "path": "js/ipc-shim.js",
+  "dataOff": "0xfd56d2",
+  "len": 27692,
+  "outLen": 91452,
+  "file": "js/ipc-shim.js"
+ },
+ {
+  "path": "styles/polaris-mark.png",
+  "dataOff": "0xfdc316",
+  "len": 312129,
+  "outLen": 315681,
+  "file": "styles/polaris-mark.png"
+ },
+ {
+  "path": "polaris-vendor/anitomyscript.bundle.min.js",
+  "dataOff": "0x1028682",
+  "len": 15042,
+  "outLen": 45231,
+  "file": "polaris-vendor/anitomyscript.bundle.min.js"
+ },
+ {
+  "path": "polaris-vendor/polaris-ai-arbiter.js",
+  "dataOff": "0x102c169",
+  "len": 5490,
+  "outLen": 17625,
+  "file": "polaris-vendor/polaris-ai-arbiter.js"
+ },
+ {
+  "path": "polaris-vendor/polaris-sync-rest.js",
+  "dataOff": "0x102d6ff",
+  "len": 2962,
+  "outLen": 10516,
+  "file": "polaris-vendor/polaris-sync-rest.js"
+ },
+ {
+  "path": "polaris-vendor/polaris-alias-store.js",
+  "dataOff": "0x102e2b7",
+  "len": 2602,
+  "outLen": 8733,
+  "file": "polaris-vendor/polaris-alias-store.js"
+ },
+ {
+  "path": "js/polaris-module-census.js",
+  "dataOff": "0x102ecfd",
+  "len": 9599,
+  "outLen": 28529,
+  "file": "js/polaris-module-census.js"
+ },
+ {
+  "path": "styles/polaris-library-editor.css",
+  "dataOff": "0x103129e",
+  "len": 2786,
+  "outLen": 13656,
+  "file": "styles/polaris-library-editor.css"
+ },
+ {
+  "path": "js/media-server-edit.js",
+  "dataOff": "0x1031d98",
+  "len": 9304,
+  "outLen": 28699,
+  "file": "js/media-server-edit.js"
+ },
+ {
+  "path": "js/cinema-v10.js",
+  "dataOff": "0x1034201",
+  "len": 62890,
+  "outLen": 235407,
+  "file": "js/cinema-v10.js"
+ },
+ {
+  "path": "js/parallel-decode-pause.js",
+  "dataOff": "0x10437c7",
+  "len": 3568,
+  "outLen": 10571,
+  "file": "js/parallel-decode-pause.js"
+ },
+ {
+  "path": "polaris-vendor/polaris-library-idb.js",
+  "dataOff": "0x10445dd",
+  "len": 4743,
+  "outLen": 17959,
+  "file": "polaris-vendor/polaris-library-idb.js"
+ },
+ {
+  "path": "polaris-vendor/polaris-anime-map.js",
+  "dataOff": "0x1045888",
+  "len": 2367,
+  "outLen": 8271,
+  "file": "polaris-vendor/polaris-anime-map.js"
+ },
+ {
+  "path": "mpv-overlay.html",
+  "dataOff": "0x10461d8",
+  "len": 196887,
+  "outLen": 783809,
+  "file": "mpv-overlay.html"
+ },
+ {
+  "path": "polaris-vendor/polaris-hanzi-st.js",
+  "dataOff": "0x1076312",
+  "len": 1935,
+  "outLen": 4259,
+  "file": "polaris-vendor/polaris-hanzi-st.js"
+ },
+ {
+  "path": "js/mount-binding.js",
+  "dataOff": "0x1076ab5",
+  "len": 19937,
+  "outLen": 64946,
+  "file": "js/mount-binding.js"
+ },
+ {
+  "path": "js/early-boot.js",
+  "dataOff": "0x107b8a7",
+  "len": 11574,
+  "outLen": 35588,
+  "file": "js/early-boot.js"
+ },
+ {
+  "path": "polaris-vendor/polaris-debug-panel.js",
+  "dataOff": "0x107e603",
+  "len": 10314,
+  "outLen": 43361,
+  "file": "polaris-vendor/polaris-debug-panel.js"
+ },
+ {
+  "path": "js/polaris-horizontal-scroll.js",
+  "dataOff": "0x1080e6d",
+  "len": 19189,
+  "outLen": 63874,
+  "file": "js/polaris-horizontal-scroll.js"
+ },
+ {
+  "path": "styles/mpv-hotkeys.css",
+  "dataOff": "0x1085979",
+  "len": 1831,
+  "outLen": 7197,
+  "file": "styles/mpv-hotkeys.css"
+ },
+ {
+  "path": "polaris-vendor/polaris-anitomy.js",
+  "dataOff": "0x193c2e9",
+  "len": 2282,
+  "outLen": 6283,
+  "file": "polaris-vendor/polaris-anitomy.js"
+ },
+ {
+  "path": "js/core/09-poster-wall.js",
+  "dataOff": "0x193cbed",
+  "len": 723552,
+  "outLen": 2953620,
+  "file": "js/core/09-poster-wall.js"
+ },
+ {
+  "path": "js/pro-stage.js",
+  "dataOff": "0x19ed65d",
+  "len": 6152,
+  "outLen": 18575,
+  "file": "js/pro-stage.js"
+ },
+ {
+  "path": "polaris-vendor/polaris-match-policy.js",
+  "dataOff": "0x19eee8c",
+  "len": 2895,
+  "outLen": 10236,
+  "file": "polaris-vendor/polaris-match-policy.js"
+ },
+ {
+  "path": "js/subtitle-feedback.js",
+  "dataOff": "0x19ef9f3",
+  "len": 2034,
+  "outLen": 5512,
+  "file": "js/subtitle-feedback.js"
+ },
+ {
+  "path": "js/pw-nav-near.js",
+  "dataOff": "0x19f01f7",
+  "len": 4372,
+  "outLen": 13308,
+  "file": "js/pw-nav-near.js"
+ },
+ {
+  "path": "js/core/01-cinema-security.js",
+  "dataOff": "0x19f1329",
+  "len": 16476,
+  "outLen": 53687,
+  "file": "js/core/01-cinema-security.js"
+ },
+ {
+  "path": "polaris-vendor/polaris-bangumi.js",
+  "dataOff": "0x19f53a7",
+  "len": 3991,
+  "outLen": 13897,
+  "file": "polaris-vendor/polaris-bangumi.js"
+ },
+ {
+  "path": "js/apple-tv-poster-home.js",
+  "dataOff": "0x19f6359",
+  "len": 72780,
+  "outLen": 246881,
+  "file": "js/apple-tv-poster-home.js"
+ },
+ {
+  "path": "polaris-vendor/polaris-anidb-titles.js",
+  "dataOff": "0x1a07fcc",
+  "len": 1154,
+  "outLen": 3128,
+  "file": "polaris-vendor/polaris-anidb-titles.js"
+ },
+ {
+  "path": "styles/tail.css",
+  "dataOff": "0x1a0845e",
+  "len": 15256,
+  "outLen": 105702,
+  "file": "styles/tail.css"
+ },
+ {
+  "path": "js/emby-session-lifecycle.js",
+  "dataOff": "0x1a0c013",
+  "len": 16442,
+  "outLen": 53074,
+  "file": "js/emby-session-lifecycle.js"
+ },
+ {
+  "path": "polaris-vendor/polaris-idb.js",
+  "dataOff": "0x1a1006b",
+  "len": 2176,
+  "outLen": 6788,
+  "file": "polaris-vendor/polaris-idb.js"
+ },
+ {
+  "path": "js/strm-resolver.js",
+  "dataOff": "0x1a108ff",
+  "len": 43023,
+  "outLen": 148698,
+  "file": "js/strm-resolver.js"
+ },
+ {
+  "path": "js/liquid-glass.js",
+  "dataOff": "0x1a1b121",
+  "len": 30250,
+  "outLen": 97751,
+  "file": "js/liquid-glass.js"
+ },
+ {
+  "path": "js/feature-modules-2026.js",
+  "dataOff": "0x1a22766",
+  "len": 15491,
+  "outLen": 52164,
+  "file": "js/feature-modules-2026.js"
+ },
+ {
+  "path": "danmaku-overlay.html",
+  "dataOff": "0x1a263fe",
+  "len": 22199,
+  "outLen": 66912,
+  "file": "danmaku-overlay.html"
+ },
+ {
+  "path": "js/blurhash.js",
+  "dataOff": "0x1a2bac4",
+  "len": 15403,
+  "outLen": 47150,
+  "file": "js/blurhash.js"
+ },
+ {
+  "path": "js/mpv-controller-ui.js",
+  "dataOff": "0x1a2f707",
+  "len": 37038,
+  "outLen": 128865,
+  "file": "js/mpv-controller-ui.js"
+ },
+ {
+  "path": "js/polaris-frontend-smoke-test.js",
+  "dataOff": "0x1a387d7",
+  "len": 5575,
+  "outLen": 17206,
+  "file": "js/polaris-frontend-smoke-test.js"
+ },
+ {
+  "path": "polaris-vendor/polaris-library-editor.js",
+  "dataOff": "0x1a39dc7",
+  "len": 18575,
+  "outLen": 85419,
+  "file": "polaris-vendor/polaris-library-editor.js"
+ },
+ {
+  "path": "polaris-vendor/polaris-quality-tags.js",
+  "dataOff": "0x1a3e67d",
+  "len": 2066,
+  "outLen": 6212,
+  "file": "polaris-vendor/polaris-quality-tags.js"
+ },
+ {
+  "path": "js/onboarding-guide.js",
+  "dataOff": "0x1a3eea6",
+  "len": 9848,
+  "outLen": 30324,
+  "file": "js/onboarding-guide.js"
+ },
+ {
+  "path": "js/guangya-cloud.js",
+  "dataOff": "0x1a41532",
+  "len": 27512,
+  "outLen": 92998,
+  "file": "js/guangya-cloud.js"
+ },
+ {
+  "path": "polaris-vendor/polaris-corrections.js",
+  "dataOff": "0x1a480d0",
+  "len": 1567,
+  "outLen": 5353,
+  "file": "polaris-vendor/polaris-corrections.js"
+ },
+ {
+  "path": "styles/PolarisNavFZ.ttf",
+  "dataOff": "0x1a48707",
+  "len": 1425368,
+  "outLen": 2824840,
+  "file": "styles/PolarisNavFZ.ttf"
+ },
+ {
+  "path": "polaris-vendor/polaris-identity.js",
+  "dataOff": "0x1ba4702",
+  "len": 1109,
+  "outLen": 3529,
+  "file": "polaris-vendor/polaris-identity.js"
+ },
+ {
+  "path": "polaris-vendor/polaris-library-editor-ui.js",
+  "dataOff": "0x1ba4b83",
+  "len": 22342,
+  "outLen": 95147,
+  "file": "polaris-vendor/polaris-library-editor-ui.js"
+ },
+ {
+  "path": "js/polaris-shipgate.js",
+  "dataOff": "0x1baa2e0",
+  "len": 4778,
+  "outLen": 14582,
+  "file": "js/polaris-shipgate.js"
+ },
+ {
+  "path": "js/tray-tooltip.js",
+  "dataOff": "0x1bab59d",
+  "len": 3804,
+  "outLen": 11468,
+  "file": "js/tray-tooltip.js"
+ },
+ {
+  "path": "polaris-vendor/polaris-cascade.js",
+  "dataOff": "0x1bac49b",
+  "len": 2915,
+  "outLen": 9198,
+  "file": "polaris-vendor/polaris-cascade.js"
+ },
+ {
+  "path": "js/core/08-cloud-feature.js",
+  "dataOff": "0x1bad01a",
+  "len": 193734,
+  "outLen": 762623,
+  "file": "js/core/08-cloud-feature.js"
+ },
+ {
+  "path": "polaris-vendor/polaris-source-binding.js",
+  "dataOff": "0x1bdc509",
+  "len": 1048,
+  "outLen": 2960,
+  "file": "polaris-vendor/polaris-source-binding.js"
+ },
+ {
+  "path": "js/nfo-engine.js",
+  "dataOff": "0x1bdc932",
+  "len": 54632,
+  "outLen": 182667,
+  "file": "js/nfo-engine.js"
+ },
+ {
+  "path": "js/media-server-edit-ui.js",
+  "dataOff": "0x1be9eb5",
+  "len": 14626,
+  "outLen": 49277,
+  "file": "js/media-server-edit-ui.js"
+ },
+ {
+  "path": "styles/guangya-cloud.css",
+  "dataOff": "0x1bed7f0",
+  "len": 755,
+  "outLen": 2087,
+  "file": "styles/guangya-cloud.css"
+ },
+ {
+  "path": "js/polaris-cv-render.js",
+  "dataOff": "0x1bedafb",
+  "len": 81251,
+  "outLen": 274120,
+  "file": "js/polaris-cv-render.js"
+ },
+ {
+  "path": "js/clear-timer.js",
+  "dataOff": "0x1c01870",
+  "len": 5022,
+  "outLen": 14928,
+  "file": "js/clear-timer.js"
+ },
+ {
+  "path": "styles/tracking.css",
+  "dataOff": "0x1c02c22",
+  "len": 9449,
+  "outLen": 63690,
+  "file": "styles/tracking.css"
+ },
+ {
+  "path": "js/ai-assistant.js",
+  "dataOff": "0x1c0511e",
+  "len": 483871,
+  "outLen": 1753286,
+  "file": "js/ai-assistant.js"
+ },
+ {
+  "path": "js/tracking-module.js",
+  "dataOff": "0x1c7b353",
+  "len": 43477,
+  "outLen": 147782,
+  "file": "js/tracking-module.js"
+ },
+ {
+  "path": "js/pw-userbar-pill.js",
+  "dataOff": "0x1c85d3e",
+  "len": 32032,
+  "outLen": 105637,
+  "file": "js/pw-userbar-pill.js"
+ },
+ {
+  "path": "polaris-vendor/polaris-library-core.js",
+  "dataOff": "0x1c8da85",
+  "len": 58512,
+  "outLen": 272284,
+  "file": "polaris-vendor/polaris-library-core.js"
+ },
+ {
+  "path": "styles/icons/guangya.svg",
+  "dataOff": "0x1c9bf2e",
+  "len": 804,
+  "outLen": 1825,
+  "file": "styles/icons/guangya.svg"
+ },
+ {
+  "path": "js/tmdb-config.js",
+  "dataOff": "0x1c9c264",
+  "len": 19771,
+  "outLen": 63894,
+  "file": "js/tmdb-config.js"
+ },
+ {
+  "path": "polaris-vendor/polaris-cjk-dice.js",
+  "dataOff": "0x1ca0fc2",
+  "len": 1298,
+  "outLen": 4235,
+  "file": "polaris-vendor/polaris-cjk-dice.js"
+ },
+ {
+  "path": "polaris-vendor/polaris-episode-binding.js",
+  "dataOff": "0x1ca14fe",
+  "len": 744,
+  "outLen": 1989,
+  "file": "polaris-vendor/polaris-episode-binding.js"
+ },
+ {
+  "path": "js/polaris-img-proxy.js",
+  "dataOff": "0x1ca17fe",
+  "len": 13396,
+  "outLen": 43488,
+  "file": "js/polaris-img-proxy.js"
+ },
+ {
+  "path": "polaris-vendor/polaris-manami.js",
+  "dataOff": "0x1ca4c73",
+  "len": 1733,
+  "outLen": 5199,
+  "file": "polaris-vendor/polaris-manami.js"
+ },
+ {
+  "path": "js/lib-search-focus.js",
+  "dataOff": "0x1ca534f",
+  "len": 4895,
+  "outLen": 15209,
+  "file": "js/lib-search-focus.js"
+ },
+ {
+  "path": "js/core/07-bootstrap-glue.js",
+  "dataOff": "0x1ca668b",
+  "len": 45106,
+  "outLen": 152993,
+  "file": "js/core/07-bootstrap-glue.js"
+ },
+ {
+  "path": "polaris-vendor/polaris-xem.js",
+  "dataOff": "0x1cb16db",
+  "len": 2789,
+  "outLen": 9000,
+  "file": "polaris-vendor/polaris-xem.js"
+ },
+ {
+  "path": "polaris-vendor/polaris-neighbor.js",
+  "dataOff": "0x1cb21e3",
+  "len": 1469,
+  "outLen": 4440,
+  "file": "polaris-vendor/polaris-neighbor.js"
+ },
+ {
+  "path": "dist/solid/polaris-solid.js",
+  "dataOff": "0x1cb27bc",
+  "len": 22079,
+  "outLen": 110080,
+  "file": "dist/solid/polaris-solid.js"
+ },
+ {
+  "path": "js/polaris-ui-mode.js",
+  "dataOff": "0x1cb7e11",
+  "len": 21013,
+  "outLen": 73440,
+  "file": "js/polaris-ui-mode.js"
+ },
+ {
+  "path": "js/lib-nav-server.js",
+  "dataOff": "0x1cbd03b",
+  "len": 8651,
+  "outLen": 26232,
+  "file": "js/lib-nav-server.js"
+ },
+ {
+  "path": "js/server-brand-svg.js",
+  "dataOff": "0x1cbf21d",
+  "len": 41490,
+  "outLen": 147527,
+  "file": "js/server-brand-svg.js"
+ },
+ {
+  "path": "js/mpv-hotkey-settings.js",
+  "dataOff": "0x1cc9449",
+  "len": 30261,
+  "outLen": 100788,
+  "file": "js/mpv-hotkey-settings.js"
+ },
+ {
+  "path": "polaris-vendor/polaris-nfo-adapter.js",
+  "dataOff": "0x1cd0aa4",
+  "len": 566,
+  "outLen": 1484,
+  "file": "polaris-vendor/polaris-nfo-adapter.js"
+ },
+ {
+  "path": "polaris-vendor/polaris-library-policy.js",
+  "dataOff": "0x1cd0d03",
+  "len": 4323,
+  "outLen": 12537,
+  "file": "polaris-vendor/polaris-library-policy.js"
+ },
+ {
+  "path": "js/nfo-render.js",
+  "dataOff": "0x1cd1df7",
+  "len": 26236,
+  "outLen": 90200,
+  "file": "js/nfo-render.js"
+ },
+ {
+  "path": "js/core/02-elite-protection.js",
+  "dataOff": "0x1cd8492",
+  "len": 8753,
+  "outLen": 26640,
+  "file": "js/core/02-elite-protection.js"
+ },
+ {
+  "path": "polaris-vendor/polaris-ui-topN.js",
+  "dataOff": "0x1cda6e5",
+  "len": 1845,
+  "outLen": 6956,
+  "file": "polaris-vendor/polaris-ui-topN.js"
+ },
+ {
+  "path": "polaris-vendor/anitomyscript.wasm",
+  "dataOff": "0x1cdae3c",
+  "len": 78432,
+  "outLen": 254395,
+  "file": "polaris-vendor/anitomyscript.wasm"
+ },
+ {
+  "path": "js/polaris-settings-restore.js",
+  "dataOff": "0x1cee0bb",
+  "len": 6285,
+  "outLen": 19080,
+  "file": "js/polaris-settings-restore.js"
+ },
+ {
+  "path": "js/device-manager.js",
+  "dataOff": "0x1cef95d",
+  "len": 12104,
+  "outLen": 38909,
+  "file": "js/device-manager.js"
+ },
+ {
+  "path": "polaris-vendor/polaris-nfo.js",
+  "dataOff": "0x1cf28c3",
+  "len": 2927,
+  "outLen": 9144,
+  "file": "polaris-vendor/polaris-nfo.js"
+ },
+ {
+  "path": "js/polaris-autosync.js",
+  "dataOff": "0x1cf3449",
+  "len": 1277,
+  "outLen": 3351,
+  "file": "js/polaris-autosync.js"
+ },
+ {
+  "path": "js/cos-welcome-card.js",
+  "dataOff": "0x1cf395d",
+  "len": 4682,
+  "outLen": 14284,
+  "file": "js/cos-welcome-card.js"
+ },
+ {
+  "path": "polaris-vendor/_polaris-init.js",
+  "dataOff": "0x1cf4bc7",
+  "len": 1295,
+  "outLen": 4162,
+  "file": "polaris-vendor/_polaris-init.js"
+ },
+ {
+  "path": "js/core/06-security-status-ui.js",
+  "dataOff": "0x1cf50f7",
+  "len": 10410,
+  "outLen": 34355,
+  "file": "js/core/06-security-status-ui.js"
+ },
+ {
+  "path": "js/core/05-graceful-degradation.js",
+  "dataOff": "0x1cf79c4",
+  "len": 6363,
+  "outLen": 19088,
+  "file": "js/core/05-graceful-degradation.js"
+ },
+ {
+  "path": "polaris-vendor/polaris-episode-debug.js",
+  "dataOff": "0x1cf92c7",
+  "len": 9379,
+  "outLen": 35890,
+  "file": "polaris-vendor/polaris-episode-debug.js"
+ },
+ {
+  "path": "js/core/03-frontend-var-protection.js",
+  "dataOff": "0x1cfb790",
+  "len": 10584,
+  "outLen": 33547,
+  "file": "js/core/03-frontend-var-protection.js"
+ },
+ {
+  "path": "js/cloud-browser-v12.js",
+  "dataOff": "0x1cfe100",
+  "len": 244653,
+  "outLen": 953904,
+  "file": "js/cloud-browser-v12.js"
+ },
+ {
+  "path": "js/inline-block-19.js",
+  "dataOff": "0x1d39cc3",
+  "len": 15826,
+  "outLen": 52917,
+  "file": "js/inline-block-19.js"
+ },
+ {
+  "path": "js/core/04-playback-permission.js",
+  "dataOff": "0x1d3dab7",
+  "len": 7097,
+  "outLen": 22417,
+  "file": "js/core/04-playback-permission.js"
+ }
+]

@@ -1,0 +1,2113 @@
+ 
+
+   
+  .polaris-track-root *, .polaris-track-root *::before, .polaris-track-root *::after{ margin: 0; padding: 0; box-sizing: border-box; }
+
+  .polaris-track-root{
+     
+    --ink-0: #050405;
+    --ink-1: #0c0a0b;
+    --ink-2: #141213;
+    --glass-bg: rgba(28, 26, 28, 0.56);
+    --glass-bg-strong: rgba(22, 20, 22, 0.78);
+    --glass-border: rgba(255, 255, 255, 0.07);
+    --glass-border-bright: rgba(255, 255, 255, 0.12);
+    --hairline-inner: rgba(255, 255, 255, 0.045);
+    --highlight-top: rgba(255, 255, 255, 0.09);
+
+    --text: #f5f5f7;
+    --text-mute: rgba(235, 235, 245, 0.6);
+    --text-faint: rgba(235, 235, 245, 0.38);
+
+    --green: #30d158;
+    --red:   #ff453a;
+    --orange:#ff9f0a;
+    --blue:  #0a84ff;
+
+    --radius-card: 26px;
+    --radius-inner: 18px;
+    --radius-poster: 12px;
+
+    --shadow-float:
+      0 24px 60px -18px rgba(0, 0, 0, 0.65),
+      0 8px 22px -10px rgba(0, 0, 0, 0.55),
+      0 0.5px 0 rgba(255, 255, 255, 0.08) inset,
+      0 0 0 0.5px rgba(255, 255, 255, 0.05) inset;
+  }
+
+  .polaris-track-root{
+     
+    position: absolute;
+    right: 32px;
+    top: 90px;
+    width: 400px;
+    max-height: calc(100vh - 160px);
+    overflow-y: auto;
+    overflow-x: hidden;
+    z-index: 5;
+     
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    letter-spacing: -0.005em;
+     
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+  .polaris-track-root::-webkit-scrollbar { display: none; }
+
+   
+   
+  .polaris-track-root.is-floating {
+    --ai-card-bg: rgba(243, 245, 240, 0.72);
+    --ai-surface: rgba(243, 245, 240, 0.72);
+    --ai-surface-hover: rgba(248, 250, 245, 0.82);
+    --ai-border: rgba(255, 255, 255, 0.55);
+    --ai-text: #1c1c1e;
+    --ai-text-secondary: rgba(60, 60, 67, 0.62);
+    --ai-text-faint: rgba(60, 60, 67, 0.42);
+    position: fixed !important;
+    top: 88px;
+    right: 32px;
+    width: min(368px, calc(100vw - 48px));
+    max-height: calc(100vh - 116px);
+    z-index: 99998;
+    overflow: hidden;
+    color: var(--ai-text);
+    transform-origin: top right;
+    transform: scale(0.96) translateY(-10px);
+    opacity: 0;
+    visibility: hidden;    
+    pointer-events: none;
+    transition: transform 0.28s cubic-bezier(.2,.7,.2,1), opacity 0.22s ease, visibility 0.28s;
+    overscroll-behavior: contain;
+  }
+  .polaris-track-root.is-floating.is-shown {
+    transform: scale(1) translateY(0);
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+  }
+  .polaris-track-root.is-floating > .schedule,
+  .polaris-track-root.is-floating > .polaris-track-empty {
+    font-family: "PolarisNavFZ", "PolarisCWSC", "PingFang SC", "Microsoft YaHei", "Source Han Sans SC", "Hiragino Sans GB", system-ui, sans-serif;
+    font-synthesis: none;
+  }
+  .polaris-track-root.is-floating > .polaris-track-empty {
+    background: var(--ai-card-bg);
+    backdrop-filter: blur(20px) saturate(180%);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+    border-radius: 20px;
+    border: 1px solid var(--ai-border);
+    box-shadow: none;
+    overflow: hidden;
+  }
+
+   
+
+   
+
+   
+  .polaris-track-root .topnav{
+    position: relative;
+    z-index: 5;
+    display: flex;
+    justify-content: center;
+    padding: 28px 24px 0;
+  }
+  .polaris-track-root .nav-pill{
+    display: inline-flex;
+    background: rgba(20, 18, 20, 0.7);
+    border: 0.5px solid var(--glass-border);
+    border-radius: 999px;
+    padding: 5px;
+    box-shadow:
+      0 8px 24px -8px rgba(0,0,0,0.5),
+      0 0.5px 0 rgba(255,255,255,0.06) inset;
+  }
+  .polaris-track-root .nav-pill button{
+    background: transparent;
+    border: none;
+    color: var(--text-mute);
+    font-size: 14.5px;
+    font-weight: 500;
+    padding: 9px 22px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: color 0.25s ease, background 0.25s ease;
+    font-family: inherit;
+    letter-spacing: 0.01em;
+  }
+  .polaris-track-root .nav-pill button.active{
+    color: #1c1c1e;
+    background: #fff;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.18);
+  }
+  .polaris-track-root .nav-pill button:not(.active):hover{ color: var(--text); }
+
+   
+  .polaris-track-root .stage{
+    position: relative;
+    z-index: 2;
+    max-width: 1480px;
+    margin: 0 auto;
+    padding: 36px 36px 24px;
+    display: grid;
+    grid-template-columns: 1fr 420px;
+    gap: 40px;
+    align-items: start;
+  }
+
+   
+  .polaris-track-root .featured{
+    padding-top: 110px;
+    min-height: 460px;
+    animation: polaris-fade-up 0.8s cubic-bezier(.2,.7,.2,1) both;
+  }
+  .polaris-track-root .meta-row{
+    display: flex; gap: 8px; flex-wrap: wrap;
+    margin-bottom: 22px;
+  }
+  .polaris-track-root .chip{
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    padding: 5px 10px;
+    border-radius: 6px;
+    background: rgba(255,255,255,0.08);
+    border: 0.5px solid rgba(255,255,255,0.1);
+    color: var(--text);
+  }
+  .polaris-track-root .chip.time{
+    background: rgba(255, 159, 10, 0.16);
+    color: #ffb340;
+    border-color: rgba(255, 159, 10, 0.3);
+    letter-spacing: 0.02em;
+  }
+  .polaris-track-root .featured h1{
+    font-size: 86px;
+    font-weight: 800;
+    letter-spacing: -0.04em;
+    line-height: 0.95;
+    margin-bottom: 18px;
+    text-shadow: 0 2px 30px rgba(0,0,0,0.5);
+  }
+  .polaris-track-root .ep-line{
+    display: flex; align-items: center; gap: 10px;
+    margin-bottom: 18px;
+    font-size: 14px;
+    color: var(--text-mute);
+  }
+  .polaris-track-root .ep-tag{
+    background: rgba(255,255,255,0.94);
+    color: #1c1c1e;
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 4px 9px;
+    border-radius: 6px;
+    letter-spacing: 0.02em;
+  }
+  .polaris-track-root .synopsis{
+    font-size: 14.5px;
+    color: var(--text-mute);
+    line-height: 1.6;
+    max-width: 480px;
+    margin-bottom: 30px;
+  }
+  .polaris-track-root .play-row{ display: flex; align-items: center; gap: 14px; margin-bottom: 30px; }
+  .polaris-track-root .play-btn{
+    width: 56px; height: 56px;
+    border-radius: 50%;
+    background: #fff;
+    border: none;
+    cursor: pointer;
+    display: grid; place-items: center;
+    box-shadow: 0 8px 22px rgba(0,0,0,0.4);
+    transition: transform 0.2s ease;
+  }
+  .polaris-track-root .play-btn:hover{ transform: scale(1.06); }
+  .polaris-track-root .play-btn::before{
+    content: "";
+    border-style: solid;
+    border-width: 9px 0 9px 14px;
+    border-color: transparent transparent transparent #1c1c1e;
+    margin-left: 3px;
+  }
+  .polaris-track-root .play-label{ font-size: 14.5px; }
+  .polaris-track-root .play-label .ep{ color: var(--text-mute); margin-left: 8px; }
+
+  .polaris-track-root .actions{ display: flex; gap: 10px; }
+  .polaris-track-root .btn{
+    background: rgba(255,255,255,0.08);
+    border: 0.5px solid rgba(255,255,255,0.14);
+    color: var(--text);
+    padding: 9px 16px;
+    border-radius: 10px;
+    font-size: 13.5px;
+    font-family: inherit;
+    cursor: pointer;
+    display: inline-flex; align-items: center; gap: 7px;
+    transition: background 0.2s ease;
+  }
+  .polaris-track-root .btn:hover{ background: rgba(255,255,255,0.13); }
+
+   
+  .polaris-track-root .btn.primary{
+    position: relative;
+    background:
+      linear-gradient(180deg, rgba(255,255,255,0.22) 0%, rgba(255,255,255,0.08) 100%);
+    border: 0.5px solid rgba(255,255,255,0.28);
+    color: var(--text);
+    overflow: hidden;
+    box-shadow:
+      0 1px 0 rgba(255,255,255,0.22) inset,
+      0 -0.5px 0 rgba(255,255,255,0.06) inset,
+      0 0 0 0.5px rgba(255,255,255,0.04) inset,
+      0 8px 22px -8px rgba(0,0,0,0.45),
+      0 2px 6px -2px rgba(0,0,0,0.3);
+    transition: background 0.25s ease, border-color 0.25s ease, transform 0.18s ease;
+  }
+  .polaris-track-root .btn.primary::before{
+     
+    content: "";
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 55%;
+    background: linear-gradient(180deg, rgba(255,255,255,0.2) 0%, rgba(255,255,255,0.04) 60%, transparent 100%);
+    border-radius: 10px 10px 0 0;
+    pointer-events: none;
+  }
+  .polaris-track-root .btn.primary::after{
+     
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: radial-gradient(ellipse 60% 100% at 50% 0%, rgba(255,255,255,0.12), transparent 70%);
+    pointer-events: none;
+  }
+  .polaris-track-root .btn.primary > *{ position: relative; z-index: 1; }
+  .polaris-track-root .btn.primary:hover{
+    background:
+      linear-gradient(180deg, rgba(255,255,255,0.3) 0%, rgba(255,255,255,0.14) 100%);
+    border-color: rgba(255,255,255,0.36);
+  }
+  .polaris-track-root .btn.primary:active{ transform: scale(0.97); }
+
+   
+  .polaris-track-root .schedule {
+    position: static;
+    width: 100%;
+    height: min(496px, calc(100vh - 116px));
+    max-width: 100%;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    padding: 0;
+    background: transparent;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    overflow: visible;
+  }
+
+  .polaris-track-root .track-show-stage {
+    flex: 1 1 auto;
+    min-height: 0;
+    width: 100%;
+    height: 100%;
+    padding: 0;
+  }
+  .polaris-track-root .track-calendar-poster img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+  }
+   
+  .polaris-track-root .track-nav-arrow {
+    position: absolute;
+    top: 50%;
+    z-index: 6;
+    width: 34px;
+    height: 34px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    border-radius: 12px;
+    background: none;
+    box-shadow: none;
+     
+    color: #1c1c1e;
+    opacity: 0;
+    transform: translateY(-50%) scale(0.94);
+    cursor: pointer;
+    -webkit-appearance: none;
+    appearance: none;
+    transition: opacity 0.22s ease, transform 0.22s ease;
+  }
+  .polaris-track-root .track-nav-arrow--prev { left: -2px; }
+  .polaris-track-root .track-nav-arrow--next { right: -2px; }
+   
+  .polaris-track-root .track-nav-arrow--show.track-nav-arrow--prev { left: 0; right: auto; }
+  .polaris-track-root .track-nav-arrow--show.track-nav-arrow--next { left: 62px; right: auto; }
+  .polaris-track-root .track-nav-arrow.track-nav-arrow--show { color: #fff; }
+   
+  .polaris-track-root .track-nav-arrow.track-nav-arrow--show svg {
+    filter: drop-shadow(0 2px 8px rgba(0,0,0,0.75)) drop-shadow(0 0 2px rgba(0,0,0,0.65));
+  }
+  .polaris-track-root .track-nav-arrow svg {
+    width: 21px;
+    height: 21px;
+    display: block;
+    pointer-events: none;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 4;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+     
+    filter: drop-shadow(0 2px 8px rgba(255,255,255,0.75)) drop-shadow(0 0 2px rgba(255,255,255,0.65));
+  }
+   
+  .polaris-track-root .track-calendar-summary:hover .track-nav-arrow,
+  .polaris-track-root .track-calendar-monthwrap:hover .track-nav-arrow {
+    opacity: 1;
+    transform: translateY(-50%) scale(1);
+  }
+   
+  .polaris-track-root .track-calendar-summary .track-nav-arrow:hover,
+  .polaris-track-root .track-calendar-monthwrap .track-nav-arrow:hover {
+    opacity: 1;
+    transform: translateY(-50%) scale(1.12);
+  }
+  .polaris-track-root .track-calendar-summary .track-nav-arrow:active,
+  .polaris-track-root .track-calendar-monthwrap .track-nav-arrow:active {
+    transform: translateY(-50%) scale(0.94);
+  }
+   
+  .polaris-track-root .track-nav-arrow:focus-visible {
+    opacity: 1;
+     
+    outline: 2px solid rgba(28,28,30,0.72);
+    outline-offset: -3px;
+  }
+  .polaris-track-root .track-show-logo-img {
+    display: block;
+    max-width: 100%;
+    max-height: 42px;
+    object-fit: contain;
+    filter: drop-shadow(0 1px 5px rgba(0,0,0,0.62));
+  }
+
+   
+  .polaris-track-root .track-calendar-card {
+    position: relative;
+    height: 100%;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    padding: 12px;
+    overflow: hidden;
+    border-radius: 20px;
+    border: 1px solid var(--ai-border, rgba(255,255,255,0.08));
+    background: var(--ai-card-bg, rgba(255,255,255,0.06));
+    backdrop-filter: blur(20px) saturate(180%);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+    box-shadow: none;
+    cursor: pointer;
+    transition: background 0.18s ease, border-color 0.18s ease;
+  }
+  .polaris-track-root .track-calendar-card:hover {
+    background: var(--ai-surface-hover, rgba(255,255,255,0.12));
+     
+    border-color: rgba(255,255,255,0.75);
+  }
+   
+   
+   
+  .polaris-track-root .track-calendar-summary {
+    position: relative;
+    flex: 0 0 88px;
+    display: grid;
+    grid-template-columns: 96px minmax(0, 1fr);
+    justify-content: start;
+    gap: 11px;
+    align-items: center;
+    padding: 0;
+  }
+   
+  .polaris-track-root .track-calendar-poster {
+    width: 96px;
+    height: 54px;
+    border-radius: 12px;
+    overflow: hidden;
+    background: rgba(0,0,0,0.07) center / cover no-repeat;
+  }
+  .polaris-track-root .track-calendar-copy {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+  .polaris-track-root .track-calendar-title {
+    display: block;
+    overflow: hidden;
+    color: var(--ai-text, #fff);
+    font-size: 17px;
+    font-weight: 800;
+    line-height: 1.2;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+  .polaris-track-root .track-calendar-title.has-logo { height: 32px; display: flex; align-items: center; }
+  .polaris-track-root .track-calendar-title .track-show-logo-img { max-height: 30px; max-width: 170px; }
+  .polaris-track-root .track-calendar-copy > span { color: var(--ai-text-secondary, rgba(255,255,255,0.5)); font-size: 11px; font-weight: 650; }
+  .polaris-track-root .track-calendar-copy small { color: var(--ai-text-faint, rgba(255,255,255,0.35)); font-size: 10px; }
+   
+  .polaris-track-root .track-calendar-monthwrap {
+    position: relative;
+    flex: 1 1 auto;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+  }
+  .polaris-track-root .track-calendar-month { flex: 1 1 auto; min-height: 0; padding-top: 4px; }
+
+   
+   
+  .polaris-track-root .track-calendar-foot {
+    position: absolute;
+    right: 5px;
+    bottom: 3px;
+    z-index: 4;
+  }
+  .polaris-track-root .track-cal-libtoggle {
+    width: 27px;
+    height: 22px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    border: none;
+    background: none;
+    color: rgba(0,0,0,0.64);
+    cursor: pointer;
+    -webkit-appearance: none;
+    appearance: none;
+    transition: color 0.18s ease, transform 0.22s ease;
+  }
+  .polaris-track-root .track-cal-libtoggle:hover { color: rgba(0,0,0,0.92); transform: scale(1.12); }
+  .polaris-track-root .track-cal-libtoggle:focus-visible {
+    outline: 2px solid rgba(28,28,30,0.72);
+    outline-offset: -3px;
+  }
+  .polaris-track-root .track-cal-libtoggle svg {
+    width: 18px;
+    height: 18px;
+    display: block;
+    pointer-events: none;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 4;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+   
+  .polaris-track-root .track-calendar-card .pw-wt-libov {
+    position: absolute;
+    inset: 0;
+    z-index: 9;
+    display: flex;
+    flex-direction: column;
+    padding: 9px 8px 7px;
+    background: rgba(255, 255, 255, 0.5);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+    backdrop-filter: blur(20px) saturate(180%);
+    border-radius: inherit;
+    transform: translateY(101%);
+    transition: transform 0.34s cubic-bezier(0.16, 1, 0.3, 1);
+    pointer-events: none;
+  }
+  .polaris-track-root .track-calendar-card.is-libov-open .pw-wt-libov {
+    transform: translateY(0);
+    pointer-events: auto;
+  }
+   
+  .polaris-track-root .pw-wt-libov .pw-wt-libov-head {
+    flex: 0 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    padding: 0 22px 6px;
+  }
+  .polaris-track-root .pw-wt-libov .pw-wt-libov-logo {
+    height: clamp(22px, 1.6vw, 32px);
+    max-width: 74%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .polaris-track-root .pw-wt-libov .pw-wt-libov-logo img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+    filter: drop-shadow(0 1px 6px rgba(0, 0, 0, 0.45)) drop-shadow(0 0 1px rgba(0, 0, 0, 0.35));
+  }
+  .polaris-track-root .pw-wt-libov .pw-wt-libov-title {
+    font-size: 13px;
+    font-weight: 700;
+    color: rgba(0, 0, 0, 0.85);
+    line-height: 1.2;
+    max-width: 100%;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .polaris-track-root .pw-wt-libov .pw-wt-libov-ep {
+    font-size: 10px;
+    font-weight: 600;
+    color: rgba(0, 0, 0, 0.6);
+    letter-spacing: 0.2px;
+  }
+   
+  .polaris-track-root .pw-wt-libov .pw-wt-libov-grid {
+    flex: 1 1 auto;
+    min-height: 0;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+    align-content: start;
+    overflow-y: auto;
+    padding-bottom: 22px;    
+    scrollbar-width: none;
+  }
+  .polaris-track-root .pw-wt-libov .pw-wt-libov-grid::-webkit-scrollbar { display: none; }
+  .polaris-track-root .pw-wt-libov .pw-wt-srv-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 5px;
+    padding: 14px 8px 10px;
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.55);
+    border: 1px solid rgba(255, 255, 255, 0.75);
+    box-shadow: 0 2px 10px rgba(0,0,0,0.06), inset 0 0.5px 0 rgba(255,255,255,0.9);
+    cursor: pointer;
+    transition: background 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+    min-height: clamp(88px, 6.2vw, 108px);
+    min-width: 0;
+  }
+  .polaris-track-root .pw-wt-libov .pw-wt-srv-card:hover { background: rgba(255, 255, 255, 0.7); }
+  .polaris-track-root .pw-wt-libov .pw-wt-srv-avatar {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background-color: rgba(255, 255, 255, 0.94);
+    color: #4ade80;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    overflow: hidden;
+    background-size: cover;
+    background-position: center;
+  }
+  .polaris-track-root .pw-wt-libov .pw-wt-srv-avatar svg { width: 20px; height: 20px; }
+  .polaris-track-root .pw-wt-libov .pw-wt-srv-avatar.has-image svg { display: none; }
+  .polaris-track-root .pw-wt-libov .pw-wt-srv-name {
+    flex: 0 0 auto;
+    max-width: 100%;
+    font-size: 12px;
+    text-align: center;
+    line-height: 1.25;
+    font-weight: 700;
+    color: #1a1a1a;
+    font-family: "PingFang SC", "Microsoft YaHei", "Source Han Sans SC", "Hiragino Sans GB", system-ui, sans-serif;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .polaris-track-root .pw-wt-libov .pw-wt-srv-count {
+    font-size: 9.5px;
+    font-weight: 500;
+    color: rgba(0, 0, 0, 0.55);
+    letter-spacing: 0.2px;
+    text-align: center;
+    max-width: 100%;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    min-height: 14px;
+  }
+  .polaris-track-root .pw-wt-libov .pw-wt-srv-ago {
+    position: absolute;
+    top: 7px;
+    right: 8px;
+    font-size: 9px;
+    font-weight: 600;
+    color: rgba(0, 0, 0, 0.4);
+    letter-spacing: 0.2px;
+    pointer-events: none;
+  }
+   
+  .polaris-track-root .pw-wt-libov .pw-wt-libov-close {
+    position: absolute;
+    right: 5px;
+    bottom: 3px;
+    z-index: 3;
+    width: 27px;
+    height: 22px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    background: none;
+    border: none;
+    color: rgba(0, 0, 0, 0.72);
+    cursor: pointer;
+    -webkit-appearance: none;
+    appearance: none;
+    transition: color 0.18s ease, transform 0.22s ease;
+  }
+  .polaris-track-root .pw-wt-libov .pw-wt-libov-close:hover {
+    color: rgba(0, 0, 0, 0.92);
+    transform: scale(1.12);
+  }
+  .polaris-track-root .pw-wt-libov .pw-wt-libov-close svg {
+    width: 18px;
+    height: 18px;
+    display: block;
+    pointer-events: none;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 3;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+   
+  .polaris-track-root .pw-wt-libov .pw-wt-libov-empty {
+    grid-column: 1 / -1;
+    padding: 10px 4px;
+    font-size: 10.5px;
+    color: rgba(0, 0, 0, 0.5);
+  }
+   
+
+   
+  .polaris-track-root .row{
+    position: relative; z-index: 2;
+    max-width: 1480px;
+    margin: 0 auto;
+    padding: 0 36px 40px;
+  }
+  .polaris-track-root .row-head{
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 0 4px 14px;
+  }
+  .polaris-track-root .row-head h3{
+    font-size: 15px; font-weight: 600;
+    color: var(--text-mute);
+    letter-spacing: 0.01em;
+  }
+  .polaris-track-root .row-head .upcoming{
+    font-size: 12.5px;
+    color: var(--text-faint);
+  }
+  .polaris-track-root .row-head .upcoming b{ color: var(--text); font-weight: 700; margin: 0 2px; }
+  .polaris-track-root .cards{
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 14px;
+  }
+  .polaris-track-root .card{
+    aspect-ratio: 16/10;
+    border-radius: 14px;
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+    background: #1a1a1d;
+    border: 0.5px solid rgba(255,255,255,0.06);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+  .polaris-track-root .card:hover{
+    transform: translateY(-3px);
+    box-shadow: 0 14px 30px -10px rgba(0,0,0,0.6);
+  }
+  .polaris-track-root .card .bg{
+    position: absolute; inset: 0;
+    background-size: cover; background-position: center;
+    transition: transform 0.5s ease;
+  }
+  .polaris-track-root .card:hover .bg{ transform: scale(1.06); }
+  .polaris-track-root .card .scrim{
+    position: absolute; inset: 0;
+    background: linear-gradient(180deg, rgba(0,0,0,0.05) 40%, rgba(0,0,0,0.85));
+  }
+  .polaris-track-root .card .top-l{
+    position: absolute; top: 10px; left: 10px;
+    display: flex; align-items: center; gap: 4px;
+    background: rgba(255,255,255,0.95);
+    color: #1c1c1e;
+    padding: 3px 8px;
+    border-radius: 6px;
+    font-size: 10.5px;
+    font-weight: 700;
+  }
+  .polaris-track-root .card .top-l::before{
+    content: "✓"; font-size: 10px;
+  }
+  .polaris-track-root .card .top-r{
+    position: absolute; top: 12px; right: 12px;
+    width: 8px; height: 8px;
+    border-radius: 50%;
+     
+    background: var(--red);
+    box-shadow: 0 0 8px rgba(255,69,58,0.6), 0 0 0 1.5px rgba(0,0,0,0.35);
+    transition: background 0.3s ease, box-shadow 0.3s ease;
+  }
+  .polaris-track-root .card .top-r.fresh{
+    background: var(--green);
+    box-shadow: 0 0 8px rgba(48,209,88,0.6), 0 0 0 1.5px rgba(0,0,0,0.35);
+    animation: polaris-polaris-pulse-soft 2.4s ease-in-out infinite;
+  }
+  @keyframes polaris-pulse-soft {
+    0%, 100% { box-shadow: 0 0 8px rgba(48,209,88,0.6), 0 0 0 1.5px rgba(0,0,0,0.35); }
+    50%      { box-shadow: 0 0 14px rgba(48,209,88,0.85), 0 0 0 1.5px rgba(0,0,0,0.35); }
+  }
+  .polaris-track-root .card .bottom{
+    position: absolute; bottom: 10px; left: 12px; right: 12px;
+  }
+  .polaris-track-root .card .name{
+    font-size: 15px; font-weight: 700;
+    margin-bottom: 3px;
+    text-shadow: 0 1px 8px rgba(0,0,0,0.6);
+  }
+  .polaris-track-root .card .sub{
+    font-size: 11.5px;
+    color: rgba(255,255,255,0.7);
+    margin-bottom: 6px;
+    letter-spacing: 0.01em;
+  }
+   
+  .polaris-track-root .card .bar{
+    position: relative;
+    height: 4px;
+    border-radius: 999px;
+    background:
+      linear-gradient(180deg, rgba(0,0,0,0.35) 0%, rgba(0,0,0,0.18) 100%);
+    border: 0.5px solid rgba(255,255,255,0.1);
+    box-shadow:
+      0 0.5px 0 rgba(0,0,0,0.45) inset,
+      0 0.5px 0 rgba(255,255,255,0.08);
+    overflow: hidden;
+  }
+  .polaris-track-root .card .bar i{
+    display: block;
+    height: 100%;
+    border-radius: 999px;
+    background:
+      linear-gradient(180deg, #ffffff 0%, rgba(255,255,255,0.85) 55%, rgba(255,255,255,0.95) 100%);
+    box-shadow:
+      0 0 8px rgba(255,255,255,0.55),
+      0 0 0 0.5px rgba(255,255,255,0.6) inset,
+      0 0.5px 0 rgba(255,255,255,0.7) inset;
+    position: relative;
+  }
+  .polaris-track-root .card .bar i::before{
+     
+    content: "";
+    position: absolute;
+    top: 0; left: 1px; right: 1px;
+    height: 50%;
+    background: linear-gradient(180deg, rgba(255,255,255,0.7) 0%, rgba(255,255,255,0) 100%);
+    border-radius: 999px 999px 0 0;
+    pointer-events: none;
+  }
+  .polaris-track-root .card .bar i::after{
+     
+    content: "";
+    position: absolute;
+    top: -2px; bottom: -2px;
+    right: -2px;
+    width: 4px;
+    background: radial-gradient(ellipse at center, rgba(255,255,255,0.55), transparent 70%);
+    pointer-events: none;
+  }
+  .polaris-track-root .clock{
+    position: relative; z-index: 2;
+    max-width: 1480px;
+    margin: 0 auto;
+    padding: 4px 36px 24px;
+    display: flex; justify-content: space-between;
+    font-size: 12px;
+    color: var(--text-faint);
+  }
+
+   
+  .polaris-track-root .modal-overlay{
+    position: fixed; inset: 0;
+    z-index: 600000;   
+    display: grid; place-items: center;
+    padding: 28px;
+    background: rgba(0, 0, 0, 0.4);   
+     
+    opacity: 0; pointer-events: none;
+    visibility: hidden;
+    transition: opacity 0.32s cubic-bezier(.2,.7,.2,1), visibility 0s linear 0.32s;
+  }
+  .polaris-track-root .modal-overlay.open{
+    opacity: 1; pointer-events: auto;
+    visibility: visible;
+    backdrop-filter: blur(8px);   
+    -webkit-backdrop-filter: blur(8px);
+    transition: opacity 0.32s cubic-bezier(.2,.7,.2,1), visibility 0s linear 0s;
+  }
+
+  .polaris-track-root .modal{
+    width: min(1120px, 82vw);
+    height: min(700px, 75vh);
+     
+    background: #2C2C2E;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 18px;
+    overflow: hidden;
+    display: flex; flex-direction: column;
+    box-shadow:
+      0 8px 22px rgba(0,0,0,0.25),
+      inset 0 1px 0 rgba(255,255,255,0.25),
+      0 40px 90px -28px rgba(0,0,0,0.85);
+    transform: translateY(20px) scale(0.97);
+    opacity: 0;
+    transition: transform 0.4s cubic-bezier(.2,.7,.2,1), opacity 0.32s ease;
+    position: relative;
+  }
+  .polaris-track-root .modal-overlay.open .modal{
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
+   
+  .polaris-track-root .modal::before{
+    content: none;
+  }
+
+  .polaris-track-root .modal-head{
+    position: relative;
+    padding: 22px 28px 18px;
+     
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 6px;
+    border-bottom: 0.5px solid var(--glass-border);
+    flex-shrink: 0;
+  }
+  .polaris-track-root .mh-left{
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .polaris-track-root .mh-left h2{
+    font-size: 26px; font-weight: 700;
+    letter-spacing: -0.02em;
+    margin-bottom: 6px;
+  }
+  .polaris-track-root .mh-meta{
+    font-size: 12.5px;
+    color: var(--text-mute);
+    display: flex; align-items: center; gap: 10px;
+    letter-spacing: 0.005em;
+    justify-content: center;
+  }
+  .polaris-track-root .mh-meta .dot-tiny{
+    width: 3px; height: 3px;
+    border-radius: 50%;
+    background: var(--text-faint);
+  }
+   
+  .polaris-track-root .mh-right{
+    position: absolute;
+    top: 18px;
+    right: 22px;
+    z-index: 2;
+  }
+   
+  .polaris-track-root .modal-toolbar .mh-sync{
+    margin-left: auto;
+  }
+  .polaris-track-root .mh-sync{
+    height: 36px; padding: 0 14px;
+    border-radius: 10px;
+    background: rgba(255,255,255,0.06);
+    border: 0.5px solid var(--glass-border-bright);
+    color: var(--text);
+    font-size: 13px; font-weight: 500;
+    font-family: inherit;
+    cursor: pointer;
+    display: inline-flex; align-items: center; gap: 6px;
+    transition: background 0.2s;
+  }
+  .polaris-track-root .mh-sync:hover{ background: rgba(255,255,255,0.1); }
+  .polaris-track-root .mh-close{
+    width: 36px; height: 36px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.08);
+    border: 0.5px solid var(--glass-border-bright);
+    color: var(--text);
+    cursor: pointer;
+    display: grid; place-items: center;
+    font-family: inherit;
+    transition: background 0.2s;
+  }
+  .polaris-track-root .mh-close:hover{ background: rgba(255,255,255,0.16); }
+
+  .polaris-track-root .modal-toolbar{
+     
+    padding: 14px 22px 12px 28px;
+    display: flex; align-items: center; gap: 14px;
+    flex-shrink: 0;
+    position: relative;
+  }
+  .polaris-track-root .search{
+    flex: 1;
+    position: relative;
+    max-width: 380px;
+  }
+  .polaris-track-root .search input{
+    width: 100%;
+    height: 36px;
+    background: rgba(255,255,255,0.06);
+    border: 0.5px solid var(--glass-border-bright);
+    border-radius: 10px;
+    color: var(--text);
+    padding: 0 14px 0 36px;
+    font-size: 13px;
+    font-family: inherit;
+    outline: none;
+  }
+  .polaris-track-root .search input::placeholder{ color: var(--text-faint); }
+   
+  .polaris-track-root .search input:focus{
+    background: #FFFFFF;
+    color: #000000;
+    caret-color: #000000;
+    border-color: rgba(0, 0, 0, 0.10);
+    box-shadow: 0 0 0 0.5px rgba(0, 0, 0, 0.08), 0 2px 8px rgba(0, 0, 0, 0.06);
+  }
+  .polaris-track-root .search input:focus::placeholder{ color: rgba(60, 60, 67, 0.42); }
+  .polaris-track-root .search input::selection{
+    background: rgba(0, 122, 255, 0.22);
+    color: #000;
+  }
+  .polaris-track-root .search svg{
+    position: absolute; left: 12px; top: 50%;
+    transform: translateY(-50%);
+    color: var(--text-faint);
+    transition: color 0.18s ease;
+    pointer-events: none;
+  }
+  .polaris-track-root .search:focus-within svg{ color: rgba(255,255,255,0.75); }
+  .polaris-track-root .filters{ display: flex; gap: 8px; }
+  .polaris-track-root .filter-chip{
+    background: rgba(255,255,255,0.06);
+    border: 0.5px solid var(--glass-border-bright);
+    color: var(--text-mute);
+    padding: 7px 14px;
+    border-radius: 999px;
+    font-size: 12.5px;
+    font-family: inherit;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .polaris-track-root .filter-chip:hover{ color: var(--text); }
+  .polaris-track-root .filter-chip.active{
+    background: #fff;
+    color: #1c1c1e;
+    border-color: transparent;
+    font-weight: 600;
+  }
+
+   
+  .polaris-track-root .modal-scroll{
+    flex: 1;
+    overflow-y: auto;
+    overflow-x: auto;
+     
+    padding: 14px 28px 28px;
+    position: relative;
+     
+    scroll-behavior: auto;
+    scrollbar-gutter: stable;
+  }
+  .polaris-track-root .modal-scroll::-webkit-scrollbar{ height: 10px; width: 8px; }
+  .polaris-track-root .modal-scroll::-webkit-scrollbar-track{ background: transparent; }
+  .polaris-track-root .modal-scroll::-webkit-scrollbar-thumb{
+    background: rgba(255,255,255,0.1);
+    border-radius: 4px;
+    border: 2px solid transparent;
+    background-clip: padding-box;
+  }
+  .polaris-track-root .modal-scroll::-webkit-scrollbar-thumb:hover{ background: rgba(255,255,255,0.22); background-clip: padding-box; border: 2px solid transparent; }
+
+  .polaris-track-root .day-grid{
+     
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: 360px;
+    gap: 18px;
+    align-items: start;
+    padding-right: 8px;
+  }
+  .polaris-track-root .day-col{
+    display: flex; flex-direction: column;
+    min-width: 0;
+  }
+  .polaris-track-root .day-head{
+    display: flex; align-items: baseline; justify-content: space-between;
+    padding: 8px 6px 14px;
+    flex-shrink: 0;
+  }
+  .polaris-track-root .day-head .left{
+    display: flex; align-items: baseline; gap: 8px;
+  }
+  .polaris-track-root .day-head .name{
+    font-size: 15px; font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+  .polaris-track-root .day-head .sub{
+    font-size: 11.5px;
+    color: var(--text-faint);
+  }
+  .polaris-track-root .day-head .count{
+    font-size: 11px;
+    color: var(--text-mute);
+    background: rgba(255,255,255,0.07);
+    padding: 3px 8px;
+    border-radius: 5px;
+    font-weight: 500;
+  }
+
+  .polaris-track-root .day-cards{
+    display: flex; flex-direction: column;
+    gap: 12px;
+     
+    overflow: visible;
+  }
+
+   
+   
+  .polaris-track-root .mc{
+    position: relative;
+    display: grid;
+    grid-template-columns: 78px 1fr;
+    gap: 12px;
+    padding: 12px;
+     
+    background: rgba(255, 255, 255, 0.24);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 18px;
+    box-shadow: 0 8px 22px rgba(0,0,0,0.25), inset 0 1px 0 rgba(255,255,255,0.25);
+    cursor: pointer;
+    overflow: hidden;
+    transition: transform 0.25s cubic-bezier(.2,.7,.2,1), border-color 0.2s, background 0.2s;
+  }
+   
+  .polaris-track-root .mc-untrack{
+    position: absolute;
+    top: 6px;
+    right: 6px;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    border: 0.5px solid rgba(255,255,255,0.28);
+    background: rgba(0, 0, 0, 0.62);
+    color: rgba(255,255,255,0.85);
+    cursor: pointer;
+    display: grid;
+    place-items: center;
+    z-index: 3;
+    opacity: 0;
+    transform: scale(0.85);
+    transition: opacity 0.18s ease, transform 0.18s ease, background 0.18s ease;
+    font-family: inherit;
+    padding: 0;
+  }
+  .polaris-track-root .mc:hover .mc-untrack,
+  .polaris-track-root .mc-untrack:focus-visible{
+    opacity: 1;
+    transform: scale(1);
+  }
+  .polaris-track-root .mc-untrack:hover{
+    background: rgba(255, 69, 58, 0.85);
+    border-color: rgba(255, 69, 58, 0.95);
+    color: #fff;
+  }
+  .polaris-track-root .mc-untrack svg{
+    width: 11px;
+    height: 11px;
+    pointer-events: none;
+  }
+  .polaris-track-root .mc::before{
+    content: "";
+    position: absolute;
+    top: -1px; left: 0; right: 0;
+    height: 60%;
+    background: linear-gradient(180deg, rgba(255,255,255,0.05), transparent);
+    pointer-events: none;
+  }
+  .polaris-track-root .mc:hover{
+    transform: translateY(-2px);
+    border-color: rgba(255,255,255,0.42);
+    background: rgba(255, 255, 255, 0.22);
+    box-shadow: 0 12px 28px -8px rgba(0,0,0,0.35), inset 0 1px 0 rgba(255,255,255,0.3);
+  }
+  .polaris-track-root .mc.live-now:hover{
+    border-color: rgba(255,69,58,0.55);
+    box-shadow: 0 12px 28px -10px rgba(255,40,30,0.25);
+  }
+  .polaris-track-root .mc-poster{
+    width: 78px; height: 112px;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 6px 14px rgba(0,0,0,0.4);
+    position: relative;
+  }
+  .polaris-track-root .mc-poster .img{
+    position: absolute; inset: 0;
+    background-size: cover; background-position: center;
+  }
+  .polaris-track-root .mc-body{
+    display: flex; flex-direction: column;
+    min-width: 0;
+    padding-top: 2px;
+  }
+  .polaris-track-root .mc-time{
+    font-size: 11px;
+    color: var(--text-mute);
+    display: flex; align-items: center; gap: 6px;
+    margin-bottom: 4px;
+    letter-spacing: 0.02em;
+  }
+  .polaris-track-root .mc-name{
+    font-size: 15.5px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    margin-bottom: 4px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .polaris-track-root .mc-ep{
+    font-size: 11.5px;
+    color: var(--text-mute);
+    margin-bottom: auto;
+    letter-spacing: 0.01em;
+  }
+  .polaris-track-root .mc-ep .ep-tag-sm{
+    font-size: 10.5px;
+    background: rgba(255,255,255,0.08);
+    padding: 1px 6px;
+    border-radius: 4px;
+    font-weight: 600;
+    margin-right: 4px;
+  }
+   
+  .polaris-track-root .mc-overview{
+    font-size: 11px;
+    color: rgba(235,235,245,0.55);
+    line-height: 1.45;
+    margin: 6px 0 4px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    letter-spacing: 0.005em;
+  }
+  .polaris-track-root .mc-foot{
+    display: flex; align-items: center; justify-content: space-between;
+    margin-top: 8px;
+    gap: 6px;
+  }
+  .polaris-track-root .mc-arrow{
+    font-size: 11px;
+    color: var(--text-mute);
+    display: flex; align-items: center; gap: 5px;
+  }
+  .polaris-track-root .mc-arrow .ep-tag-sm{
+    background: rgba(255,255,255,0.08);
+    padding: 1px 6px;
+    border-radius: 4px;
+    font-weight: 600;
+  }
+  .polaris-track-root .mc-arrow .arrow{
+    color: var(--text-faint);
+  }
+  .polaris-track-root .lib-badge{
+    display: inline-flex; align-items: center; gap: 5px;
+    font-size: 10px;
+    padding: 4px 8px 4px 7px;
+    border-radius: 6px;
+    background: rgba(255,255,255,0.06);
+    border: 0.5px solid rgba(255,255,255,0.1);
+    color: var(--text-mute);
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+    user-select: none;
+  }
+  .polaris-track-root .lib-badge::after{
+    content: "";
+    width: 8px; height: 8px;
+    margin-left: 2px;
+    border-right: 1.2px solid currentColor;
+    border-bottom: 1.2px solid currentColor;
+    transform: rotate(45deg) translate(-1px, -1px);
+    opacity: 0.55;
+    transition: transform 0.2s ease;
+  }
+  .polaris-track-root .lib-badge:hover{
+    background: rgba(255,255,255,0.12);
+    border-color: rgba(255,255,255,0.18);
+    color: var(--text);
+  }
+  .polaris-track-root .lib-badge.open::after{
+    transform: rotate(-135deg) translate(-2px, 1px);
+  }
+  .polaris-track-root .lib-badge .dot-sm{ width: 5px; height: 5px; border-radius: 50%; }
+
+   
+   
+  .polaris-track-root .modal .mh-sync,
+  .polaris-track-root .modal .mh-close,
+  .polaris-track-root .modal .filter-chip,
+  .polaris-track-root .modal .lib-badge {
+    background: rgba(255, 255, 255, 0.24) !important;
+    border: 1px solid rgba(255, 255, 255, 0.3) !important;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.18), inset 0 1px 0 rgba(255,255,255,0.25);
+    color: rgba(255, 255, 255, 0.92);
+  }
+   
+  .polaris-track-root .modal .ep-tag-sm {
+    background: rgba(255, 255, 255, 0.18) !important;
+    border: 0.5px solid rgba(255, 255, 255, 0.28) !important;
+    box-shadow: inset 0 0.5px 0 rgba(255,255,255,0.22);
+    color: rgba(255, 255, 255, 0.92);
+  }
+   
+  .polaris-track-root .modal .mh-sync:hover,
+  .polaris-track-root .modal .mh-close:hover,
+  .polaris-track-root .modal .filter-chip:hover,
+  .polaris-track-root .modal .lib-badge:hover {
+    background: rgba(255, 255, 255, 0.26) !important;
+    border-color: rgba(255, 255, 255, 0.42) !important;
+    color: #ffffff;
+  }
+   
+  .polaris-track-root .modal .filter-chip.active {
+    background: #ffffff !important;
+    color: #1c1c1e !important;
+    border-color: transparent !important;
+    font-weight: 600;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.18);
+  }
+
+   
+   
+  .polaris-track-root .server-popover{
+    position: fixed;
+    z-index: 600100;
+    width: 320px;
+    max-height: calc(100vh - 32px);
+    display: flex;
+    flex-direction: column;
+     
+    background: rgba(255, 255, 255, 0.18);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 18px;
+    padding: 8px;
+    box-shadow:
+      0 30px 60px -20px rgba(0,0,0,0.85),
+      0 8px 22px rgba(0,0,0,0.25),
+      inset 0 1px 0 rgba(255,255,255,0.25);
+    opacity: 0;
+    transform: translateY(-6px) scale(0.97);
+    transform-origin: top right;
+    pointer-events: none;
+    transition: opacity 0.18s ease, transform 0.22s cubic-bezier(.2,.7,.2,1);
+    overflow: hidden;
+  }
+  .polaris-track-root .server-popover::before{
+    content: "";
+    position: absolute;
+    top: -1px; left: 0; right: 0;
+    height: 60%;
+    background: linear-gradient(180deg, rgba(255,255,255,0.05), transparent);
+    pointer-events: none;
+    border-radius: 18px 18px 0 0;
+  }
+  .polaris-track-root .server-popover.open{
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    pointer-events: auto;
+    backdrop-filter: blur(18px) saturate(180%);
+    -webkit-backdrop-filter: blur(18px) saturate(180%);
+  }
+  .polaris-track-root .server-popover:not(.open){
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+  .polaris-track-root .sp-head{
+    position: relative;
+    padding: 10px 44px 10px 10px;
+    border-bottom: 0.5px solid rgba(255,255,255,0.07);
+    margin-bottom: 6px;
+    flex-shrink: 0;
+  }
+  .polaris-track-root .sp-head .title{
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--text);
+    letter-spacing: 0.02em;
+    margin-bottom: 3px;
+    display: flex; align-items: center; gap: 6px;
+  }
+  .polaris-track-root .sp-head .title .ep-tag-sm{
+    background: rgba(255,255,255,0.1);
+    padding: 1px 5px;
+    border-radius: 4px;
+    font-size: 9.5px;
+    font-weight: 700;
+  }
+  .polaris-track-root .sp-head .sub{
+    font-size: 10.5px;
+    color: var(--text-faint);
+    letter-spacing: 0.02em;
+  }
+  .polaris-track-root .sp-refresh-all{
+    position: absolute;
+    top: 7px;
+    right: 7px;
+    width: 28px; height: 28px;
+    border-radius: 8px;
+    background: rgba(255,255,255,0.06);
+    border: 0.5px solid rgba(255,255,255,0.1);
+    color: var(--text-mute);
+    cursor: pointer;
+    display: grid; place-items: center;
+    transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    font-family: inherit;
+    padding: 0;
+  }
+  .polaris-track-root .sp-refresh-all:hover{
+    background: rgba(255,255,255,0.12);
+    border-color: rgba(255,255,255,0.18);
+    color: var(--text);
+  }
+  .polaris-track-root .sp-refresh-all:active{ transform: scale(0.94); }
+  .polaris-track-root .sp-refresh-all svg{ transition: transform 0.7s cubic-bezier(.2,.7,.2,1); }
+  .polaris-track-root .sp-refresh-all.spinning svg{ transform: rotate(360deg); }
+  .polaris-track-root .sp-list{
+    display: flex; flex-direction: column;
+    gap: 2px;
+     
+    max-height: 156px;
+    overflow-y: auto;
+    overflow-x: hidden;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior: contain;
+     
+    padding-right: 2px;
+    flex-shrink: 1;
+    min-height: 0;
+  }
+  .polaris-track-root .sp-list::-webkit-scrollbar{ width: 4px; }
+  .polaris-track-root .sp-list::-webkit-scrollbar-track{ background: transparent; }
+  .polaris-track-root .sp-list::-webkit-scrollbar-thumb{
+    background: rgba(255,255,255,0.1);
+    border-radius: 2px;
+  }
+  .polaris-track-root .sp-list::-webkit-scrollbar-thumb:hover{ background: rgba(255,255,255,0.22); }
+   
+  .polaris-track-root .sp-list-wrap{
+    position: relative;
+    flex-shrink: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+  }
+  .polaris-track-root .sp-list-wrap::before, .polaris-track-root .sp-list-wrap::after{
+    content: "";
+    position: absolute;
+    left: 4px; right: 6px;
+    height: 14px;
+    pointer-events: none;
+    z-index: 2;
+    opacity: 0;
+    transition: opacity 0.2s ease;
+  }
+  .polaris-track-root .sp-list-wrap::before{
+    top: 0;
+    background: linear-gradient(180deg, rgba(20,18,20,0.95), transparent);
+  }
+  .polaris-track-root .sp-list-wrap::after{
+    bottom: 0;
+    background: linear-gradient(0deg, rgba(20,18,20,0.95), transparent);
+  }
+  .polaris-track-root .sp-list-wrap.scroll-top::before{ opacity: 1; }
+  .polaris-track-root .sp-list-wrap.scroll-bottom::after{ opacity: 1; }
+
+  .polaris-track-root .sp-item{
+    display: grid;
+    grid-template-columns: 22px 1fr auto auto;
+    gap: 9px;
+    align-items: center;
+    padding: 9px 8px;
+    border-radius: 9px;
+    cursor: pointer;
+    transition: background 0.15s ease;
+  }
+  .polaris-track-root .sp-item:hover{ background: rgba(255,255,255,0.06); }
+
+   
+  .polaris-track-root .sp-item-icon{
+    width: 22px; height: 22px;
+    display: grid; place-items: center;
+    flex-shrink: 0;
+  }
+  .polaris-track-root .sp-item-icon .dot-default{
+    width: 9px; height: 9px;
+    border-radius: 50%;
+    background: var(--green);
+    box-shadow: 0 0 7px rgba(48, 209, 88, 0.55);
+  }
+  .polaris-track-root .sp-item-icon img{
+    width: 22px; height: 22px;
+    border-radius: 6px;
+    object-fit: cover;
+  }
+
+  .polaris-track-root .sp-item .info{ min-width: 0; }
+  .polaris-track-root .sp-item .name{
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 1px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .polaris-track-root .sp-item .sub{
+    font-size: 10px;
+    color: var(--text-faint);
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+   
+  .polaris-track-root .sp-refresh-item{
+    width: 24px; height: 24px;
+    border-radius: 6px;
+    background: transparent;
+    border: 0.5px solid transparent;
+    color: var(--text-faint);
+    cursor: pointer;
+    display: grid; place-items: center;
+    transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    font-family: inherit;
+    padding: 0;
+    flex-shrink: 0;
+  }
+  .polaris-track-root .sp-item:hover .sp-refresh-item{ color: var(--text-mute); }
+  .polaris-track-root .sp-refresh-item:hover{
+    background: rgba(255,255,255,0.1);
+    border-color: rgba(255,255,255,0.14);
+    color: var(--text) !important;
+  }
+  .polaris-track-root .sp-refresh-item:active{ transform: scale(0.92); }
+  .polaris-track-root .sp-refresh-item svg{ transition: transform 0.7s cubic-bezier(.2,.7,.2,1); }
+  .polaris-track-root .sp-refresh-item.spinning svg{ transform: rotate(360deg); }
+  .polaris-track-root .sp-pill{
+    font-size: 9.5px;
+    font-weight: 600;
+    padding: 3px 7px;
+    border-radius: 5px;
+    letter-spacing: 0.04em;
+    display: inline-flex; align-items: center; gap: 4px;
+    flex-shrink: 0;
+  }
+  .polaris-track-root .sp-pill::before{
+    content: ""; width: 5px; height: 5px;
+    border-radius: 50%;
+    background: currentColor;
+  }
+  .polaris-track-root .sp-pill.ready{ background: rgba(48,209,88,0.14);  color: #5be37a; }
+  .polaris-track-root .sp-pill.syncing{ background: rgba(10,132,255,0.16); color: #4aa9ff; }
+  .polaris-track-root .sp-pill.behind{ background: rgba(255,159,10,0.16); color: #ffb340; }
+  .polaris-track-root .sp-pill.missing{ background: rgba(120,120,128,0.16); color: rgba(235,235,245,0.5); }
+   
+  .polaris-track-root .sp-pill.inLibrary{ background: rgba(100,210,255,0.16); color: #7cd6f5; }
+  .polaris-track-root .sp-foot{
+    padding: 8px 10px 4px;
+    margin-top: 4px;
+    border-top: 0.5px solid rgba(255,255,255,0.07);
+    font-size: 10.5px;
+    color: var(--text-faint);
+    display: flex; justify-content: space-between; align-items: center;
+    flex-shrink: 0;
+  }
+  .polaris-track-root .sp-foot .summary{ color: var(--text-mute); font-weight: 500; }
+  .polaris-track-root .sp-foot button{
+    background: none; border: none;
+     
+    color: #ffffff;
+    font-size: 11px;
+    font-family: inherit;
+    cursor: pointer;
+    font-weight: 600;
+    padding: 0;
+  }
+  .polaris-track-root .sp-foot button:hover{ color: rgba(255,255,255,0.78); }
+
+   
+  .polaris-track-root .mc.live-now{
+    border-color: rgba(255,69,58,0.35);
+    background: linear-gradient(180deg, rgba(60,28,28,0.55) 0%, rgba(28,16,18,0.55) 100%);
+  }
+  .polaris-track-root .live-tag{
+    display: inline-flex; align-items: center; gap: 4px;
+    font-size: 10px; font-weight: 700;
+    background: var(--red);
+    color: #fff;
+    padding: 2px 7px;
+    border-radius: 5px;
+    letter-spacing: 0.04em;
+  }
+  .polaris-track-root .live-tag::before{
+    content: ""; width: 5px; height: 5px;
+    border-radius: 50%; background: #fff;
+    animation: polaris-pulse 1.5s ease-in-out infinite;
+  }
+
+   
+  .polaris-track-root .poster-stranger{
+    background:
+      radial-gradient(ellipse at 50% 40%, rgba(255,30,30,0.7) 0%, transparent 45%),
+      radial-gradient(ellipse at 50% 80%, rgba(120,10,15,0.8) 0%, transparent 55%),
+      linear-gradient(180deg, #2a0610 0%, #0a0205 100%);
+    position: relative;
+  }
+  .polaris-track-root .poster-stranger::after{
+    content: "";
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(circle at 50% 35%, transparent 12%, rgba(0,0,0,0.4) 35%),
+      repeating-linear-gradient(90deg, transparent 0 4%, rgba(255,255,255,0.04) 4% 4.5%);
+  }
+
+  .polaris-track-root .poster-tlou{
+    background:
+      radial-gradient(ellipse at 50% 30%, rgba(120,140,90,0.55) 0%, transparent 50%),
+      radial-gradient(ellipse at 50% 90%, rgba(40,50,30,0.9) 0%, transparent 60%),
+      linear-gradient(180deg, #1f2818 0%, #0a0d08 100%);
+    position: relative;
+  }
+  .polaris-track-root .poster-tlou::after{
+    content: "";
+    position: absolute; inset: 0;
+    background:
+      linear-gradient(180deg, transparent 60%, rgba(0,0,0,0.6)),
+      radial-gradient(ellipse at 50% 65%, rgba(0,0,0,0.5) 5%, transparent 35%);
+  }
+
+  .polaris-track-root .poster-hotd{
+    background:
+      radial-gradient(ellipse at 50% 30%, rgba(180,30,40,0.55) 0%, transparent 45%),
+      linear-gradient(180deg, #2a0710 0%, #100308 100%);
+    position: relative;
+  }
+  .polaris-track-root .poster-hotd::after{
+    content: "";
+    position: absolute; inset: 0;
+    background:
+      conic-gradient(from 200deg at 50% 35%, transparent 0deg, rgba(255,80,80,0.18) 45deg, transparent 90deg, rgba(255,80,80,0.12) 180deg, transparent 270deg);
+  }
+
+  .polaris-track-root .poster-severance{
+    background:
+      radial-gradient(ellipse at 50% 50%, rgba(80,200,200,0.25) 0%, transparent 50%),
+      linear-gradient(180deg, #0a1218 0%, #050a0e 100%);
+    position: relative;
+  }
+  .polaris-track-root .poster-severance::after{
+    content: "";
+    position: absolute; inset: 0;
+    background: repeating-linear-gradient(0deg, transparent 0 8px, rgba(255,255,255,0.025) 8px 9px);
+  }
+
+  .polaris-track-root .poster-rick{
+    background:
+      radial-gradient(circle at 30% 30%, rgba(80,255,180,0.45) 0%, transparent 40%),
+      radial-gradient(circle at 75% 65%, rgba(255,180,80,0.4) 0%, transparent 45%),
+      linear-gradient(135deg, #1a2a30 0%, #0a0a18 100%);
+  }
+
+  .polaris-track-root .poster-bcs{
+    background:
+      radial-gradient(ellipse at 50% 60%, rgba(220,180,40,0.45) 0%, transparent 55%),
+      linear-gradient(180deg, #1a1208 0%, #0a0805 100%);
+    position: relative;
+  }
+  .polaris-track-root .poster-bcs::after{
+    content: "";
+    position: absolute; inset: 0;
+    background: linear-gradient(180deg, rgba(0,0,0,0.4) 0%, transparent 30%);
+  }
+
+  .polaris-track-root .poster-andor{
+    background:
+      radial-gradient(ellipse at 50% 50%, rgba(60,80,120,0.4) 0%, transparent 60%),
+      linear-gradient(180deg, #0a0e1c 0%, #050610 100%);
+  }
+
+  .polaris-track-root .poster-foundation{
+    background:
+      radial-gradient(circle at 50% 40%, rgba(180,140,255,0.4) 0%, transparent 50%),
+      linear-gradient(180deg, #1a1028 0%, #08050f 100%);
+  }
+
+  .polaris-track-root .poster-mando{
+    background:
+      radial-gradient(ellipse at 50% 50%, rgba(150,120,80,0.4) 0%, transparent 55%),
+      linear-gradient(180deg, #1f1810 0%, #0a0805 100%);
+  }
+
+  .polaris-track-root .poster-witcher{
+    background:
+      radial-gradient(circle at 50% 35%, rgba(200,200,210,0.3) 0%, transparent 50%),
+      linear-gradient(180deg, #1a1a20 0%, #08080a 100%);
+  }
+
+   
+  @keyframes polaris-fade-up {
+    from { opacity: 0; transform: translateY(16px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes polaris-pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50%      { opacity: 0.45; transform: scale(0.85); }
+  }
+   
+  .polaris-track-root .schedule, .polaris-track-root .modal, .polaris-track-root .server-popover{ contain: layout style; }
+  .polaris-track-root .track-calendar-card, .polaris-track-root .mc, .polaris-track-root .card{ contain: layout style; }
+  .polaris-track-root .sp-item{ contain: layout style; }
+
+   
+  .polaris-track-root .modal-overlay:not(.open) .live-tag::before, .polaris-track-root .modal-overlay:not(.open) .dot.red, .polaris-track-root .modal-overlay:not(.open) .progress > i{ animation-play-state: paused !important; }
+
+  
+   
+  .polaris-track-root .modal-overlay:not(.open) .modal{ content-visibility: hidden; }
+
+   
+  @media (max-width: 1180px) {
+    .polaris-track-root .stage{ grid-template-columns: 1fr; }
+    .polaris-track-root .featured h1{ font-size: 64px; }
+    .polaris-track-root .cards{ grid-template-columns: repeat(3, 1fr); }
+  }
+  @media (max-width: 720px) {
+    .polaris-track-root.is-floating { top: 76px; right: 12px; width: min(368px, calc(100vw - 24px)); max-height: calc(100vh - 92px); }
+    .polaris-track-root .schedule { height: min(496px, calc(100vh - 92px)); }
+    .polaris-track-root .track-calendar-card { padding: 9px; }
+     
+     
+    .polaris-track-root .track-calendar-summary { grid-template-columns: 48px minmax(0,max-content); gap: 8px; padding: 0 30px; }
+    .polaris-track-root .track-calendar-poster { width: 48px; height: 70px; }
+    .polaris-track-root .track-nav-arrow { width: 30px; height: 30px; }
+    .polaris-track-root .track-nav-arrow svg { width: 19px; height: 19px; }
+    .polaris-track-root .stage{ padding: 24px 18px; }
+    .polaris-track-root .row{ padding: 0 18px 30px; }
+    .polaris-track-root .cards{ grid-template-columns: repeat(2, 1fr); }
+    .polaris-track-root .featured h1{ font-size: 48px; }
+    .polaris-track-root .modal{ width: 96vw; height: 92vh; border-radius: 20px; }
+    .polaris-track-root .modal-toolbar{ flex-wrap: wrap; }
+    .polaris-track-root .day-grid{ grid-auto-columns: 88vw; }
+  }
+
+
+
+   
+   
+
+   
+  .v10-card-track-pin {
+    position: absolute;
+    top: 8px;
+    left: 8px;
+    z-index: 5;
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    padding: 3px 8px;
+    border-radius: 6px;
+    font-size: 10.5px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    color: rgba(255,255,255,0.85);
+    background: rgba(0,0,0,0.55);
+    border: 0.5px solid rgba(255,255,255,0.12);
+    cursor: pointer;
+    user-select: none;
+    transition: background 0.15s ease, color 0.15s ease;
+  }
+  .v10-card-track-pin:hover {
+    background: rgba(0,0,0,0.7);
+    color: #fff;
+  }
+  .v10-card-track-pin.is-tracking {
+    background: rgba(255,255,255,0.95);
+    color: #1c1c1e;
+  }
+  .v10-card-track-pin.is-tracking::before {
+    content: "✓";
+    font-weight: 800;
+  }
+
+
+   
+   
+  .polaris-track-root .polaris-track-empty {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 28px 20px;    
+    background: rgba(255, 255, 255, 0.18);
+    backdrop-filter: blur(18px) saturate(180%);
+    -webkit-backdrop-filter: blur(18px) saturate(180%);
+    border: 1px solid rgba(255, 255, 255, 0.30);
+    border-radius: 18px;
+    box-shadow: 0 8px 22px rgba(0,0,0,0.25), inset 0 1px 0 rgba(255,255,255,0.25);
+  }
+   
+  .polaris-track-root .modal-scroll > .polaris-track-empty,
+  .polaris-track-root .day-grid > .polaris-track-empty,
+  .polaris-track-root #polarisTrackDayGrid > .polaris-track-empty{
+    grid-column: 1 / -1;
+    width: min(420px, 92%);
+    margin: auto;
+    place-self: center;
+  }
+   
+  .polaris-track-root .day-grid.is-empty,
+  .polaris-track-root .day-grid.is-search-empty{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 280px;
+  }
+   
+  .polaris-track-root .day-grid.is-search-results{
+    display: block;
+    grid-auto-flow: unset;
+    grid-auto-columns: unset;
+    padding-right: 0;
+  }
+  .polaris-track-root .polaris-track-empty-inner {
+    text-align: center;
+  }
+  .polaris-track-root .polaris-track-empty-icon {
+    font-size: 48px;
+    margin-bottom: 16px;
+    opacity: 0.7;
+  }
+  .polaris-track-root .polaris-track-empty-title {
+    font-size: 18px;
+    font-weight: 600;
+    color: rgba(255,255,255,0.85);
+    margin-bottom: 8px;
+  }
+  .polaris-track-root .polaris-track-empty-desc {
+    font-size: 13px;
+    color: rgba(255,255,255,0.5);
+    margin-bottom: 20px;
+  }
+  .polaris-track-root .polaris-track-empty-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 10px 24px;
+    border-radius: 12px;
+    border: none;
+    background: rgba(255,255,255,0.12);
+    color: rgba(255,255,255,0.85);
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.18s ease;
+  }
+  .polaris-track-root .polaris-track-empty-btn:hover {
+    background: rgba(255,255,255,0.2);
+  }
+
+   
+  .polaris-track-root .polaris-track-search-loading {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+    padding: 64px 24px;
+    background: transparent;        
+    border: 0;
+    box-shadow: none;
+  }
+  .polaris-track-root .polaris-track-search-loading-text {
+    font-size: 14px;
+    font-weight: 500;
+    color: rgba(255, 255, 255, 0.78);
+    letter-spacing: 0.01em;
+  }
+   
+  .polaris-track-root .ios-spinner {
+    position: relative;
+    width: 28px;
+    height: 28px;
+    display: inline-block;
+  }
+  .polaris-track-root .ios-spinner span {
+    position: absolute;
+    top: 0; left: 50%;
+    width: 2px; height: 8px;
+    margin-left: -1px;
+    background: rgba(255, 255, 255, 0.92);
+    border-radius: 1px;
+    transform-origin: 50% 14px;
+    animation: ios-spinner-fade 1s linear infinite;
+  }
+  .polaris-track-root .ios-spinner span:nth-child(1)  { transform: rotate(0deg);   animation-delay: -1s;     }
+  .polaris-track-root .ios-spinner span:nth-child(2)  { transform: rotate(30deg);  animation-delay: -0.917s; }
+  .polaris-track-root .ios-spinner span:nth-child(3)  { transform: rotate(60deg);  animation-delay: -0.833s; }
+  .polaris-track-root .ios-spinner span:nth-child(4)  { transform: rotate(90deg);  animation-delay: -0.75s;  }
+  .polaris-track-root .ios-spinner span:nth-child(5)  { transform: rotate(120deg); animation-delay: -0.667s; }
+  .polaris-track-root .ios-spinner span:nth-child(6)  { transform: rotate(150deg); animation-delay: -0.583s; }
+  .polaris-track-root .ios-spinner span:nth-child(7)  { transform: rotate(180deg); animation-delay: -0.5s;   }
+  .polaris-track-root .ios-spinner span:nth-child(8)  { transform: rotate(210deg); animation-delay: -0.417s; }
+  .polaris-track-root .ios-spinner span:nth-child(9)  { transform: rotate(240deg); animation-delay: -0.333s; }
+  .polaris-track-root .ios-spinner span:nth-child(10) { transform: rotate(270deg); animation-delay: -0.25s;  }
+  .polaris-track-root .ios-spinner span:nth-child(11) { transform: rotate(300deg); animation-delay: -0.167s; }
+  .polaris-track-root .ios-spinner span:nth-child(12) { transform: rotate(330deg); animation-delay: -0.083s; }
+  @keyframes ios-spinner-fade {
+    0%   { opacity: 1; }
+    100% { opacity: 0.18; }
+  }
+
+   
+  .polaris-track-root .polaris-search-skeleton {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 12px;
+    padding: 4px 4px 8px;
+    width: 100%;
+  }
+  .polaris-track-root .psr-skel-card {
+    height: 92px;
+    border-radius: 14px;
+    background: linear-gradient(90deg, rgba(255,255,255,0.04) 0%, rgba(255,255,255,0.09) 50%, rgba(255,255,255,0.04) 100%);
+    background-size: 200% 100%;
+    animation: pwSkelShimmer 2.8s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+    box-shadow: inset 0 0 0 0.5px rgba(255,255,255,0.08);
+  }
+
+   
+  .polaris-track-root .polaris-search-results-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding: 4px 0;
+    width: 100%;
+  }
+  .polaris-track-root .polaris-search-results-head {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    padding: 0 4px;
+  }
+  .polaris-track-root .polaris-search-results-head .name {
+    font-size: 15px;
+    font-weight: 700;
+    color: rgba(255,255,255,0.95);
+    letter-spacing: -0.01em;
+  }
+  .polaris-track-root .polaris-search-results-head .sub {
+    font-size: 12px;
+    color: rgba(255,255,255,0.55);
+  }
+  .polaris-track-root .polaris-search-results-head .count {
+    margin-left: auto;
+    font-size: 11px;
+    font-weight: 600;
+    color: rgba(255,255,255,0.6);
+    background: rgba(255,255,255,0.08);
+    padding: 3px 8px;
+    border-radius: 6px;
+  }
+   
+  .polaris-track-root .polaris-search-results-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 12px;
+    padding: 4px 4px 8px;
+    overflow: visible;
+    width: 100%;
+    max-height: none;
+  }
+  .polaris-track-root .polaris-search-results-row::-webkit-scrollbar {
+    display: none;
+  }
+   
+  .polaris-track-root .polaris-search-result-item {
+    width: 100%;
+    min-width: 0;
+    display: grid;
+    grid-template-columns: 64px 1fr;
+    gap: 12px;
+    padding: 12px;
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 14px;
+    transition: background 0.18s ease, border-color 0.18s ease;
+  }
+  .polaris-track-root .polaris-search-result-item:hover {
+    background: rgba(255,255,255,0.1);
+    border-color: rgba(255,255,255,0.2);
+  }
+  .polaris-track-root .polaris-search-result-item.is-tracked {
+    background: rgba(48, 209, 88, 0.08);
+    border-color: rgba(48, 209, 88, 0.25);
+  }
+  .polaris-track-root .polaris-search-result-item .psr-poster {
+    width: 64px;
+    height: 92px;
+    border-radius: 8px;
+    overflow: hidden;
+    background: rgba(0,0,0,0.3);
+  }
+  .polaris-track-root .polaris-search-result-item .psr-poster .img {
+    width: 100%;
+    height: 100%;
+    background-size: cover;
+    background-position: center;
+  }
+  .polaris-track-root .polaris-search-result-item .psr-body {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+  }
+  .polaris-track-root .polaris-search-result-item .psr-title {
+    font-size: 14px;
+    font-weight: 700;
+    color: rgba(255,255,255,0.96);
+    line-height: 1.25;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    display: -webkit-box;
+    -webkit-line-clamp: 1;
+    -webkit-box-orient: vertical;
+    letter-spacing: -0.01em;
+  }
+  .polaris-track-root .polaris-search-result-item .psr-meta {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 11px;
+    color: rgba(255,255,255,0.6);
+  }
+  .polaris-track-root .polaris-search-result-item .psr-year {
+    font-weight: 600;
+  }
+  .polaris-track-root .polaris-search-result-item .psr-rating {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    color: #ffcc00;
+    font-weight: 600;
+  }
+  .polaris-track-root .polaris-search-result-item .psr-rating .psr-star {
+    font-size: 10px;
+  }
+  .polaris-track-root .polaris-search-result-item .psr-overview {
+    font-size: 11px;
+    line-height: 1.4;
+    color: rgba(255,255,255,0.5);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+  }
+  .polaris-track-root .polaris-search-result-item .psr-add-btn {
+    margin-top: 6px;
+    align-self: flex-start;
+    padding: 5px 10px;
+    font-size: 11px;
+    font-weight: 600;
+    color: rgba(255,255,255,0.92);
+    background: rgba(10, 132, 255, 0.85);
+    border: 0;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background 0.18s ease, transform 0.12s ease;
+  }
+  .polaris-track-root .polaris-search-result-item .psr-add-btn:hover:not(:disabled) {
+    background: rgba(10, 132, 255, 1);
+    transform: translateY(-1px);
+  }
+  .polaris-track-root .polaris-search-result-item .psr-add-btn:disabled {
+    background: rgba(255,255,255,0.1);
+    color: rgba(255,255,255,0.4);
+    cursor: default;
+  }
+
+   
+  .polaris-track-root .polaris-modal-progress-bar {
+    position: absolute;
+    left: 50%;
+    bottom: 16px;
+    transform: translateX(-50%);
+    width: clamp(180px, 36%, 280px);
+    height: 5px;
+    border-radius: 999px;
+     
+    background: rgba(255, 255, 255, 0.18);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    backdrop-filter: blur(18px) saturate(180%);
+    -webkit-backdrop-filter: blur(18px) saturate(180%);
+    box-shadow: 0 8px 22px rgba(0,0,0,0.25), inset 0 1px 0 rgba(255,255,255,0.25);
+    overflow: hidden;
+    z-index: 10;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.24s ease;
+  }
+  .polaris-track-root .polaris-modal-progress-bar.visible {
+    opacity: 1;
+  }
+  .polaris-track-root .polaris-modal-progress-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, rgba(255,255,255,0.95), rgba(255,255,255,0.7));
+    border-radius: 999px;
+    transition: width 0.06s linear;
+  }

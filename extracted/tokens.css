@@ -1,0 +1,161 @@
+/* Polaris Player 5.3.0.0 — Design Tokens
+   提取自 Polaris Player.exe 内嵌 Tauri 前端资产（109 文件，Brotli 解压）
+   生成日期：2026-12-22 */
+
+:root {
+  /* ===== 品牌与语义色 ===== */
+  --polaris-gold: #D4AF37;
+  --polaris-gold-light: #F1D78A;
+  --polaris-gold-dark: #8A6E24;
+  --polaris-gold-glow: rgba(212, 175, 55, 0.5);
+  --polaris-gold-alt: #DFAE4A;
+
+  --polaris-play: #32D74B;
+  --polaris-blue: #0A84FF;
+  --polaris-green: #30D158;
+  --polaris-purple: #BF5AF2;
+  --polaris-orange: #FF9F0A;
+  --polaris-red: #FF453A;
+  --polaris-danger: #FF3B30;
+  --polaris-success: #34C759;
+
+  /* ===== 表面 / 背景 ===== */
+  --polaris-bg: #000000;
+  --polaris-bg-base: #050505;
+  --polaris-ink-0: #050405;
+  --polaris-ink-1: #0C0A0B;
+  --polaris-ink-2: #141213;
+  --polaris-surface-1: #111111;
+  --polaris-surface-2: #1A1A1A;
+  --polaris-surface-3: #1C1C1E;
+  --polaris-surface-4: #1F2937;
+
+  /* ===== 玻璃 ===== */
+  --polaris-glass-bg: rgba(20, 20, 20, 0.55);
+  --polaris-glass-bg-tracking: rgba(28, 26, 28, 0.56);
+  --polaris-glass-bg-strong: rgba(22, 20, 22, 0.78);
+  --polaris-glass-bg-v10: rgba(20, 20, 20, 0.65);
+  --polaris-glass-mpv: rgba(11, 11, 11, 0.92);
+  --polaris-glass-border: rgba(255, 255, 255, 0.12);
+  --polaris-glass-border-soft: rgba(255, 255, 255, 0.08);
+  --polaris-glass-highlight: rgba(255, 255, 255, 0.15);
+  --polaris-glass-blur: blur(20px);
+  --polaris-glass-blur-sat: blur(26px) saturate(110%);
+  --polaris-glass-blur-frost: blur(26px) saturate(165%);
+
+  /* ===== 文本 ===== */
+  --polaris-text: rgba(255, 255, 255, 0.95);
+  --polaris-text-sub: rgba(255, 255, 255, 0.60);
+  --polaris-text-mute: rgba(235, 235, 245, 0.60);
+  --polaris-text-faint: rgba(235, 235, 245, 0.38);
+  --polaris-text-on-light: #1C1C1E;
+  --polaris-text-on-light-2: rgba(60, 60, 67, 0.60);
+  --polaris-text-on-light-3: rgba(60, 60, 67, 0.35);
+  --polaris-text-inverse: #1A1A1A;
+  --polaris-white: #FFFFFF;
+  --polaris-text-alt: #F5F5F7;
+
+  /* ===== 边框 ===== */
+  --polaris-border-hairline: rgba(255, 255, 255, 0.06);
+  --polaris-border-1: rgba(255, 255, 255, 0.08);
+  --polaris-border-2: rgba(255, 255, 255, 0.10);
+  --polaris-border-3: rgba(255, 255, 255, 0.12);
+  --polaris-border-4: rgba(255, 255, 255, 0.22);
+  --polaris-highlight-top: rgba(255, 255, 255, 0.15);
+  --polaris-hairline-inner: rgba(255, 255, 255, 0.045);
+
+  /* ===== 字体 ===== */
+  --polaris-font-nav: "PolarisNavFZ", "PolarisCWSC", "PingFang SC", "Microsoft YaHei", "Source Han Sans SC", "Hiragino Sans GB", system-ui, sans-serif;
+  --polaris-font-body: "PolarisCWSC", -apple-system, "SF Pro Rounded", "SF Pro Display", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+  --polaris-font-system: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", sans-serif;
+  --polaris-font-mono: ui-monospace, "SF Mono", Menlo, monospace;
+
+  --polaris-text-micro: 9px;
+  --polaris-text-label: 11px;
+  --polaris-text-small: 12px;
+  --polaris-text-body: 13px;
+  --polaris-text-base: 14px;
+  --polaris-text-button: 15px;
+  --polaris-text-subtitle: 16px;
+  --polaris-text-title: 20px;
+  --polaris-text-headline: 24px;
+  --polaris-text-display: 32px;
+  --polaris-text-hero: 48px;
+
+  --polaris-weight-regular: 400;
+  --polaris-weight-medium: 500;
+  --polaris-weight-semibold: 600;
+  --polaris-weight-bold: 700;
+  --polaris-weight-extrabold: 800;
+
+  --polaris-leading-tight: 1.2;
+  --polaris-leading-snug: 1.3;
+  --polaris-leading-normal: 1.4;
+  --polaris-leading-relaxed: 1.5;
+  --polaris-leading-loose: 1.6;
+
+  /* ===== 圆角 ===== */
+  --polaris-radius-xs: 4px;
+  --polaris-radius-sm: 8px;
+  --polaris-radius-md: 12px;
+  --polaris-radius-lg: 16px;
+  --polaris-radius-xl: 18px;
+  --polaris-radius-2xl: 24px;
+  --polaris-radius-card: 26px;
+  --polaris-radius-pill: 999px;
+  --polaris-radius-full: 50%;
+
+  /* ===== 间距（2px 网格） ===== */
+  --polaris-space-1: 2px;
+  --polaris-space-2: 4px;
+  --polaris-space-3: 6px;
+  --polaris-space-4: 8px;
+  --polaris-space-5: 10px;
+  --polaris-space-6: 12px;
+  --polaris-space-7: 14px;
+  --polaris-space-8: 16px;
+  --polaris-space-9: 20px;
+  --polaris-space-10: 24px;
+  --polaris-space-11: 32px;
+  --polaris-space-12: 40px;
+
+  /* ===== 阴影 ===== */
+  --polaris-shadow-elev: 0 1px 3px rgba(0, 0, 0, 0.32), 0 6px 14px rgba(0, 0, 0, 0.36), 0 12px 24px rgba(0, 0, 0, 0.28);
+  --polaris-shadow-popover: 0 3px 10px rgba(0, 0, 0, 0.22);
+  --polaris-shadow-modal: 0 6px 16px rgba(0, 0, 0, 0.26);
+  --polaris-shadow-panel: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 18px 44px rgba(0, 0, 0, 0.34);
+  --polaris-shadow-icon-glass: 0 10px 20px rgba(0, 0, 0, 0.2);
+  --polaris-shadow-nav-inset: inset 0 1px 0 rgba(255, 255, 255, 0.22);
+  --polaris-shadow-pill: 0 1px 3px rgba(0, 0, 0, 0.2);
+
+  /* ===== 动效 ===== */
+  --polaris-ease-ios: cubic-bezier(0.25, 1, 0.5, 1);
+  --polaris-ease-spring: cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  --polaris-ease-elastic: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --polaris-ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --polaris-ease-sheet: cubic-bezier(0.32, 0.72, 0, 1);
+  --polaris-ease-press: cubic-bezier(0.2, 0, 0, 1);
+  --polaris-ease-bounce: cubic-bezier(0.175, 0.885, 0.32, 1.2);
+
+  --polaris-dur-fast: 0.15s;
+  --polaris-dur-base: 0.2s;
+  --polaris-dur-slow: 0.3s;
+  --polaris-dur-slower: 0.5s;
+
+  /* ===== 布局 ===== */
+  --polaris-sidebar-w: 260px;
+  --polaris-pad-x: clamp(24px, 4vw, 56px);
+  --polaris-pad-side: clamp(20px, 2.4vw, 44px);
+  --polaris-card-w: clamp(300px, 22.5vw, 432px);
+  --polaris-disc-radius: clamp(16px, 1.23vw, 24px);
+  --polaris-portrait-min-w: 240px;
+
+  /* ===== 图层 ===== */
+  --polaris-z-base: 0;
+  --polaris-z-raised: 10;
+  --polaris-z-nav: 50;
+  --polaris-z-panel: 100;
+  --polaris-z-overlay: 1000;
+  --polaris-z-modal: 9999;
+  --polaris-z-toast: 2147483647;
+}

@@ -1,0 +1,1183 @@
+<!DOCTYPE html><html><head>
+<meta charset="utf-8">
+<title>Danmaku Overlay</title>
+<style>
+  @font-face {
+    font-family: 'PolarisNavFZ';
+    src: url('./styles/PolarisNavFZ.ttf') format('truetype');
+    font-style: normal;
+    font-weight: 400 900;
+    font-display: block;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body {
+    width: 100%; height: 100%;
+    background: transparent !important;
+    overflow: hidden;
+    pointer-events: none; /* 空白区域穿透到MPV */
+    user-select: none;
+    -webkit-app-region: no-drag;
+  }
+
+  /* 弹幕容器 */
+  #danmaku-stage {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    overflow: hidden;
+    pointer-events: none;
+  }
+
+  /* 每条弹幕 */
+  .dm {
+    position: absolute;
+    white-space: nowrap;
+    pointer-events: none;    /* ★ 全部穿透，确保 setIgnoreMouseEvents forward:true 不会动态切换窗口透明性 */
+    font-family: var(--dm-font-family, 'PolarisNavFZ'), 'PolarisNavFZ', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif;
+    font-weight: bold;
+    font-synthesis: none;
+    text-shadow: 0 0 2px rgba(0,0,0,0.5);
+    /* [批3] 移除常驻 will-change: transform —— 改为按弹幕模式在 JS 中按需设置
+       (滚动→transform / 静态顶底→opacity), 避免静态弹幕白占 transform 合成层。 */
+    animation-timing-function: linear;
+    animation-fill-mode: forwards;
+  }
+
+  /* 全局暂停状态（MPV暂停时） */
+  .dm.paused {
+    animation-play-state: paused !important;
+  }
+
+  /* 顶部/底部固定弹幕动画（淡入淡出） */
+  @keyframes dm-static {
+    0%   { opacity: 1; }
+    85%  { opacity: 1; }
+    100% { opacity: 0; }
+  }
+
+  /*
+   * ★★★ 滚动弹幕动画（动态生成，见 ensureScrollKeyframes()）★★★
+   *
+   * 子窗口方案下，MoveWindow 调整覆盖层物理尺寸后 CSS 的 100vw 值会随之变化，
+   * 但已经在运行的 CSS animation 不会重新解析 calc() 表达式——只有新创建的元素
+   * 才会拿到新的 100vw 值。因此改为 JS 动态生成 @keyframes，每次窗口宽度变化
+   * 时插入一套新的动画规则，新弹幕引用最新动画名，旧弹幕保留原有动画不受影响。
+   */
+</style>
+</head>
+<body>
+
+<div id="danmaku-stage"></div>
+
+
+<script src="./js/ipc-shim.js"></script>
+<script>
+  const { ipcRenderer } = require('electron');
+  const stage = document.getElementById('danmaku-stage');
+
+  // =====================================================================
+  // 状态
+  // =====================================================================
+  let _comments = [];       // 原始弹幕数据数组
+  let _config = {            // 弹幕显示配置
+    fontSize: 40,
+    opacity: 80,
+    scrollDuration: 12,
+    displayArea: 75,
+    lineGap: 25,             // [dmgap-20260713 用户拍板·方案A] 行距=字号百分比(0~50); 业界事实标准区间 15%~35%, 默认 25%
+    delay: 0,
+    fontFamily: 'PolarisNavFZ'
+  };
+  let _currentTime = 0;      // 当前播放时间（秒）
+  let _isPaused = false;      // 是否暂停
+  let _activeDoms = [];       // 当前屏幕上的弹幕DOM元素
+  let _trackAlloc = {};       // 轨道占用记录: b/t 前缀(固定弹幕)=释放时间戳; s 前缀(滚动)=记录对象{dir,spawnAt,v,tailStartX,exitAt}
+  let _pendingDispatch = false;      // ★★★ 标记：有弹幕数据等待 resize 后首次渲染 ★★★
+  let _pendingDispatchTimer = null;  // ★★★ 200ms 兜底定时器（无 resize 触发时使用）★★★
+  let _overrideViewWidth = 0;        // ★★★ 首次加载尺寸覆盖：非零时替代 window.innerWidth ★★★
+  let _overrideViewHeight = 0;       // ★★★ 首次加载尺寸覆盖：非零时替代 window.innerHeight ★★★
+
+  // =====================================================================
+  // === Phase 2 P2.2: 弹幕加载会话 gen(防跨集污染) =======================
+  // =====================================================================
+  // 设计目的:
+  //   防御 main.js 与 overlay 之间 IPC 消息时序异常下的跨集弹幕污染。
+  //   main.js 已经在异步 fetch 前后做了 _mpvDanmakuSessionId capture-and-compare
+  //   双层防护,本字段作为 overlay 侧的"第三层防御",在 IPC 消息真正应用到 _comments
+  //   之前再校验一次会话有效性。
+  //
+  // 工作机制:
+  //   - 每次 danmaku-load 携带 loadGen 字段(由 main.js 注入 _mpvDanmakuSessionId)
+  //   - overlay 维护 _loadGen 记录"当前活跃 gen"
+  //   - 新 load 的 gen 必须 >= 当前 gen 才接受
+  //   - 旧/相等也接受(同次重发/配置更新场景),严格小于才拒绝
+  //   - 不携带 loadGen 的消息(向后兼容)按当前行为处理,不引入回归
+  //
+  // 兼容性保证:
+  //   - 字段为可选,旧版 main.js 未携带 loadGen 时 overlay 行为完全等价于改前
+  //   - 即使 main.js 端未升级,overlay 端的 _loadGen 始终保持初值 0,任何
+  //     携带 gen=0 或不携带 gen 的消息都会被接受
+  let _loadGen = 0;
+
+  // ★★★ 动态 @keyframes 缓存 ★★★
+  // [5fix-5 20260711 全屏切换弹幕重刷/堆叠根治] 只增不删:
+  //   旧实现宽度变化时 removeChild 掉旧宽度的 @keyframes style —— 在飞弹幕的 animation-name
+  //   随之失配 → CSS 动画被【取消】(元素瞬跳回出生点 left=旧视口宽, 且取消只触发 animationcancel
+  //   不触发 animationend → 永不自删, 整批冻结成右缘"僵尸"); 退回旧宽度时【同名 keyframes 重建】
+  //   → 整批僵尸动画从 0 重播、同一瞬间几乎同一起点一齐出发 = "全屏/退全屏弹幕整体重刷 +
+  //   彻底堆叠"(用户实测截图)的唯一根因。
+  //   现改为 _createdKeyframeWidths 记录已注入宽度, 每个宽度的规则一经创建即常驻(几十字节/宽度,
+  //   一次会话仅数种宽度) → 在飞弹幕的动画永不失配, 按原几何走完剩余旅程, 文件头注释声明的
+  //   "旧弹幕保留原有动画不受影响"契约首次真正成立。
+  let _createdKeyframeWidths = {};
+  let _lastKeyframeWidth = 0;
+
+  let _hoveredDm = null;              // ★★★ 当前鼠标悬停的弹幕元素（JS命中检测替代CSS :hover）★★★
+  let _playbackSpeed = 1;             // ★★★ 当前播放倍速（由 danmaku-time-update 同步）★★★
+
+  // 播放区域参考分辨率（用于字号缩放计算）
+  const PLAY_RES_Y = 1080;
+
+  // =====================================================================
+  // [7req-3a 20260711] 全屏字号锁定: 字号缩放基准恒取"非全屏状态"的视口高度。
+  //   根因: 字号 = fontSize × (视口高/1080), MPV 全屏 → 原生跟随器拉大弹幕窗 →
+  //   新弹幕字号放大、在飞旧弹幕保留出生字号 → 大小混杂(用户实测截图)。
+  //   方案: 监听 Rust 事件读取器广播的 topbar-state{fullscreen}(mpv_ctrl.rs id15 全屏属性观察,
+  //   app.emit 广播全窗口可收), 仅在非全屏态刷新 _windowedViewHeight 基准; 全屏期间
+  //   getScaleFactor 用冻结基准 → 全屏/退全屏字号恒等于非全屏, 新旧弹幕永远同大。
+  //   边界: 会话从未出现过非全屏态(直接全屏起播)时基准为 0 → 回退当前高度(=原行为),
+  //   首次退出全屏即建立基准。
+  // =====================================================================
+  let _isFullscreen = false;          // mpv 全屏态(topbar-state 按字段合并)
+  let _windowedViewHeight = 0;        // 非全屏态的视口高度基准(字号缩放锚)
+
+  // =====================================================================
+  // ★★★ 视口尺寸读取函数 ★★★
+  //
+  // 首次加载时 window.innerWidth/Height 可能尚未被 SynchronizeVisualProperties 更新，
+  // 仍为 BrowserWindow 创建时的初始值（800×600）。此时使用 main.js 通过 IPC 传递的
+  // 已知正确尺寸（_overrideViewWidth/Height）。resize 事件触发后覆盖值清零，
+  // 此后所有读取恢复使用 window.innerWidth/Height。
+  // =====================================================================
+  function getViewWidth() {
+    return _overrideViewWidth || window.innerWidth;
+  }
+  function getViewHeight() {
+    return _overrideViewHeight || window.innerHeight;
+  }
+
+  // =====================================================================
+  // 动态滚动 @keyframes 生成
+  // =====================================================================
+  //
+  // 为什么不用固定的 @keyframes dm-scroll { to: translateX(calc(-100% - 100vw)) } ?
+  //
+  // 子窗口被 Win32 MoveWindow 调整物理尺寸后，CSS 的 vw 单位会跟着变化。
+  // 但「已经在运行」的 CSS animation 不会重新解析 calc()——只有新创建的
+  // 元素才会拿到新的 vw 值。如果视口宽度变了，已有弹幕的消失位置就会偏。
+  //
+  // 解决办法：用 JS 读取 window.innerWidth 的实际值，每当宽度变化时动态
+  // 插入一套新的 @keyframes 规则。新弹幕引用最新的动画名，已有弹幕保留
+  // 原动画（它们的数值在创建时已被固定，不受影响）。
+  //
+  function ensureScrollKeyframes() {
+    const w = getViewWidth();
+    if (!w || w <= 0) return;   // [5fix-5] 视口未就绪(0)不产名, _lastKeyframeWidth 保持上一有效值
+    _lastKeyframeWidth = w;
+    if (_createdKeyframeWidths[w]) return;   // [5fix-5] 该宽度已注入 → 幂等返回(绝不移除任何既有规则)
+
+    const style = document.createElement('style');
+    // 动画名包含宽度数值，确保不同尺寸的动画互不干扰
+    style.textContent =
+      '@keyframes dm-scroll-' + w + ' {\n' +
+      '  from { transform: translateX(0); }\n' +
+      '  to   { transform: translateX(calc(-100% - ' + w + 'px)); }\n' +
+      '}';
+    document.head.appendChild(style);
+    _createdKeyframeWidths[w] = style;
+  }
+
+  function getScrollAnimationName() {
+    ensureScrollKeyframes();
+    return 'dm-scroll-' + _lastKeyframeWidth;
+  }
+
+  // [批次3·F9 20260712] 逆向滚动(dandanplay mode=6, 左→右)独立 keyframe: 元素以自身宽度隐于左缘外
+  //   (translateX -100%)起步, 平移到完全移出右缘(translateX 视口宽 px)。与正向 keyframe 同"只增不删"
+  //   缓存策略(见 ensureScrollKeyframes), 在飞弹幕动画永不失配。原实现把 mode 6 并入正向(右→左)= 方向反了。
+  var _createdRevKeyframeWidths = {};
+  function ensureReverseKeyframes() {
+    var w = getViewWidth();
+    if (!w || w <= 0) return;
+    if (_createdRevKeyframeWidths[w]) return;
+    var style = document.createElement('style');
+    style.textContent =
+      '@keyframes dm-scroll-rev-' + w + ' {\n' +
+      '  from { transform: translateX(-100%); }\n' +
+      '  to   { transform: translateX(' + w + 'px); }\n' +
+      '}';
+    document.head.appendChild(style);
+    _createdRevKeyframeWidths[w] = style;
+  }
+  function getReverseAnimationName() {
+    ensureScrollKeyframes();   // 同步 _lastKeyframeWidth 到当前视口宽(与正向共用该基准)
+    ensureReverseKeyframes();
+    return 'dm-scroll-rev-' + _lastKeyframeWidth;
+  }
+
+  // =====================================================================
+  // ★★★ [dmroot-20260814 根治] 真实测宽 —— 取代字符数估算 ★★★
+  //
+  // 根因: 原 `estWidth = text.length * fontSize * 0.7` 是整条排轨链路上唯一的宽度来源,
+  //   而它只是按字符数拍出来的估算值。实测本客户端内嵌方正粗圆 styles/PolarisNavFZ.ttf 的 hmtx 表
+  //   (unitsPerEm=256): 全部汉字与全角标点 advance 恒为 256 = 1.0 em, 而拉丁 A=0.629 / a=0.570 /
+  //   i=0.219 / 空格=0.266。且 @font-face 声明 font-weight:400 900、.dm 带 font-synthesis:none,
+  //   不存在合成假粗导致的宽度漂移 —— 1.0 em 是精确值而非近似。
+  //   于是同一个 0.7 系数对中文【低估 30%】、对纯英文【高估约 40%】: 误差方向随内容反转,
+  //   任何固定系数(包括简单改成 1.0)都不可能正确, 只有实测能解。
+  //
+  // 低估如何必然导致重合(闭式解): 设真实宽 W、视口宽 V、时长 D。渲染侧本来是对的 ——
+  //   translateX(calc(-100% - Vpx)) 里的 -100% 解析的是元素【真实】边框盒宽度, 行程恒为 W+V;
+  //   错的只有簿记。簿记以 0.7W 认定尾缘让出入场边的时刻 t* = 0.7W·D/(0.7W+V), 而该时刻真实尾缘
+  //   仍在 V + 0.3WV/(0.7W+V) 处 → 后车出生瞬间即压住前车尾部
+  //        Δ = 0.3·W·V / (0.7W + V)  ≈ 0.3W (当 W ≪ V)
+  //   即"后车的头永远吃掉前车约三成身长"; 两车等长时速度相同, 这段重合会原样飞完全程 —— 正是用户
+  //   报障截图里的"部分弹幕相互重合"(只有 candV<=rec.v 那条零间距分支必然重合, 故是"部分"而非全部)。
+  //
+  // 字体串取法: 从真实 .dm 探针的【计算样式】读, 而不是用 _config.fontFamily 重建。因为
+  //   --dm-font-family 只在 danmaku-update-config 分支写入, 而 _config 还可能被 danmaku-load 的
+  //   data.config 合并(当前 Rust 侧 cloud.rs 明确不下发 config, 属死路径, 但结构上可复活) ——
+  //   读计算样式对这类漂移、以及未来任何对 .dm 字体 CSS 的改动, 双重免疫。
+  // =====================================================================
+  var _mCanvas = null, _mCtx = null, _mFontFamily = '', _mCache = new Map();
+  var _M_CACHE_MAX = 4000;
+
+  function _dmFontFamily() {
+    if (_mFontFamily) return _mFontFamily;
+    try {
+      var probe = document.createElement('div');
+      probe.className = 'dm';
+      probe.style.cssText = 'position:absolute;visibility:hidden;left:-99999px;top:-99999px;';
+      stage.appendChild(probe);
+      _mFontFamily = getComputedStyle(probe).fontFamily || '';
+      stage.removeChild(probe);
+    } catch (_probeErr) { _mFontFamily = ''; }
+    if (!_mFontFamily) {
+      /* 探针不可用时, 按 .dm 的 CSS 声明逐字重建同一份回退栈 */
+      var _cf = _config.fontFamily ? ("'" + _config.fontFamily + "'") : "'PolarisNavFZ'";
+      _mFontFamily = _cf + ", 'PolarisNavFZ', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif";
+    }
+    return _mFontFamily;
+  }
+
+  /* 真实像素宽: Canvas measureText, 字重/字号/字体族与 .dm 的实际渲染完全一致。
+     离屏 canvas 不入 DOM → 不产生合成层、不触发任何布局。
+     业界同款做法(Bilibili-Evolved danmaku-stack.getTextSize / weizhenye-Danmaku canvas 引擎)。 */
+  function measureDmWidth(text, fontSizePx) {
+    var key = fontSizePx + '|' + text;
+    var hit = _mCache.get(key);
+    if (hit !== undefined) return hit;
+    var w = 0;
+    try {
+      if (!_mCtx) {
+        _mCanvas = document.createElement('canvas');
+        _mCtx = _mCanvas.getContext('2d');
+      }
+      if (_mCtx) {
+        _mCtx.font = 'bold ' + fontSizePx + 'px ' + _dmFontFamily();
+        w = _mCtx.measureText(text).width;
+      }
+    } catch (_measErr) { w = 0; }
+    /* 极端兜底(canvas 整体不可用): 按 CJK 满宽 1.0 em 计 —— 宁可偏疏, 绝不回到会重合的 0.7 */
+    if (!(w > 0)) w = text.length * fontSizePx;
+    if (_mCache.size >= _M_CACHE_MAX) _mCache.clear();
+    _mCache.set(key, w);
+    return w;
+  }
+
+  /* 字号/字体族变更, 或字体文件加载完成 → 字体串与测量缓存一并失效 */
+  function _dmInvalidateMeasure() { _mFontFamily = ''; _mCache.clear(); }
+
+  // =====================================================================
+  // ★★★ [dmroot-20260814 根治] 弹幕单调时钟 ★★★
+  //
+  // 根因: 轨道簿记(spawnAt/exitAt)走 performance.now() = 真实时间, 而弹幕本体是 CSS 动画,
+  //   暂停靠 .dm.paused{animation-play-state:paused} —— 这是两条互不相干的钟。暂停 30 秒后
+  //   所有记录都满足 now >= exitAt, 全部轨道被判为空闲, 而屏幕上那些弹幕其实还原地停着
+  //   → 恢复瞬间新弹幕直接从旧弹幕身上碾过去。鼠标悬停单条冻结时同理, 且是必现。
+  // 方案: dmNow() 只在"未暂停且未被遮挡"时前进, 与 animation-play-state 严格同相;
+  //   全部簿记与调度统一改用它, 两条钟合并成一条。
+  // =====================================================================
+  var _dmClock = 0;
+  function _rawNow() { return (typeof performance !== 'undefined' && performance.now) ? performance.now() : Date.now(); }
+  var _dmClockAnchor = _rawNow();
+  var _dmClockRunning = true;
+  function dmNow() {
+    var t = _rawNow();
+    if (_dmClockRunning) _dmClock += (t - _dmClockAnchor);
+    _dmClockAnchor = t;
+    return _dmClock;
+  }
+  function dmClockSetRunning(run) {
+    dmNow();                 /* 先按旧状态结算到此刻再翻转 → 无论翻转方向都不吞时间也不凭空涨 */
+    _dmClockRunning = !!run;
+  }
+
+  // =====================================================================
+  // ★★★ [dmroot-20260814 根治] 播放时间插值 ★★★
+  //
+  // 根因: Rust 侧每 500ms 才推一次 danmaku-time-update(mpv_ctrl.rs 进度节流), 而原调度按
+  //   Math.floor(currentTime) 整秒去重 → 一整秒的弹幕在同一帧、同一个 x=viewW 齐发
+  //   (视觉上一秒一堵墙齐步走), 瞬时轨道需求远超可用轨道数, 超出的被静默丢弃; 同时
+  //   dandanplay p[0] 自带的两位小数被 Math.floor 整个丢掉。
+  // 方案: 以 dmNow() 为基准, 在两次时间同步之间线性插值出连续播放时间, 每条弹幕按自己真实的
+  //   小数秒发车。dmNow() 暂停即冻结 → 插值天然不会在暂停期跑飞; 每次同步都以 mpv 报来的
+  //   权威位置重锚 → 误差不累积。
+  // =====================================================================
+  var _ptPos = 0, _ptAt = 0, _ptValid = false;
+  function _dmAnchor(t) {
+    if (typeof t !== 'number' || !isFinite(t)) return;
+    _ptPos = t; _ptAt = dmNow(); _ptValid = true;
+  }
+  /* 首载兜底路径专用: 三处 pending 引导(resize / ready / load-R7a)只是"还没有时钟时"的兜底,
+     不该覆盖一条已经在走的钟。它们拿的是同一个 _currentTime, 但触发时刻晚于时间同步 ——
+     照锚会把插值钟往回拨到那一刻的旧位置, 使 dispatch 因 target < _dmLastTarget 空转到下一次同步。
+     仅在时钟尚未建立时才锚定, 语义精确, 且不改变"有钟时以 mpv 权威位置为准"的既有契约。 */
+  function _dmAnchorIfIdle(t) { if (!_ptValid) _dmAnchor(t); }
+  function playbackNow() {
+    if (!_ptValid) return _currentTime;
+    return _ptPos + (dmNow() - _ptAt) / 1000 * _playbackSpeed;
+  }
+
+  /* [dmroot-20260814] 同轨前后两条弹幕的最小可视间距(单位: em, 相对当前弹幕字号)。
+     业界 Bilibili-Evolved 的 DanmakuStack 用 margin 给轨道显式留白, 本值是它的横向对应物。
+     它把入场判据从"零间距贴脸"抬成"至少留 X px": 即便未来换字体、混排 emoji 让测量差几个像素,
+     也吃不掉这层垫子; 同时吸收 .dm 的 text-shadow(每侧约 2px 墨迹)造成的视觉贴脸。
+     0 = 退回零间距(不推荐); 调大 → 观感更疏, 但同一轨道单位时间能过的弹幕数下降。 */
+  var DM_SAFE_GAP_EM = 0.5;
+
+  // =====================================================================
+  // 轨道分配（防止弹幕重叠）
+  // =====================================================================
+
+  // 字号缩放因子：将虚拟 PlayResY=1080 坐标映射到实际窗口高度
+  // [7req-3a 20260711] 全屏期间改用冻结的非全屏高度基准(无基准时回退当前高度=原行为);
+  //   轨道高度/轨道数同源自动跟随 → 全屏屏更高时字号不变、可容纳行数自然增多。
+  function getScaleFactor() {
+    var h = (_isFullscreen && _windowedViewHeight > 0) ? _windowedViewHeight : getViewHeight();
+    return h / PLAY_RES_Y;
+  }
+
+  function getTrackHeight() {
+    /* [dmgap-20260713 用户拍板·方案A] 轨道节距 = 行盒(字号×1.3, 中文字体默认行盒≈1.3em) + 独立行距(字号×lineGap%)。
+       旧 1.3 裸节距 → 真实行距≈0(行盒贴行盒 = 用户反馈的"堆叠观感"根因); 业界事实标准(B站Web/dandanplay/
+       danmaku2ass·ASS 管线通行)行间留白 ≈ 字号 15%~35%, 默认取 25%(总节距≈1.55×字号)。
+       本函数是节距唯一真源 — getMaxTracks 可容纳行数/滚动 y 坐标/顶部/底部弹幕全部自动跟随, 不另造机制;
+       lineGap 经 设置面板 sGap → sendDmConfig → Rust DanmakuConfig.extra(flatten) → danmaku-update-config 全链下发。 */
+    var _gapPct = (typeof _config.lineGap === 'number' && isFinite(_config.lineGap)) ? Math.max(0, Math.min(50, _config.lineGap)) : 25;
+    return Math.ceil(_config.fontSize * (1.3 + _gapPct / 100) * getScaleFactor());
+  }
+
+  function getMaxTracks() {
+    var displayHeight = Math.floor(getViewHeight() * (_config.displayArea / 100));
+    return Math.max(1, Math.floor(displayHeight / getTrackHeight()));
+  }
+
+  /* [dmtrack-20260713 用户拍板·轨道速度感知根治] 滚动弹幕速度 v=(自身宽+出生时视口宽)/scrollDuration,
+     出生即烙死(5fix-5 keyframes 只增不删 → 在飞弹幕零触碰 = 既定正确设计, 完整保留)。滚动轨(s 前缀)记录:
+       { dir(1=右→左, 6=左→右), spawnAt(ms, dmNow 基准), v(px/s 出生标称), tailStartX(尾缘出生坐标),
+         exitAt(=spawnAt+全程时长, animationend 预测) }
+     同向候选放行 = ①动态头程(前车尾缘已让出入场边, 并额外留出 safeGap) 且
+                    ②追及安全(vNew<=v 或 追上耗时>=前车剩余在屏时长)。
+     顶/底固定轨(b/t 前缀)保持纯时间戳语义逐字不动。倍速变更时记录重定基准见 F3 循环尾。
+
+     [dmroot-20260814 根治] 本函数四处改动:
+       ① 上面的 v / tailStartX 现已由 measureDmWidth 实测宽驱动(原为 0.7 系数估算 = 弹幕重合的唯一根因,
+          实测数据与闭式推导见本文件"真实测宽"模块头)。本函数逻辑本身是对的, 只是过去一直喂错了输入。
+       ② 引入 safeGap 显式安全间距, 消灭原来"entered 即零间距放行"的贴脸判据。
+       ③ 异向候选不再有"头程让出即可复用"的快捷通道。mode 6 与 mode 1 共用 s 池, 而两者的 y 都是
+          trackIndex*trackHeight —— 就算分成两个池, 相同索引仍落在同一视觉行, 一左一右同行必然在屏幕
+          中央对撞(两者各自都要扫过整个视口宽, 是几何必然而非概率)。故异向只允许整轨空闲, 而
+          "整轨空闲"已由上一行 now>=rec.exitAt 完全覆盖, 此处直接 continue 即可。
+          原 freeAt 字段是这条快捷通道的唯一读者, 随之一并移除, 不留只写不读的死字段。
+       ④ 悬停冻结轨: 被鼠标钉住的那条弹幕停在原地不动, 它占的行必须整体挂起, 否则后车照常放行 = 必现碾压。
+     轨满判定失败 → 返回 -1, 由调度侧的待发队列接手在后续帧重试(不再静默丢弃)。 */
+  function allocateTrack(mode, now, candV, candDir) {
+    var maxTracks = getMaxTracks();
+    // mode 1/6=滚动, 4=底部, 5=顶部
+    var prefix = (mode === 4) ? 'b' : (mode === 5) ? 't' : 's';
+    /* 安全间距(px): 与 createDanmakuDom 里的 fontSize 同源同尺度(_config.fontSize × scale) */
+    var safeGap = _config.fontSize * getScaleFactor() * DM_SAFE_GAP_EM;
+    for (var i = 0; i < maxTracks; i++) {
+      var key = prefix + i;
+      /* ④ 该行上有被鼠标钉住的弹幕 → 整轨挂起, 谁也拿不到 */
+      if (_hoveredDm && _hoveredDm._dmTrackKey === key) continue;
+      var rec = _trackAlloc[key];
+      if (!rec) return i;
+      if (prefix !== 's' || typeof rec === 'number') {   /* 固定轨/防御性旧形态: 纯时间戳原语义 */
+        if (rec <= now) return i;
+        continue;
+      }
+      if (now >= rec.exitAt) return i;                   /* 前车已离场(缩轨孤儿记录亦经此回收) */
+      if (rec.dir !== candDir) continue;                 /* ③ 异向同行必然对撞 → 只认上一行的整轨空闲 */
+      /* 同向: ①动态头程(含安全间距) ②追及安全 */
+      var viewW = getViewWidth();
+      var elapsed = (now - rec.spawnAt) / 1000;
+      var tailX = (rec.dir === 6) ? (rec.tailStartX + rec.v * elapsed) : (rec.tailStartX - rec.v * elapsed);
+      var entered = (rec.dir === 6) ? (tailX >= safeGap) : (tailX <= viewW - safeGap);
+      if (!entered) continue;
+      if (candV <= rec.v) return i;                       /* 后车不更快 → 间距只增不减 */
+      var gap = (rec.dir === 6) ? (tailX - safeGap) : (viewW - safeGap - tailX);
+      var catchUp = gap / (candV - rec.v);                /* 追上"前车尾缘 + 安全间距"所需秒数 */
+      var remain = (rec.exitAt - now) / 1000;             /* 前车剩余在屏秒数 */
+      if (catchUp >= remain) return i;                    /* 追上之前前车已离场 → 安全 */
+      continue;
+    }
+    return -1; // 所有轨道被占用
+  }
+
+  function releaseTrack(mode, trackIndex, releaseTime) {
+    var prefix = (mode === 4) ? 'b' : (mode === 5) ? 't' : 's';
+    _trackAlloc[prefix + trackIndex] = releaseTime;
+  }
+
+  /* [dmtrack-20260713] 滚动轨占用记录写入(s 前缀专用; 固定轨仍走上面的 releaseTrack 时间戳) */
+  function _occupyScrollTrack(trackIndex, rec) {
+    _trackAlloc['s' + trackIndex] = rec;
+  }
+
+  /* [dmroot-20260814 根治] 悬停冻结(口径A: 只停鼠标指着的那一条, 其余照常飞)。
+     原实现只给元素打 animationPlayState:paused, 而它占的轨道记录照常按真实时间到期
+     → 下一条弹幕必定从这条被钉住的弹幕身上碾过去, 且是必现。现在:
+       · 冻结期间 allocateTrack 跳过该轨(见上 ④), 任何人都拿不到这一行;
+       · 解冻时按实际冻结时长把【这条弹幕自己的】记录顺延, 让簿记与它被推迟的行程重新对齐。
+     认领方式是【引用相等】: 若冻结期间该轨已被换成别人的记录(本条成了无记录孤儿), 就只挂起轨道、
+     不顺延任何人的时间 —— 绝不把账改到别人头上。冻结时长用 dmNow 计, 因此全局暂停期间悬停不额外累计。 */
+  function _dmSetHover(el) {
+    if (_hoveredDm === el) return;
+    if (_hoveredDm) {
+      var prev = _hoveredDm;
+      _hoveredDm = null;                     /* 先摘引用 → 该轨立即恢复可分配 */
+      try { prev.style.animationPlayState = ''; } catch (_hvA) {}
+      var held = dmNow() - (prev._dmFrozenAt || 0);
+      if (prev._dmFrozenAt && held > 0 && prev._dmRec && _trackAlloc[prev._dmTrackKey] === prev._dmRec) {
+        prev._dmRec.spawnAt += held;
+        prev._dmRec.exitAt += held;
+      }
+      prev._dmFrozenAt = 0;
+    }
+    if (el) {
+      try { el.style.animationPlayState = 'paused'; } catch (_hvB) {}
+      el._dmFrozenAt = dmNow();
+      _hoveredDm = el;
+    }
+  }
+
+  // =====================================================================
+  // 弹幕DOM创建
+  // =====================================================================
+  function createDanmakuDom(comment) {
+    // 解析弹幕参数：p = "time,mode,color,userId"
+    var parts = comment.p.split(',');
+    var mode = parseInt(parts[1]) || 1;   // 1=滚动, 4=底部, 5=顶部
+    // [批次3·F7 20260712] 黑色弹幕(colorInt=0)修复: 原 `parseInt||16777215` 把合法的纯黑(0, B站/
+    //   dandanplay 常见)误判为 falsy → 回退白色。改为仅 NaN 才回退白色, 0 正常显示黑色。
+    var _colorParsed = parseInt(parts[2]);
+    var colorInt = isNaN(_colorParsed) ? 16777215 : _colorParsed;
+    var text = comment.m || '';
+    if (!text.trim()) return null;
+
+    var now = dmNow();   /* [dmroot-20260814] 簿记统一走弹幕时钟(与 CSS 动画同相开合), 不再用 performance.now */
+    /* [dmtrack-20260713] 候选几何(字号/宽度/速度)上移到轨道分配之前 —— 追及安全判定需要候选速度。
+       ★★★ 样式计算使用统一的 scaleFactor ★★★
+       ★★★ 用实际像素值而非百分比，避免子窗口下 % 计算基准歧义 ★★★
+       ★ 根据播放速度调整弹幕动画时长（倍速播放时弹幕加速，慢放时减速）★ */
+    var scale = getScaleFactor();
+    var fontSize = _config.fontSize * scale;
+    var viewW = getViewWidth();
+    var adjustedDuration = _config.scrollDuration / _playbackSpeed;
+    /* [dmroot-20260814 根治] 真实像素宽(Canvas measureText, 与 .dm 同字重同字号同字体族)。
+       原为 text.length * fontSize * 0.7 的字符数估算 —— 那是全链路唯一的宽度来源, 也是弹幕重合的
+       唯一根因(实测数据与闭式推导见本文件"真实测宽"模块头)。变量名保持 estWidth 不变:
+       下游 7 处引用(candV / tailStartX ×3 / 入场判据 ×3)全部由此单点派生, 一处换成真值即全链修复。 */
+    var estWidth = measureDmWidth(text, fontSize);
+    var candDir = (mode === 6) ? 6 : 1;
+    var candV = (estWidth + viewW) / adjustedDuration;   /* px/s: 滚动全程位移(自身宽+视口宽)/全程时长 */
+    var trackIndex = allocateTrack(mode, now, candV, candDir);
+    /* [dmroot-20260814] 轨满不再静默丢弃: 返回 false, 与"文本无效返回 null"区分开,
+       由调度侧待发队列在后续帧重试(业界 pending-retry when full 同款), 超时才真正放弃。 */
+    if (trackIndex < 0) return false;
+
+    var el = document.createElement('div');
+    el.className = 'dm';
+    el.textContent = text;
+
+    var alpha = _config.opacity / 100;
+    var r = (colorInt >> 16) & 0xFF;
+    var g = (colorInt >> 8) & 0xFF;
+    var b = colorInt & 0xFF;
+    el.style.fontSize = fontSize + 'px';
+    el.style.color = 'rgba(' + r + ',' + g + ',' + b + ',' + alpha + ')';
+
+    var trackHeight = getTrackHeight();
+    var y = trackIndex * trackHeight;
+    /* [dmtrack-20260713] viewW/adjustedDuration/estWidth 已上移到轨道分配前(本函数头), 此处直接复用 */
+
+    if (mode === 6) {
+      // [批次3·F9] ★ 逆向滚动弹幕: 从左侧滑入到右侧消失(方向与 mode 1 相反) ★
+      el.style.top = y + 'px';
+      el.style.left = '0px';   // transform 从 -100%(隐于左缘外)起步, left 基准置 0
+      el.style.willChange = 'transform';
+      el.style.animation = getReverseAnimationName() + ' ' + adjustedDuration + 's linear forwards';
+      _occupyScrollTrack(trackIndex, {
+        dir: 6, spawnAt: now, v: candV,
+        tailStartX: -estWidth,                        /* 尾缘=左端, 自 -estWidth 起步(translateX -100%) */
+        exitAt: now + adjustedDuration * 1000
+      });
+
+    } else if (mode === 1) {
+      // ★ 滚动弹幕：从右侧滑入到左侧消失 ★
+      el.style.top = y + 'px';
+      el.style.left = viewW + 'px';
+      el.style.willChange = 'transform';   // [批3] 滚动弹幕真有 transform 动画 → 提 transform 层
+      el.style.animation = getScrollAnimationName() + ' ' + adjustedDuration + 's linear forwards';
+      _occupyScrollTrack(trackIndex, {
+        dir: 1, spawnAt: now, v: candV,
+        tailStartX: viewW + estWidth,                 /* 尾缘=右端, 自入场边+自身宽起步 */
+        exitAt: now + adjustedDuration * 1000
+      });
+
+    } else if (mode === 4) {
+      /* 底部固定弹幕：从最底部轨道向上排列。
+         [dmroot-20260814 根治] 原式 bottom = (maxTracks - 1 - trackIndex) * trackHeight 与本行注释相反:
+         allocateTrack 恒返回最小空闲索引(i 从 0 递增), 于是【第一条】底部弹幕落在显示区最高处
+         (默认 1080/75%/字号40/行距25 → trackHeight=62、maxTracks=13 → bottom=744px, 实际显示在距顶约 1/3),
+         越往后越靠下 —— 填充方向整个反了; 且与 mode 5 顶部弹幕(top = trackIndex * trackHeight, 从上往下填,
+         是对的)互为错误镜像。改为 trackIndex * trackHeight: 索引 0 = bottom:0 = 最底部, 之后依次向上。
+         注: bottom:0 在原实现下本就会被最后一条(索引 maxTracks-1)占用, 故不引入任何新位置, 只纠正方向。 */
+      el.style.bottom = (trackIndex * trackHeight) + 'px';
+      el.style.left = '50%';
+      el.style.transform = 'translateX(-50%)';
+      el.style.willChange = 'opacity';   // [批3] 静态弹幕仅 opacity 淡出(transform 为静态居中) → 提 opacity 层
+      var staticDur = Math.min(adjustedDuration * 0.5, 5);
+      el.style.animation = 'dm-static ' + staticDur + 's linear forwards';
+      releaseTrack(mode, trackIndex, now + staticDur * 1000);
+
+    } else if (mode === 5) {
+      // 顶部固定弹幕
+      el.style.top = y + 'px';
+      el.style.left = '50%';
+      el.style.transform = 'translateX(-50%)';
+      el.style.willChange = 'opacity';   // [批3] 同底部, 仅 opacity 动画 → 提 opacity 层
+      var staticDur2 = Math.min(adjustedDuration * 0.5, 5);
+      el.style.animation = 'dm-static ' + staticDur2 + 's linear forwards';
+      releaseTrack(mode, trackIndex, now + staticDur2 * 1000);
+
+    } else {
+      // 其他模式按滚动处理
+      el.style.top = y + 'px';
+      el.style.left = viewW + 'px';
+      el.style.willChange = 'transform';   // [批3] 同滚动 → 提 transform 层
+      el.style.animation = getScrollAnimationName() + ' ' + adjustedDuration + 's linear forwards';
+      _occupyScrollTrack(trackIndex, {
+        dir: 1, spawnAt: now, v: candV,                /* 兜底模式按正向滚动分型([dmtrack-20260713]) */
+        tailStartX: viewW + estWidth,
+        exitAt: now + adjustedDuration * 1000
+      });
+    }
+
+    /* [dmroot-20260814] 绑定轨道身份: 供悬停冻结按【引用相等】精确认领自己的记录(见 _dmSetHover)。
+       固定轨(b/t)的记录是纯时间戳数字, 不具备"顺延"语义 → _dmRec 置 null, 冻结时只挂起轨道。 */
+    el._dmTrackKey = ((mode === 4) ? 'b' : (mode === 5) ? 't' : 's') + trackIndex;
+    var _recJustWritten = _trackAlloc[el._dmTrackKey];
+    el._dmRec = (_recJustWritten && typeof _recJustWritten === 'object') ? _recJustWritten : null;
+    el._dmFrozenAt = 0;
+
+    // 如果当前暂停，创建时就暂停动画
+    if (_isPaused) {
+      el.classList.add('paused');
+    }
+
+    // 动画结束后自动移除DOM
+    el.addEventListener('animationend', function() {
+      el.remove();
+      var idx = _activeDoms.indexOf(el);
+      if (idx >= 0) _activeDoms.splice(idx, 1);
+    });
+    // [5fix-5 20260711] 双保险: 任何路径导致动画被取消(keyframes 现已常驻, 理论不再发生; 防未来回归)
+    //   同样移除, 杜绝"无动画僵尸 DOM"滞留堆积。元素已被 animationend 移除后本回调触发时,
+    //   remove() 幂等、indexOf 返回 -1, 无副作用。
+    el.addEventListener('animationcancel', function() {
+      el.remove();
+      var idx = _activeDoms.indexOf(el);
+      if (idx >= 0) _activeDoms.splice(idx, 1);
+    });
+
+    // ★ 标记创建时间戳，供遮挡恢复时清扫"卡在起点的僵尸弹幕"使用 ★
+    el._spawnedAt = (typeof performance !== 'undefined' && performance.now) ? performance.now() : Date.now();
+    stage.appendChild(el);
+    _activeDoms.push(el);
+    return el;
+  }
+
+  // =====================================================================
+  // ★★★ 批次4：按 style 过滤弹幕模式（滚动/顶部/底部）★★★
+  // =====================================================================
+  function isModeAllowedByStyle(mode) {
+    var style = _config.style || 'scroll';
+    if (style === 'all') return true; /* [mpvfix5-8 20260709] 覆盖层"显示范围=全部弹幕"→放行顶部/底部固定弹幕 */
+    if (style === 'top') return mode === 5;
+    if (style === 'bottom') return mode === 4;
+    return mode === 1 || mode === 2 || mode === 3 || mode === 6; // scroll（默认）
+  }
+
+  // =====================================================================
+  // 弹幕调度（按播放时间触发弹幕出现）
+  //
+  // [dmroot-20260814 根治] 原实现 = Math.floor(currentTime) 整秒去重 + Map<秒, 条目[]> 秒桶 +
+  //   桶缺失时回退全量 O(N) 扫描, 三条路径并存。缺陷:
+  //   ① 一整秒的弹幕在同一帧、同一个 x=viewW 齐发 → 视觉上一秒一堵墙齐步走(用户反馈的"拥挤");
+  //   ② 瞬时轨道需求远超 maxTracks(默认 13~20 条), 超出部分 allocateTrack 返回 -1 后被静默丢弃;
+  //   ③ dandanplay p[0] 自带两位小数, 被 Math.floor 整个丢掉, 亚秒分布信息永久损失。
+  // 现改为业界通行的【有序列表 + 单调游标】(weizhenye/Danmaku、sweet-danmaku 的 cursor scan 同款):
+  //   载入时一次性解析并按时间排序, 调度按浮点时刻推进游标, 每条按自己的真实时间发车; 摊还 O(1)/帧。
+  //   秒桶与全量扫描两条旧路径一并删除 —— 同一职责不保留第二份实现。
+  //   原有的 seek 大跳清场、小幅后退不回补、首次不回补三条语义逐条等价保留(见下方注释锚点)。
+  // =====================================================================
+  var _dmList = null;        // [{t, mode, c}] 按 t 升序; null = 无数据
+  var _dmCursor = -1;        // 下一条待发索引; -1 = 尚未定位
+  var _dmLastTarget = -1;    // 上次调度到的播放时刻(秒), 供 seek 判定与防倒退
+
+  function _rebuildDanmakuList() {
+    _dmList = null; _dmCursor = -1; _dmLastTarget = -1;
+    try {
+      if (!_comments || !_comments.length) return;
+      var arr = [];
+      for (var i = 0; i < _comments.length; i++) {
+        var c = _comments[i];
+        if (!c || typeof c.p !== 'string') continue;
+        var parts = c.p.split(',');
+        var t = parseFloat(parts[0]);
+        if (!isFinite(t)) continue;
+        arr.push({ t: t, mode: parseInt(parts[1]) || 1, c: c });
+      }
+      arr.sort(function (a, b) { return a.t - b.t; });
+      _dmList = arr.length ? arr : null;
+    } catch (_lsErr) { _dmList = null; }
+  }
+
+  /* 二分定位: 第一个 t >= target 的下标。seek 与首次定位共用 —— 直接落到当前时刻, 不回补历史。 */
+  function _dmSeekCursor(target) {
+    var lo = 0, hi = _dmList.length;
+    while (lo < hi) {
+      var mid = (lo + hi) >> 1;
+      if (_dmList[mid].t < target) lo = mid + 1; else hi = mid;
+    }
+    return lo;
+  }
+
+  // ---------------------------------------------------------------------
+  // 待发队列: 轨满时暂存, 后续帧重试; 超时才放弃(业界 pending-retry when full)。
+  // 条数与存活时长双重有界 —— 只把"瞬时挤爆"摊到随后的几百毫秒, 不做无限堆积。
+  // ---------------------------------------------------------------------
+  var _dmPend = [];
+  var DM_PEND_MAX = 240;     // 队列条数上限(超出丢最旧的一条)
+  var DM_PEND_TTL = 1.5;     // 秒: 排不上超过这个播放时长 → 放弃这一条
+
+  function _dmPendFlush(target) {
+    if (!_dmPend.length) return;
+    var keep = [];
+    for (var i = 0; i < _dmPend.length; i++) {
+      var e = _dmPend[i];
+      if (target - e.t > DM_PEND_TTL) continue;               /* 过期: 放弃 */
+      /* 排队期间用户可能切换了"滚动弹幕/全部弹幕" → 补发前按当前设置复检, 与下方入队处同一道闸 */
+      if (!isModeAllowedByStyle(e.mode)) continue;
+      if (createDanmakuDom(e.c) === false) keep.push(e);      /* 仍轨满: 留待下一帧 */
+    }
+    _dmPend = keep;
+  }
+
+  function dispatchDanmaku(currentTime) {
+    if (!_dmList || !_dmList.length) return;
+    // ★ 遮挡期间不创建新弹幕（避免被覆盖时堆积，恢复时全部一起涌出）★
+    if (_isOccluded) return;
+    var target = currentTime;
+    if (typeof target !== 'number' || !isFinite(target)) return;
+
+    if (_dmCursor < 0) {
+      /* 首次定位(等价原 _isFirstDispatch 分支): 落到当前时刻, 不回补历史 */
+      _dmCursor = _dmSeekCursor(target);
+      _dmLastTarget = target;
+    } else {
+      /* seek / 大幅快进(等价原 _isBigJump 分支, 阈值口径逐字沿用): 清场并重新定位, 不回补 */
+      var seekThreshold = Math.max(2, _playbackSpeed * 1.2 + 1);
+      if (Math.abs(target - _dmLastTarget) > seekThreshold) {
+        clearStage();                      /* 内部把 _dmCursor/_dmLastTarget/_dmPend 一并复位 */
+        _dmCursor = _dmSeekCursor(target);
+        _dmLastTarget = target;
+        return;
+      }
+      /* 小幅后退(等价原 sec < _lastDispatchTime 分支): 既不回补也不推进 */
+      if (target < _dmLastTarget) return;
+      _dmLastTarget = target;
+    }
+
+    /* 先补发排队中的(时间更早, 优先级更高), 再发新到点的 */
+    _dmPendFlush(target);
+    while (_dmCursor < _dmList.length && _dmList[_dmCursor].t <= target) {
+      var it = _dmList[_dmCursor++];
+      if (!isModeAllowedByStyle(it.mode)) continue;
+      if (createDanmakuDom(it.c) === false) {
+        if (_dmPend.length >= DM_PEND_MAX) _dmPend.shift();
+        _dmPend.push(it);
+      }
+    }
+  }
+
+  // ---------------------------------------------------------------------
+  // rAF 驱动: 取代"每 500ms 的 IPC 事件直接触发一次整秒批量"。
+  // ★ 自门控: 无数据 / 暂停 / 被遮挡 任一成立即主动停表(不再 requestAnimationFrame)。
+  //   本窗在 tauri.conf.json 里是 backgroundThrottling:"disabled", 系统不会替我们节流,
+  //   停表必须由这里自己负责, 否则窗口隐藏时会空转耗电。重新点火统一走 _dmKick()。
+  // ---------------------------------------------------------------------
+  var _dmRaf = 0;
+  function _dmTickable() {
+    return !!(_dmList && _dmList.length) && !_isPaused && !_isOccluded;
+  }
+  function _dmTick() {
+    _dmRaf = 0;
+    if (!_dmTickable()) return;
+    dispatchDanmaku(playbackNow());
+    _dmRaf = requestAnimationFrame(_dmTick);
+  }
+  function _dmKick() {
+    if (_dmRaf || !_dmTickable()) return;
+    _dmRaf = requestAnimationFrame(_dmTick);
+  }
+  function _dmStopRaf() {
+    if (_dmRaf) { cancelAnimationFrame(_dmRaf); _dmRaf = 0; }
+  }
+
+  // =====================================================================
+  // 清空所有弹幕
+  // =====================================================================
+  function clearStage() {
+    while (stage.firstChild) {
+      stage.removeChild(stage.firstChild);
+    }
+    _activeDoms = [];
+    _trackAlloc = {};
+    _hoveredDm = null;   /* 元素已随 stage 一并销毁, 无需走 _dmSetHover 的解冻顺延(记录同时被清空) */
+    /* [dmroot-20260814] 调度游标与待发队列同步归零: 二者是"已发到哪儿 / 还欠哪些"的账本,
+       弹幕全清后必须一起复位, 否则 seek 之后会按旧账继续推进、或把上一段的弹幕补发出来。 */
+    _dmCursor = -1;
+    _dmLastTarget = -1;
+    _dmPend = [];
+  }
+
+  // =====================================================================
+  // 暂停/恢复所有弹幕
+  // =====================================================================
+  function setPaused(paused) {
+    if (_isPaused === paused) return;
+    _isPaused = paused;
+    /* [dmroot-20260814] 弹幕时钟与 CSS 动画同相开合 —— 这是"暂停恢复后新弹幕碾压旧弹幕"的根治点 */
+    dmClockSetRunning(!paused);
+    for (var i = 0; i < _activeDoms.length; i++) {
+      if (paused) {
+        _activeDoms[i].classList.add('paused');
+      } else {
+        _activeDoms[i].classList.remove('paused');
+      }
+    }
+    if (paused) _dmStopRaf(); else _dmKick();
+  }
+
+  // =====================================================================
+  // ★★★ 窗口 resize 监听（[5fix-5 20260711] 零干预策略: 不清空·不迁移·不重发）★★★
+  //
+  // 修复史:
+  //   v1: resize → clearStage() + 重发 ⇒ 弹幕全部消失重新冒出(观感"重新加载")
+  //   v2: 保留弹幕 + left 按新旧宽度比例迁移 ⇒ 两个新缺陷:
+  //       ① 迁移瞬间整体横跳 (ratio-1)×出生点 像素;
+  //       ② 弹幕实际渲染位置 = left + translateX(行程按【出生时宽度】固化在 keyframes 里),
+  //          迁移出生点后行程终点错位 → 变宽时未出左缘动画就结束(屏中凭空消失)。
+  //   v3(现): keyframes 只增不删(见 ensureScrollKeyframes) → 在飞弹幕的动画全程有效,
+  //       按原几何走完剩余旅程(窗口内绝对位置零跳变, 左缘完整退出); 新弹幕自动用新宽度动画。
+  //       resize 处理器仅剩: 清尺寸覆盖 + 备好新宽度 keyframes + 首载 pending 兜底。
+  // =====================================================================
+  var _resizeTimer = null;
+  window.addEventListener('resize', function() {
+    if (_resizeTimer) clearTimeout(_resizeTimer);
+    _resizeTimer = setTimeout(function() {
+      _resizeTimer = null;
+      _overrideViewWidth = 0;
+      _overrideViewHeight = 0;
+      /* [7req-3a 20260711] 非全屏态尺寸变化 → 刷新字号缩放基准(全屏态绝不采, 保基准恒为非全屏值) */
+      if (!_isFullscreen) _windowedViewHeight = getViewHeight();
+      console.log('[DanmakuOverlay] resize →', window.innerWidth, 'x', window.innerHeight);
+      ensureScrollKeyframes();
+      // ★ 首次加载兜底：仅在还没首次 dispatch 过时才触发（保留原意图，不破坏首次加载）★
+      if (_pendingDispatch) {
+        _pendingDispatch = false;
+        if (_pendingDispatchTimer) { clearTimeout(_pendingDispatchTimer); _pendingDispatchTimer = null; }
+        if (_comments.length && _currentTime > 0) {
+          _dmAnchorIfIdle(_currentTime);   /* [dmroot-20260814] 仅在时钟未建立时锚定, 随后交给 rAF 发车 */
+          _dmKick();
+        }
+      }
+    }, 100);
+  });
+
+  // =====================================================================
+  // ★★★ 遮挡检测：当其他应用覆盖到 MPV 之上后再回到前台时，避免弹幕全部堆在右侧起点 ★★★
+  // 根因：Chromium 对被遮挡的子窗口可能暂停 CSS 动画；恢复时所有"卡在起点"的弹幕同时启动 → 观感堆叠
+  // 修复：visibilitychange 监听
+  //   - 隐藏时：暂停新的 dispatch（避免堆积）
+  //   - 恢复时：清掉超过 1 秒仍滞留在右起点的"僵尸弹幕"（DOM 已挂载但动画未推进）
+  // =====================================================================
+  var _isOccluded = false;
+  document.addEventListener('visibilitychange', function() {
+    _isOccluded = document.hidden;
+    /* [dmroot-20260814] 遮挡期同样冻结弹幕时钟: Chromium 对被遮挡子窗口可能暂停 CSS 动画(见上方根因),
+       若簿记继续按真实时间走, 恢复瞬间全部轨道会被误判为空闲 → 新弹幕碾过仍停在屏上的旧弹幕。
+       (若遮挡时长超过 seek 阈值, 恢复后的第一次时间同步会走大跳分支 clearStage, 与本处互不冲突。) */
+    dmClockSetRunning(!_isOccluded);
+    if (_isOccluded) { _dmStopRaf(); return; }
+    {
+      // 恢复时：清扫卡在右起点的僵尸弹幕（左坐标接近 viewWidth 且挂载超过 1 秒）
+      try {
+        var nowMs = (typeof performance !== 'undefined' && performance.now) ? performance.now() : Date.now();
+        var viewW = getViewWidth();
+        var threshold = viewW - 50;
+        var toRemove = [];
+        for (var i = 0; i < _activeDoms.length; i++) {
+          var el = _activeDoms[i];
+          if (!el || !el._spawnedAt) continue;
+          if (nowMs - el._spawnedAt < 1000) continue;
+          // 仅检测滚动弹幕（mode 1/6 的 style.left 是绝对像素）
+          if (!el.style || !el.style.left || !/px$/.test(el.style.left)) continue;
+          // [5fix-5 20260711] 用真实渲染位置(getBoundingClientRect 含 transform)判定"卡在右缘":
+          //   原判据 parseFloat(el.style.left) 恒等于出生点(滚动位移全在 transform 里, left 终生不变)
+          //   → 挂载 >1s 的健康在飞弹幕也会被整批误杀(遮挡恢复后弹幕集体消失的隐性根源)。
+          var leftVal = 0;
+          try { leftVal = el.getBoundingClientRect().left; } catch (_rectErr) { continue; }
+          if (leftVal >= threshold) toRemove.push(el);
+        }
+        for (var j = 0; j < toRemove.length; j++) {
+          /* [dmroot-20260814] 被清扫的若正是悬停冻结的那条 → 先正常解冻, 否则 _hoveredDm 会指向
+             已移除的节点, 把它占的那一行永久挂起(轨道泄漏)。 */
+          if (toRemove[j] === _hoveredDm) _dmSetHover(null);
+          try { toRemove[j].remove(); } catch (_e) {}
+          var idx = _activeDoms.indexOf(toRemove[j]);
+          if (idx >= 0) _activeDoms.splice(idx, 1);
+        }
+      } catch (_e) {}
+    }
+    _dmKick();   /* [dmroot-20260814] 恢复可见 → 重新点火 rAF */
+  });
+
+  // =====================================================================
+  // IPC 接收（从 main.js 推送）
+  // =====================================================================
+
+  // ★★★ 子窗口就绪通知 ★★★
+  // main.js 在 SetParent + resizeChild 完成后发送此消息，
+  // 表示子窗口挂载和初始尺寸同步已完成，可以安全渲染弹幕了。
+  ipcRenderer.on('danmaku-overlay-ready', function(event, data) {
+    console.log('[DanmakuOverlay] ★ 子窗口就绪, 尺寸:', data && data.width, 'x', data && data.height);
+    // ★★★ 首次加载尺寸覆盖：使用 main.js 通过 IPC 传递的已知正确尺寸 ★★★
+    // 此时 window.innerWidth/Height 可能仍为初始值（SynchronizeVisualProperties 尚未到达），
+    // 但 data.width/height 来自 Win32 getClientSize()，是 100% 正确的。
+    // ★★★ DPI 修正：getClientSize 返回物理像素，CSS 渲染使用 CSS 像素（逻辑像素）。★★★
+    // 例：150% DPI 下物理 1920px → CSS 1280px。必须除以 devicePixelRatio 转换，
+    // 否则弹幕 el.style.left 会被设为超出可见区域的值。
+    if (data && data.width > 0 && data.height > 0) {
+      var dpr = window.devicePixelRatio || 1;
+      _overrideViewWidth = Math.round(data.width / dpr);
+      _overrideViewHeight = Math.round(data.height / dpr);
+
+    }
+    /* [7req-3a 20260711] wire 就绪尺寸同样只在非全屏态刷新字号基准 */
+    if (!_isFullscreen) _windowedViewHeight = getViewHeight();
+    ensureScrollKeyframes();
+    // 如果有待渲染的弹幕数据（在 ready 之前通过 queue 收到的），立即调度
+    if (_comments.length && _currentTime > 0) {
+      clearStage();
+      // ★★★ 首次加载修复：不立即渲染，等 resize 事件确认 innerWidth/Height 已更新 ★★★
+      // resizeChild 的 WM_SIZE 尚在跨进程传递中，设置标志让 resize handler 消费。
+      // 200ms setTimeout 兜底：覆盖层已存在（无 resizeChild、不触发 resize）的场景。
+      _pendingDispatch = true;
+      if (_pendingDispatchTimer) clearTimeout(_pendingDispatchTimer);
+      _pendingDispatchTimer = setTimeout(function() {
+        if (_pendingDispatch) {
+          _pendingDispatch = false;
+          _pendingDispatchTimer = null;
+          _dmAnchorIfIdle(_currentTime);   /* [dmroot-20260814] 仅在时钟未建立时锚定, 随后交给 rAF 发车 */
+          _dmKick();
+        }
+      }, 200);
+    }
+  });
+
+  // 加载弹幕数据
+  ipcRenderer.on('danmaku-load', function(event, data) {
+    // === Phase 2 P2.2: 会话 gen 校验(防跨集污染第三层防御)===
+    // 仅当 data 携带 loadGen 字段时校验;不携带时按改前行为处理(向后兼容)
+    if (data && typeof data.loadGen === 'number') {
+      if (data.loadGen < _loadGen) {
+        console.warn('[DanmakuOverlay] ⚠ 收到陈旧会话弹幕 loadGen=' + data.loadGen + ' < 当前 ' + _loadGen + ',已拒绝');
+        return;
+      }
+      _loadGen = data.loadGen;
+    }
+    console.log('[DanmakuOverlay] 收到弹幕数据:', data.comments ? data.comments.length : 0, '条', (data && typeof data.loadGen === 'number') ? ('(gen=' + data.loadGen + ')') : '');
+    clearStage();
+    _comments = data.comments || [];
+    /* [dmroot-20260814] 一次性解析 + 按时间排序为时间轴列表(内部同时复位游标/上次时刻);
+       取代原秒桶预解析, 海量弹幕下调度从"每整秒一批"变为按浮点时刻摊还 O(1)/帧。 */
+    _rebuildDanmakuList();
+    if (data.config) {
+      _config = Object.assign(_config, data.config);
+      /* [dmroot-20260814] 该分支可能携带字号/字体族 → 实测宽缓存与字体串一并失效 */
+      _dmInvalidateMeasure();
+    }
+    ensureScrollKeyframes();
+    // 如果有当前时间，延迟到 resize 确认 innerWidth/Height 更新后再渲染
+    // [R7a 20260621] 根治"匹配成功但不显示弹幕": 原仅在 _currentTime>0 时挂 pending; 记忆自动开启在 playlist-updated 后仅 1500ms 触发,
+    //   新视频首帧/playback-time 常未到 → _currentTime===0 → 数据已到却跳过渲染且不重试。改为: 无论是否就绪都挂 pending,
+    //   并每 200ms 重试, 直到 _currentTime>0(首帧到)即刻 dispatch(最多 ~8s 兜底, 防永久挂起)。
+    _pendingDispatch = true;
+    if (_pendingDispatchTimer) clearTimeout(_pendingDispatchTimer);
+    var _r7aTries = 0;
+    var _r7aTry = function() {
+      if (!_pendingDispatch) return;
+      if (_comments.length && _currentTime > 0) {
+        _pendingDispatch = false;
+        _pendingDispatchTimer = null;
+        _dmAnchorIfIdle(_currentTime);   /* [dmroot-20260814] 仅在时钟未建立时锚定, 随后交给 rAF 发车 */
+        _dmKick();
+      } else if (_r7aTries++ < 40) {
+        _pendingDispatchTimer = setTimeout(_r7aTry, 200);
+      } else {
+        _pendingDispatch = false;
+        _pendingDispatchTimer = null;
+      }
+    };
+    _pendingDispatchTimer = setTimeout(_r7aTry, 200);
+  });
+
+  // 时间同步（每秒由 tracker 推送）
+  ipcRenderer.on('danmaku-time-update', function(event, data) {
+    _currentTime = (data.position || 0) - (_config.delay || 0);
+
+    // ★ 同步播放倍速，并按比例调整已有弹幕的动画速率 ★
+    // [批次3·F3 20260712] 用 Web Animations API 的 playbackRate 变速, 取代原"改 animationDuration"。
+    //   根因(CSS 规范): 运行中动画改 duration 会按"已流逝时间/新时长"重映射进度 → 1x→2x 时已飞 40%
+    //   的弹幕瞬跳到 80%、已过半的直接 animationend 消失(半屏弹幕蒸发); 2x→1x 全体向右回跳。
+    //   playbackRate 只改推进速率、保持当前进度点 → 平滑变速无跳变。getAnimations 不可用时回退旧法。
+    if (typeof data.speed === 'number' && data.speed > 0) {
+      var oldSpeed = _playbackSpeed;
+      _playbackSpeed = data.speed;
+      if (oldSpeed !== _playbackSpeed) {
+        for (var j = 0; j < _activeDoms.length; j++) {
+          var dm = _activeDoms[j];
+          try {
+            if (typeof dm.getAnimations === 'function') {
+              var anims = dm.getAnimations();
+              if (anims && anims.length) {
+                for (var a = 0; a < anims.length; a++) {
+                  // 新建弹幕的 scrollDuration 已按 _playbackSpeed 缩放(见 createDanmakuDom); 在飞弹幕
+                  //   出生时按 oldSpeed 缩放过, 故其"相对基准"的播放速率 = 新速/旧速。
+                  anims[a].playbackRate = _playbackSpeed / oldSpeed * (anims[a].playbackRate || 1);
+                }
+                continue;
+              }
+            }
+          } catch (_waErr) {}
+          // 回退: 无 Web Animations API → 沿用旧的改 duration(有跳变, 但不在现代 WebView2 触达)
+          var cs = getComputedStyle(dm);
+          var curDur = parseFloat(cs.animationDuration);
+          if (curDur > 0) {
+            dm.style.animationDuration = (curDur * (oldSpeed / _playbackSpeed)) + 's';
+          }
+        }
+        /* [dmtrack-20260713·经对抗复核必改] 滚动轨记录随倍速重定基准: tailX 是 spawnAt/tailStartX 的线性
+           时间函数, 只缩放 v/exitAt 会让"换速前已飞行段"被按新速折算 → 头程/追及判定换速后系统性失真。
+           正确序: 先用旧 v 结算当前 tailX 写回 tailStartX、spawnAt 置 now, 再缩放 v; exitAt 的
+           剩余时长按 旧速/新速 缩放(与上方 playbackRate 对在飞动画的作用精确同构)。
+           [dmroot-20260814] 两点跟改: ① 时基换成 dmNow(), 与记录里的 spawnAt 严格同源;
+           ② freeAt 已随异向快捷通道一并移除, 此处不再重定基准。 */
+        try {
+          var _nowRt = dmNow();
+          var _remainRatio = oldSpeed / _playbackSpeed;
+          for (var _tk in _trackAlloc) {
+            if (_tk.charAt(0) !== 's') continue;
+            var _rec = _trackAlloc[_tk];
+            if (!_rec || typeof _rec !== 'object') continue;
+            var _elapsedRt = (_nowRt - _rec.spawnAt) / 1000;
+            _rec.tailStartX = (_rec.dir === 6) ? (_rec.tailStartX + _rec.v * _elapsedRt) : (_rec.tailStartX - _rec.v * _elapsedRt);
+            _rec.spawnAt = _nowRt;
+            _rec.v = _rec.v * (_playbackSpeed / oldSpeed);
+            _rec.exitAt = _nowRt + Math.max(0, _rec.exitAt - _nowRt) * _remainRatio;
+          }
+        } catch (_trkErr) {}
+      }
+    }
+
+    // ★ 自愈机制：当MPV正在播放(paused=false)但弹幕处于冻结态(_isPaused=true)时，
+    //   强制恢复弹幕动画，绕过setPaused内部的短路判断，修复IPC消息丢失导致的永久冻结 ★
+    var shouldPause = !!data.paused;
+    if (!shouldPause && _isPaused) {
+      _isPaused = false;
+      /* [dmroot-20260814] 自愈路径刻意绕开 setPaused 的短路判断, 因此必须在此同步开钟,
+         否则弹幕时钟会永久停摆(轨道记录再也不到期 = 全轨占满 → 弹幕彻底不出)。 */
+      dmClockSetRunning(true);
+      for (var i = 0; i < _activeDoms.length; i++) {
+        _activeDoms[i].classList.remove('paused');
+      }
+    } else {
+      setPaused(shouldPause);
+    }
+    /* [dmroot-20260814] 以 mpv 报来的权威位置重锚插值时钟(每 500ms 一次, 误差不累积),
+       随后由 rAF 按每条弹幕自己的浮点时刻发车, 取代原来的整秒批量。 */
+    _dmAnchor(_currentTime);
+    if (!_isPaused) _dmKick();
+  });
+
+  // 清空弹幕
+  ipcRenderer.on('danmaku-clear', function(event) {
+    console.log('[DanmakuOverlay] 清空弹幕');
+    clearStage();
+    _comments = [];
+    _dmList = null;   // [dmroot-20260814] 同步释放时间轴列表(数 MB comments 的解析副本), 防跨片滞留
+    _dmStopRaf();     // 无数据 → 立即停表, 不留空转
+    /* [mega9req-20260621] R4: 清空(关闭/换视频)时复位会话 gen → 杜绝"上一视频残留的高 _loadGen 把下一视频的弹幕 load 当陈旧拒收"导致的串台/不显示 */
+    _loadGen = 0;
+  });
+
+  // ★★★ 更新配置（批次4核心：设置面板调整后实时生效）★★★
+  ipcRenderer.on('danmaku-update-config', function(event, config) {
+    console.log('[DanmakuOverlay] 配置更新:', JSON.stringify(config));
+    _config = Object.assign(_config, config);
+    /* 只要携带 fontFamily 字段(含空串)就处理：非空使用所选字体，空串回退到随客户端内置的方正粗圆。 */
+    if (config.hasOwnProperty('fontFamily')) {
+      try {
+        var _dmf = config.fontFamily ? ("'" + config.fontFamily + "'") : "'PolarisNavFZ'";
+        document.documentElement.style.setProperty('--dm-font-family', _dmf);
+      } catch (_) {}
+    }
+    /* [dmroot-20260814] 字号或字体族任一变化都会改变真实测宽结果 → 字体串与测量缓存一并失效,
+       下一条弹幕立刻按新字体重新实测。在飞弹幕保持原几何不动, 与本处"不清场"的既有策略一致。 */
+    _dmInvalidateMeasure();
+    ensureScrollKeyframes();
+    // ★★★ 修复：不再执行 clearStage() + 单秒 dispatchDanmaku()。★★★
+    // 旧逻辑：clearStage() 销毁全部可见弹幕 → dispatchDanmaku 仅重建当前1秒
+    //         → 屏幕近乎空白，需等待 scrollDuration 秒才自然恢复密度。
+    // 新逻辑：已在飞行中的弹幕保持原有CSS动画继续滚动直到自然消失，
+    //         后续由 danmaku-time-update 每秒触发的新弹幕自动使用新配置渲染。
+    //         参数调节过程中弹幕始终可见，视觉过渡平滑自然。
+  });
+
+  // [7req-3a 20260711] mpv 全屏态跟踪: Rust 事件读取器观察 mpv fullscreen 属性后 app.emit 广播
+  //   topbar-state{fullscreen}(f键/双击/bFS/空白双击四路全覆盖, 见 mpv_ctrl.rs id15)。
+  //   按字段合并(与 mpv-overlay.html 同款防御: 单字段事件不误动其它态);
+  //   全屏→非全屏切换瞬间立即重采字号基准(此刻窗口尺寸即非全屏尺寸, 不必等 resize 去抖)。
+  ipcRenderer.on('topbar-state', function(event, st) {
+    if (!st || !('fullscreen' in st)) return;
+    var fs = !!st.fullscreen;
+    if (fs === _isFullscreen) return;
+    _isFullscreen = fs;
+    if (!fs) {
+      /* 退出全屏: 跟随器随即把弹幕窗缩回非全屏矩形; 200ms 后采基准(与 resize 100ms 去抖错峰, 双保险) */
+      setTimeout(function() { if (!_isFullscreen) _windowedViewHeight = getViewHeight(); }, 200);
+    }
+  });
+
+  // [cursorroot-20260918 用户拍板·底层根治] 原"预览窗修复"(底边 15px mousemove → danmaku-force-mpv-mouse-update →
+  //   向 mpv 投递合成 WM_MOUSEMOVE)已移除: 同一坐标转发机制会清掉 mpv 的鼠标跟踪(光标自动隐藏失效); 弹幕层在 Tauri 下
+  //   恒为穿透窗、本监听从不触发; osc-cinema.lua 的缩略图预览命中区亦已封门([mpvfix4-AB1] kopBottomBarHit=false)。
+
+  // =====================================================================
+  // ★★★ 弹幕悬停暂停（纯坐标命中检测）★★★
+  //
+  // .dm 元素设为 pointer-events:none 以确保 setIgnoreMouseEvents(true,{forward:true})
+  // 的窗口透明性永远不被动态切换（根因：Electron forward:true 遇到 pointer-events:auto
+  // 元素会临时移除 WS_EX_TRANSPARENT，导致覆盖层截获点击→误触 togglePause 冻结弹幕）。
+  //
+  // 由于 pointer-events:none 的元素不会被 elementFromPoint() 返回，
+  // 改用 getBoundingClientRect() 手动遍历活动弹幕做坐标命中检测。
+  // 仅在命中状态变化时操作 DOM，性能开销可忽略。
+  //
+  // [dmroot-20260814] 命中后的冻结/解冻统一交给 _dmSetHover: 除了原来的 animationPlayState,
+  //   还要把该弹幕所在的行整体挂起(否则后车照常放行 = 必现碾压), 并在解冻时按实际冻结时长
+  //   顺延它自己的轨道记录。判定逻辑本身逐字保留。
+  // =====================================================================
+  document.addEventListener('mousemove', function(e) {
+    var found = null;
+    for (var i = _activeDoms.length - 1; i >= 0; i--) {
+      var rect = _activeDoms[i].getBoundingClientRect();
+      if (rect.width > 0 && rect.height > 0 &&
+          e.clientX >= rect.left && e.clientX <= rect.right &&
+          e.clientY >= rect.top && e.clientY <= rect.bottom) {
+        found = _activeDoms[i];
+        break;
+      }
+    }
+    _dmSetHover(found);
+  });
+
+  /* [dmroot-20260814] 指针移出覆盖层时补一次解冻。没有它: 最后一次 mousemove 的命中会永久保留
+     —— 原实现的后果只是那条弹幕停在屏上不动(下次 mousemove 自愈), 而引入悬停冻结轨之后, 它占的
+     那一行也会被永久挂起 = 白白少一条轨道。这是本批新增机制必须自己配平的生命周期缺口。 */
+  document.addEventListener('mouseleave', function () { _dmSetHover(null); });
+
+  // 初始化：预生成当前视口宽度的滚动动画
+  ensureScrollKeyframes();
+  /* [7req-3a 20260711] 初始基准: 页面加载即记一次(此刻必非全屏起播窗口尺寸或初始 conf 尺寸;
+     后续 ready/resize 持续校准, 全屏期间冻结) */
+  if (!_isFullscreen) _windowedViewHeight = getViewHeight();
+  /* [dmroot-20260814] 字体文件就绪前 canvas 会按回退字体测量(.dm 的 @font-face 带 font-display:block,
+     PolarisNavFZ 是本地文件、通常毫秒级到位, 但不能假设)。就绪后清一次缓存, 后续全部按真实字体重测。 */
+  try {
+    if (document.fonts && document.fonts.ready && typeof document.fonts.ready.then === 'function') {
+      document.fonts.ready.then(function () { _dmInvalidateMeasure(); });
+    }
+  } catch (_fontsErr) {}
+  console.log('[DanmakuOverlay] ✓ 弹幕覆盖层已就绪, 视口:', window.innerWidth, 'x', window.innerHeight);
+
+  // [7req-B3 20260711] 渲染器就绪回报: 弹幕窗被 owner 级联销毁后重建时, 重建瞬间在途的 danmaku-load
+  //   emit 因监听器未注册而整包丢失(Tauri 事件不排队) → 本页脚本全部监听器已在上方注册完毕,
+  //   此刻回报 Rust(danmaku_renderer_ready) 按缓存补投一次(仅当会话代未变; 常驻页首载时无缓存=零副作用)。
+  try { ipcRenderer.invoke('danmaku-renderer-ready').catch(function() {}); } catch (_rrErr) {}
+
+  // =====================================================================
+  // === Phase 2 P2.2: beforeunload 卫生清理 ==============================
+  // =====================================================================
+  // 设计目的:
+  //   窗口被关闭/重载时,主动 clearTimeout 那些未决定时器句柄,
+  //   避免悬空回调在浏览器卸载过程中触发任何不期望的状态变更。
+  //
+  // 现实风险评估:
+  //   Electron 在销毁 webContents 时会停止所有定时器和事件循环,所以这一步
+  //   严格说来是"防御性卫生改进",不修复已知具体 BUG。但是它让代码意图更清晰,
+  //   且若未来某天浏览器卸载顺序变化,这层保险能避免回归。
+  window.addEventListener('beforeunload', function() {
+    try {
+      if (_pendingDispatchTimer) {
+        clearTimeout(_pendingDispatchTimer);
+        _pendingDispatchTimer = null;
+      }
+      if (_resizeTimer) {
+        clearTimeout(_resizeTimer);
+        _resizeTimer = null;
+      }
+      _pendingDispatch = false;
+      _dmStopRaf();   /* [dmroot-20260814] 与上面的定时器同理, 卸载前主动停掉 rAF 循环 */
+    } catch (_) {}
+  });
+</script>
+
+
+</body></html>

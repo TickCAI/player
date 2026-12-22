@@ -1,0 +1,260 @@
+ 
+
+html {
+  --nv-ease: cubic-bezier(0.25, 1, 0.5, 1);
+   
+  --nv-spring: linear(0, 0.0119, 0.0442, 0.0917, 0.1503, 0.2164, 0.2868, 0.3591, 0.4312, 0.5015, 0.5688, 0.6321, 0.6907, 0.7444, 0.7928, 0.836, 0.8741, 0.9072, 0.9356, 0.9596, 0.9796, 0.9959, 1.0089, 1.0191, 1.0267, 1.0321, 1.0357, 1.0377, 1.0384, 1.0381, 1.037, 1.0352, 1.033, 1.0305, 1.0279, 1.0251, 1.0223, 1.0196, 1.017, 1.0145, 1.0122, 1.0102, 1.0083, 1.0066, 1.0051, 1.0038, 1.0026, 1.0017, 1.0009, 1.0003, 0.9997, 0.9993, 0.999, 0.9988, 0.9986, 0.9986, 1);
+}
+ 
+html.nv-a {
+  --nv-rest-bg: rgba(0, 0, 0, 0.16); --nv-rest-border: transparent; --nv-rest-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22); --nv-rest-filter: blur(20px) saturate(110%);
+  --nv-ink: rgba(255, 255, 255, 0.95);
+  --nv-hi-bg: rgba(255, 255, 255, 0.96); --nv-hi-bg-in: rgba(255, 255, 255, 0.96); --nv-hi-border: transparent; --nv-hi-ink: #1a1a1a;
+  --nv-hi-shadow: 0 6px 16px rgba(0, 0, 0, 0.26); --nv-hi-shadow-in: 0 3px 10px rgba(0, 0, 0, 0.22);
+  --nv-sel-bg-in: rgba(255, 255, 255, 0.96); --nv-sel-ink: #1a1a1a; --nv-sel-shadow-in: 0 2px 8px rgba(0, 0, 0, 0.16);
+  --nv-dim-bg-in: rgba(255, 255, 255, 0.12); --nv-dim-ring: inset 0 0 0 1px rgba(255, 255, 255, 0.36);
+  --nv-av-shadow: 0 6px 16px rgba(0, 0, 0, 0.26);
+   
+  --pp-bg: rgba(0, 0, 0, 0.42);
+  --pp-filter: blur(26px) saturate(110%);
+  --pp-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 18px 44px rgba(0, 0, 0, 0.34);
+  --pp-ink: rgba(255, 255, 255, 0.95);
+  --pp-ink2: rgba(255, 255, 255, 0.58);
+  --pp-ink3: rgba(255, 255, 255, 0.42);
+  --pp-line: rgba(255, 255, 255, 0.12);
+  --pp-card: rgba(255, 255, 255, 0.08);
+  --pp-card-ring: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+  --pp-hi-bg: rgba(255, 255, 255, 0.96);
+  --pp-hi-ink: #1a1a1a;
+  --pp-hi-ink2: rgba(0, 0, 0, 0.55);
+  --pp-hi-shadow: 0 3px 10px rgba(0, 0, 0, 0.22);
+  --pp-dim-bg: rgba(255, 255, 255, 0.12);
+  --pp-dim-ring: inset 0 0 0 1px rgba(255, 255, 255, 0.36);
+}
+ 
+html.nv-a.nv-hero-bright { --nv-rest-bg: rgba(0, 0, 0, 0.40); --nv-rest-filter: blur(20px) saturate(110%) brightness(0.92); --pp-bg: rgba(0, 0, 0, 0.52); }
+
+ 
+ 
+html.nv-on .lib-nav-server-btn, html.nv-on .pw-view-switch-btn, html.nv-on .cb-src-dropdown-btn, html.nv-on .cb-src-history-btn,
+html.nv-on .lib-nav-search-pill.lib-nav-search-icon-btn, html.nv-on .lib-nav-center, html.nv-on .pw-userbar-pill, html.nv-on .window-controls {
+  background: var(--nv-rest-bg) !important; border: 1px solid var(--nv-rest-border) !important; box-shadow: var(--nv-rest-shadow) !important;
+}
+html.nv-on:not(.fx-lite) .lib-nav-server-btn, html.nv-on:not(.fx-lite) .pw-view-switch-btn, html.nv-on:not(.fx-lite) .cb-src-dropdown-btn, html.nv-on:not(.fx-lite) .cb-src-history-btn,
+html.nv-on:not(.fx-lite) .lib-nav-search-pill.lib-nav-search-icon-btn, html.nv-on:not(.fx-lite) .lib-nav-center, html.nv-on:not(.fx-lite) .pw-userbar-pill, html.nv-on:not(.fx-lite) .window-controls {
+  -webkit-backdrop-filter: var(--nv-rest-filter) !important; backdrop-filter: var(--nv-rest-filter) !important;
+}
+html.nv-on .lib-nav-server-btn, html.nv-on .pw-view-switch-btn, html.nv-on .cb-src-dropdown-btn, html.nv-on .cb-src-history-btn,
+html.nv-on .lib-nav-search-pill.lib-nav-search-icon-btn {
+  color: var(--nv-ink) !important;
+  transition: background .25s var(--nv-ease), border-color .25s var(--nv-ease), box-shadow .25s var(--nv-ease), color .25s var(--nv-ease), scale .25s var(--nv-ease) !important;
+}
+ 
+html.nv-on .lib-nav-server-btn *:not(.lib-nav-server-avatar, .lib-nav-server-avatar *), html.nv-on .pw-view-switch-btn *, html.nv-on .cb-src-dropdown-btn *, html.nv-on .cb-src-history-btn * { color: inherit !important; }
+html.nv-on .pw-userbar-pill > button, html.nv-on .pw-userbar-pill > .v10-tracking-entry-btn, html.nv-on .window-controls > button, html.nv-on .lib-nav-center > .lib-nav-item {
+  color: var(--nv-ink) !important; background: transparent !important; box-shadow: none !important;
+  transition: background .25s var(--nv-ease), color .25s var(--nv-ease), box-shadow .25s var(--nv-ease), scale .25s var(--nv-ease) !important;
+}
+html.nv-on .v10-tracking-entry-btn svg { stroke: currentColor !important; }
+html.nv-on .lib-nav-search-pill.lib-nav-search-icon-btn:hover svg { transform: none !important; }
+
+ 
+html.nv-on .lib-nav-server-btn:hover, html.nv-on .pw-view-switch-btn:hover, html.nv-on .cb-src-dropdown-btn:hover, html.nv-on .cb-src-history-btn:hover,
+html.nv-on .lib-nav-search-pill.lib-nav-search-icon-btn:hover,
+html.nv-on .lib-nav-server-btn:focus-visible, html.nv-on .pw-view-switch-btn:focus-visible, html.nv-on .cb-src-dropdown-btn:focus-visible, html.nv-on .cb-src-history-btn:focus-visible {
+  background: var(--nv-hi-bg) !important; border-color: var(--nv-hi-border) !important; color: var(--nv-hi-ink) !important; box-shadow: var(--nv-hi-shadow) !important; scale: 1.03;
+}
+html.nv-on .pw-userbar-pill > button:hover, html.nv-on .pw-userbar-pill > .v10-tracking-entry-btn:hover, html.nv-on .window-controls > button:hover,
+html.nv-on .pw-userbar-pill > button:focus-visible, html.nv-on .window-controls > button:focus-visible {
+  background: var(--nv-hi-bg-in) !important; color: var(--nv-hi-ink) !important; box-shadow: var(--nv-hi-shadow-in) !important; transform: none !important; scale: 1.03;
+}
+html.nv-on .window-controls > #close-btn:hover { background: #FF5F57 !important; color: #fff !important; box-shadow: 0 2px 8px rgba(255, 95, 87, 0.4) !important; }
+html.nv-on .lib-nav-center > .lib-nav-item:not(.active):hover { background: var(--nv-hi-bg-in) !important; color: var(--nv-hi-ink) !important; box-shadow: var(--nv-hi-shadow-in) !important; }
+ 
+html.nv-on .lib-nav-server-btn:active, html.nv-on .pw-view-switch-btn:active, html.nv-on .cb-src-dropdown-btn:active, html.nv-on .cb-src-history-btn:active,
+html.nv-on .lib-nav-search-pill.lib-nav-search-icon-btn:active, html.nv-on .pw-userbar-pill > button:active, html.nv-on .pw-userbar-pill > .v10-tracking-entry-btn:active,
+html.nv-on .window-controls > button:active { scale: 0.96; transition-duration: .12s !important; }
+ 
+html.nv-on .lib-nav-center > .lib-nav-item.active { background: var(--nv-sel-bg-in) !important; color: var(--nv-sel-ink) !important; box-shadow: var(--nv-sel-shadow-in) !important; }
+html.nv-on .lib-nav-center:has(> .lib-nav-item:not(.active):hover) > .lib-nav-item.active { background: var(--nv-dim-bg-in) !important; color: var(--nv-ink) !important; box-shadow: var(--nv-dim-ring) !important; }
+ 
+html.nv-on .pw-userbar-avatar { transition: scale .25s var(--nv-ease), box-shadow .25s var(--nv-ease) !important; }
+html.nv-on .pw-userbar-avatar:hover { transform: none !important; scale: 1.03; box-shadow: 0 0 0 2px #fff, var(--nv-av-shadow) !important; }
+
+ 
+html.nv-a #pwViewSwitchMenu,
+html.nv-a #libNavServerDropdown,
+html.nv-a .lib-nav-server-flyout,
+html.nv-a .cb-page-container .cb-sidebar,
+html.nv-a .cb-page-container .cb-cloud-section,
+html.nv-a .cb-page-container #cbFolderFavoritesSection,
+html.nv-a #pwUserbarDropdown {
+  background: var(--pp-bg) !important;
+  border-color: transparent !important;
+  box-shadow: var(--pp-shadow) !important;
+  color: var(--pp-ink) !important;
+}
+html.nv-a:not(.fx-lite) #pwViewSwitchMenu,
+html.nv-a:not(.fx-lite) #libNavServerDropdown,
+html.nv-a:not(.fx-lite) .lib-nav-server-flyout,
+html.nv-a:not(.fx-lite) .cb-page-container .cb-sidebar,
+html.nv-a:not(.fx-lite) .cb-page-container .cb-cloud-section,
+html.nv-a:not(.fx-lite) .cb-page-container #cbFolderFavoritesSection,
+html.nv-a:not(.fx-lite) #pwUserbarDropdown {
+  -webkit-backdrop-filter: var(--pp-filter) !important;
+  backdrop-filter: var(--pp-filter) !important;
+}
+ 
+html.nv-a #libNavServerDropdown .lib-nav-server-panel-title,
+html.nv-a #pwUserbarDropdown .pw-userbar-dd-name,
+html.nv-a #pwUserbarDropdown .pw-userbar-dd-stat-val { color: var(--pp-ink) !important; }
+html.nv-a #pwUserbarDropdown .pw-userbar-dd-email,
+html.nv-a #pwUserbarDropdown .pw-userbar-dd-stat-label,
+html.nv-a .lib-nav-flyout-empty,
+html.nv-a .cb-folder-favorites-empty { color: var(--pp-ink2) !important; }
+html.nv-a .cb-md-sectlabel { color: var(--pp-ink3) !important; }
+ 
+html.nv-a .cb-md-divider { background: var(--pp-line) !important; }
+html.nv-a #pwUserbarDropdown .pw-userbar-dd-head { border-bottom-color: var(--pp-line) !important; }
+html.nv-a .lib-nav-cloud-support-note { color: var(--pp-ink3) !important; border-top-color: var(--pp-line) !important; }
+ 
+html.nv-a #pwUserbarDropdown .pw-userbar-dd-stat { background: var(--pp-card) !important; box-shadow: var(--pp-card-ring) !important; }
+html.nv-a .cb-folder-favorites-count { background: rgba(255, 255, 255, 0.12) !important; color: rgba(255, 255, 255, 0.72) !important; }
+ 
+html.nv-a .lib-nav-url-toggle { background: rgba(255, 255, 255, 0.10) !important; border-color: transparent !important; color: rgba(255, 255, 255, 0.8) !important; box-shadow: none !important; transition: background .2s ease, color .2s ease, box-shadow .2s ease !important; }
+html.nv-a .lib-nav-url-toggle:hover { background: var(--pp-hi-bg) !important; color: var(--pp-hi-ink) !important; box-shadow: var(--pp-hi-shadow) !important; }
+
+ 
+html.nv-a :is(.pw-view-switch-item, .lib-nav-server-item, .cb-md-mainrow, .cb-cloud-item, .cb-folder-item, .pw-userbar-dd-item, .cb-folder-favorite-item) {
+  --it-ink: var(--pp-ink); --it-ink2: var(--pp-ink2); --it-chev: rgba(255, 255, 255, 0.45); --it-btn: rgba(255, 255, 255, 0.14);
+  --it-pill: #fff; --it-pill-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+  color: var(--it-ink) !important;
+  transition: background .2s ease, color .2s ease, box-shadow .2s ease !important;
+}
+ 
+html.nv-a .lib-nav-server-flyout :is(.lns-srv-card, .lns-srv-add) { background: var(--pp-card) !important; border-color: transparent !important; box-shadow: var(--pp-card-ring) !important; }
+ 
+html.nv-a :where(.pw-view-switch-item, #libNavServerList > .lib-nav-server-item, .lib-nav-server-flyout > .lib-nav-server-item:not(.lns-srv-card):not(.lns-srv-add), .cb-md-mainrow, .cb-cloud-item, .cb-folder-item, .pw-userbar-dd-item, .cb-folder-favorite-item) { background: transparent !important; box-shadow: none !important; }
+ 
+html.nv-a :is(.pw-view-switch-item, .lib-nav-server-item, .cb-md-mainrow, .cb-cloud-item, .cb-folder-item, .pw-userbar-dd-item, .cb-folder-favorite-item):is(:hover, .is-active, .is-expanded, .is-current, .cb-md-active, .active) {
+  --it-ink: var(--pp-hi-ink); --it-ink2: var(--pp-hi-ink2); --it-chev: rgba(0, 0, 0, 0.45); --it-btn: rgba(0, 0, 0, 0.06);
+  --it-pill: rgba(0, 0, 0, 0.07); --it-pill-shadow: none;
+  background: var(--pp-hi-bg) !important; box-shadow: var(--pp-hi-shadow) !important;
+}
+ 
+html.nv-a :is(#pwViewSwitchMenu, #libNavServerList, .lib-nav-server-flyout, .cb-md-mainlist, .cb-cloud-section, #cbFolderFavoritesSection):has(> :is(.pw-view-switch-item, .lib-nav-server-item, .cb-md-mainrow, .cb-cloud-item):not(.is-active, .is-expanded, .is-current, .cb-md-active, .active):hover) > :is(.is-active, .is-expanded, .is-current, .cb-md-active, .active):not(:hover) {
+  --it-ink: var(--pp-ink); --it-ink2: var(--pp-ink2); --it-chev: rgba(255, 255, 255, 0.45); --it-btn: rgba(255, 255, 255, 0.14);
+  --it-pill: #fff; --it-pill-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+  background: var(--pp-dim-bg) !important; box-shadow: var(--pp-dim-ring) !important;
+}
+ 
+html.nv-a .cb-cloud-item .cb-cloud-settings-btn { background: var(--it-pill) !important; box-shadow: var(--it-pill-shadow) !important; color: #1a1a1a !important; }
+ 
+html.nv-a :is(.pw-view-switch-item, .lib-nav-server-item, .cb-md-mainrow, .cb-cloud-item, .cb-folder-item, .pw-userbar-dd-item, .cb-folder-favorite-item) :is(.lib-nav-server-item-name, .cb-md-name, .cb-cloud-name, .cb-folder-item-name, .pw-view-switch-item-ico, .lns-srv-add-icon, span:not([class]), .cb-folder-favorite-name) { color: var(--it-ink) !important; }
+ 
+html.nv-a :is(.pw-view-switch-item, .lib-nav-server-item, .cb-md-mainrow, .cb-cloud-item, .cb-folder-item, .pw-userbar-dd-item, .cb-folder-favorite-item) :is(.lib-nav-server-item-sub, .lib-nav-server-item-sub-type, .lib-nav-server-item-sub-sep, .lib-nav-server-item-sub-url, .lns-srv-count, .lns-srv-ago, .cb-md-sub, .cb-cloud-status, .cb-folder-item-arrow, .cb-folder-favorite-path, .cb-drive-kind-badge) { color: var(--it-ink2) !important; }
+html.nv-a :is(.pw-view-switch-item, .lib-nav-server-item, .cb-md-mainrow, .cb-cloud-item, .cb-folder-item, .cb-folder-favorite-item) :is(.lib-nav-server-item-chev-right, .cb-md-chev, .cb-cloud-arrow, .cb-folder-favorite-remove) { color: var(--it-chev) !important; }
+ 
+html.nv-a .cb-folder-favorite-remove:hover { background: var(--it-btn) !important; color: var(--it-ink) !important; }
+ 
+html.nv-a .lib-nav-server-flyout :is(.lib-nav-flyout-logout,.lns-srv-expand) { background: var(--it-btn) !important; border-color: transparent !important; box-shadow: none !important; color: var(--it-ink) !important; }
+html.nv-a .lib-nav-server-flyout :is(.lib-nav-flyout-logout,.lns-srv-expand):hover { background: var(--pp-hi-bg) !important; color: var(--pp-hi-ink) !important; box-shadow: var(--pp-hi-shadow) !important; }
+ 
+
+
+ 
+html.nv-a.vm-morph #pwViewSwitchMenu {
+  padding: 3px !important; min-width: 0 !important; box-sizing: border-box; border-radius: 19px !important; overflow: hidden !important;
+  background: var(--nv-rest-bg) !important; box-shadow: var(--nv-rest-shadow), 0 14px 32px rgba(0, 0, 0, 0.26) !important;
+  animation: none !important; clip-path: none !important;
+}
+html.nv-a.vm-morph:not(.fx-lite) #pwViewSwitchMenu { -webkit-backdrop-filter: var(--nv-rest-filter) !important; backdrop-filter: var(--nv-rest-filter) !important; }
+html.nv-a.vm-morph #pwViewSwitchMenu .pw-view-switch-item { height: 32px; padding: 0 16px !important; border-radius: 16px !important; font-size: 15px !important; gap: 7px !important; }
+html.nv-a.vm-morph #pwViewSwitchMenu .pw-view-switch-item + .pw-view-switch-item { margin-top: 2px !important; }
+html.nv-a.vm-morph #pwViewSwitchMenu .pw-view-switch-item-ico { width: 17px !important; height: 17px !important; }
+ 
+html.nv-a.vm-morph .pw-view-switch-btn.nv-vm-hide { opacity: 0 !important; transition: opacity .1s linear !important; }
+html.nv-a.vm-morph .pw-view-switch-btn.nv-vm-reveal { transition: opacity .16s cubic-bezier(0.2, 0.8, 0.2, 1) !important; }
+
+ 
+html.pl-merge #pwUserbarPill { right: calc(148px + 24 * var(--tbu)) !important; padding: calc(4 * var(--tbu)) calc(44 * var(--tbu)) calc(4 * var(--tbu)) calc(4 * var(--tbu)) !important; gap: 0 !important; }
+html.pl-merge #pwUserbarPill > :is(#pwUserbarAi, #v10TrackingEntryBtn, #pwUserbarBell, #pwUserbarSettings) {
+  width: calc(30 * var(--tbu)) !important; height: calc(30 * var(--tbu)) !important; min-width: 0 !important; padding: 0 !important; flex: none !important;
+}
+html.pl-merge :is(#pwUserbarAi, #v10TrackingEntryBtn, #pwUserbarBell, #pwUserbarSettings) svg { width: calc(16 * var(--tbu)) !important; height: calc(16 * var(--tbu)) !important; }
+html.pl-merge #v10TrackingEntryBtn svg { stroke-width: 1.9 !important; flex-shrink: 0; }
+html.pl-merge #pwUserbarBell .pw-userbar-bell-dot { top: calc(4 * var(--tbu)); right: calc(4 * var(--tbu)); }
+
+ 
+html.rc-c.pl-merge #pwUserbarPill {
+  pointer-events: none;
+  background: transparent !important; box-shadow: none !important;
+  -webkit-backdrop-filter: none !important; backdrop-filter: none !important;
+}
+html.rc-c.pl-merge #pwUserbarPill.nv-near { pointer-events: auto; }
+html.rc-c.pl-merge #pwUserbarPill::before {
+  content: ''; position: absolute; z-index: -1; top: -1px; right: -1px; bottom: -1px;
+  width: calc(40 * var(--tbu)); max-width: calc(100% + 2px);    
+  border-radius: 999px; background: var(--nv-rest-bg); box-shadow: var(--nv-rest-shadow);
+  opacity: 0; visibility: hidden; pointer-events: none;    
+  transition: width .2s cubic-bezier(0.4, 0, 1, 1), opacity .1s linear .1s, visibility .2s;
+}
+html.rc-c.pl-merge:not(.fx-lite) #pwUserbarPill::before { -webkit-backdrop-filter: var(--nv-rest-filter); backdrop-filter: var(--nv-rest-filter); }
+html.rc-c.pl-merge #pwUserbarPill.nv-near::before { width: calc(100% + 2px); opacity: 1; visibility: visible; transition: width .6s var(--nv-spring), opacity .08s linear, visibility .08s; }
+ 
+#pwUserbarAi { --nv-i: 3; }
+#v10TrackingEntryBtn { --nv-i: 2; }
+#pwUserbarBell { --nv-i: 1; }
+#pwUserbarSettings { --nv-i: 0; }
+html.rc-c #pwUserbarPill > * { opacity: 0; translate: 8px 0; transition: opacity .1s ease-out, translate .18s ease-out, background .25s ease, color .25s ease, box-shadow .25s ease !important; }
+html.rc-c #pwUserbarPill.nv-near > * {
+  opacity: 1; translate: 0 0;
+  transition: opacity .3s ease, translate .55s var(--nv-spring), background .25s ease, color .25s ease, box-shadow .25s ease !important;
+  transition-delay: calc(60ms + var(--nv-i, 0) * 34ms), calc(60ms + var(--nv-i, 0) * 34ms), 0s, 0s, 0s !important;
+}
+ 
+.nv-rc-dots { display: none; }
+html.rc-c body.poster-wall-active .nv-rc-dots {
+  display: flex; align-items: center; justify-content: center; gap: calc(3 * var(--tbu)); position: fixed; z-index: 600;
+  top: calc(55px - 20 * var(--tbu)); height: calc(40 * var(--tbu)); right: calc(148px + 64 * var(--tbu) + 4px); width: calc(26 * var(--tbu));
+  padding: 0; margin: 0; border: 0; background: transparent; cursor: pointer;
+  transition: opacity .25s ease, scale .45s var(--nv-spring); -webkit-app-region: no-drag;
+}
+body.playing .nv-rc-dots,
+body.video-playing .nv-rc-dots,
+body:has(.pw-detail-overlay.active) .nv-rc-dots,
+body:has(.cbh-overlay) .nv-rc-dots { display: none !important; }
+html.rc-c .nv-rc-dots i { width: calc(4 * var(--tbu)); height: calc(4 * var(--tbu)); border-radius: 50%; background: var(--pw-nav-ink, rgba(255, 255, 255, 0.96)); opacity: .7; box-shadow: 0 0 3px rgba(0, 0, 0, 0.35); }
+html.rc-c.nv-near-on .nv-rc-dots { opacity: 0; scale: .6; pointer-events: none; }
+ 
+.nv-av-badge {
+  position: absolute; top: calc(-1.5 * var(--tbu)); right: calc(-2.5 * var(--tbu)); z-index: 3; display: none;
+  width: calc(10 * var(--tbu)); height: calc(10 * var(--tbu)); border-radius: 50%; background: #ff3b30; pointer-events: none;
+  box-shadow: 0 0 0 1.5px rgba(0, 0, 0, 0.5), 0 2px 6px rgba(0, 0, 0, 0.3);
+  transition: opacity .16s ease, scale .35s var(--nv-spring);
+}
+html.rc-c #pwUserbarPill:has(#pwUserbarBellDot.show) + #pwUserbarAvatar > .nv-av-badge { display: block; animation: nvBadgeIn .6s var(--nv-spring) both; }
+html.rc-c.nv-near-on.pl-merge .nv-av-badge { opacity: 0; scale: .4; }
+@keyframes nvBadgeIn { from { transform: scale(.3); } to { transform: none; } }
+
+ 
+.nv-drag-strip { display: none; position: fixed; z-index: 99999; left: 0; right: 0; top: 6px; height: 27px; cursor: default; }
+body.poster-wall-active:has(#posterWallContainer.active :is(#pwHomePage, #pwLibraryPage, #pwCloudBrowserPage).active) > .nv-drag-strip { display: block; }
+body.playing > .nv-drag-strip,
+body.video-playing > .nv-drag-strip,
+body:has(#pwSearchOverlay.active) > .nv-drag-strip,
+body:has(.pw-detail-overlay.active) > .nv-drag-strip,
+body:has(.cbh-overlay) > .nv-drag-strip { display: none !important; }
+html.window-maximized .nv-drag-strip { top: 0; height: 33px; }
+
+ 
+@media (prefers-reduced-motion: reduce) {
+  html.nv-on :is(.lib-nav-server-btn, .pw-view-switch-btn, .cb-src-dropdown-btn, .cb-src-history-btn, .lib-nav-search-pill,
+    .lib-nav-center > .lib-nav-item, .pw-userbar-pill > *, .window-controls > button, .pw-userbar-avatar, .lib-nav-url-toggle,
+    .pw-view-switch-item, .lib-nav-server-item, .cb-md-mainrow, .cb-cloud-item, .cb-folder-item, .pw-userbar-dd-item, .cb-folder-favorite-item, #pwUserbarPill.nv-near > *) {
+    transition-duration: 0.01ms !important; transition-delay: 0s !important;
+  }
+  html.rc-c #pwUserbarPill::before { transition-duration: 0.01ms !important; transition-delay: 0s !important; }
+  html.nv-on * { scale: none !important; }
+  .nv-av-badge { animation: none !important; }
+}

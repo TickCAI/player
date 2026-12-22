@@ -1,0 +1,4346 @@
+{
+ "files": [
+  "danmaku-overlay.html",
+  "index.html",
+  "mpv-overlay.html",
+  "styles/guangya-cloud.css",
+  "styles/main.css",
+  "styles/mid.css",
+  "styles/mpv-hotkeys.css",
+  "styles/nav-fangan1.css",
+  "styles/polaris-library-editor.css",
+  "styles/tail.css",
+  "styles/tracking.css"
+ ],
+ "varCount": 289,
+ "vars": {
+  "--font": [
+   {
+    "value": "-apple-system, BlinkMacSystemFont, \"SF Pro Text\", \"Helvetica Neue\", sans-serif",
+    "file": "mpv-overlay.html",
+    "line": 60
+   }
+  ],
+  "--font-nav": [
+   {
+    "value": "\"PolarisNavFZ\", \"PolarisCWSC\", \"PingFang SC\", \"Microsoft YaHei\", \"Source Han Sans SC\", \"Hiragino Sans GB\", system-ui, sans-serif",
+    "file": "mpv-overlay.html",
+    "line": 61
+   }
+  ],
+  "--mono": [
+   {
+    "value": "ui-monospace, \"SF Mono\", Menlo, monospace",
+    "file": "mpv-overlay.html",
+    "line": 62
+   }
+  ],
+  "--ease": [
+   {
+    "value": "cubic-bezier(.25, 1, .25, 1)",
+    "file": "mpv-overlay.html",
+    "line": 63
+   }
+  ],
+  "--bounce": [
+   {
+    "value": "cubic-bezier(.175, .885, .32, 1.2)",
+    "file": "mpv-overlay.html",
+    "line": 64
+   }
+  ],
+  "--press": [
+   {
+    "value": "cubic-bezier(.2, 0, 0, 1)",
+    "file": "mpv-overlay.html",
+    "line": 65
+   }
+  ],
+  "--dock-scale": [
+   {
+    "value": "1",
+    "file": "mpv-overlay.html",
+    "line": 66
+   }
+  ],
+  "--pip-center-boost": [
+   {
+    "value": "1.25",
+    "file": "mpv-overlay.html",
+    "line": 67
+   }
+  ],
+  "--pip-ui-scale": [
+   {
+    "value": "1",
+    "file": "mpv-overlay.html",
+    "line": 68
+   }
+  ],
+  "--white": [
+   {
+    "value": "#FFFFFF",
+    "file": "mpv-overlay.html",
+    "line": 69
+   }
+  ],
+  "--white60": [
+   {
+    "value": "rgba(235, 235, 245, .6)",
+    "file": "mpv-overlay.html",
+    "line": 70
+   }
+  ],
+  "--white30": [
+   {
+    "value": "rgba(235, 235, 245, .3)",
+    "file": "mpv-overlay.html",
+    "line": 71
+   }
+  ],
+  "--gold": [
+   {
+    "value": "#DFAE4A",
+    "file": "mpv-overlay.html",
+    "line": 72
+   }
+  ],
+  "--blue": [
+   {
+    "value": "#0A84FF",
+    "file": "mpv-overlay.html",
+    "line": 73
+   },
+   {
+    "value": "#0a84ff",
+    "file": "styles/tracking.css",
+    "line": 25
+   }
+  ],
+  "--green": [
+   {
+    "value": "#32D74B",
+    "file": "mpv-overlay.html",
+    "line": 74
+   },
+   {
+    "value": "#30d158",
+    "file": "styles/tracking.css",
+    "line": 22
+   }
+  ],
+  "--sep": [
+   {
+    "value": "rgba(255, 255, 255, .06)",
+    "file": "mpv-overlay.html",
+    "line": 75
+   }
+  ],
+  "--glass": [
+   {
+    "value": "rgba(11, 11, 11, .92)",
+    "file": "mpv-overlay.html",
+    "line": 76
+   }
+  ],
+  "--glass-border": [
+   {
+    "value": "rgba(255, 255, 255, .08)",
+    "file": "mpv-overlay.html",
+    "line": 77
+   },
+   {
+    "value": "rgba(255, 255, 255, 0.12)",
+    "file": "styles/main.css",
+    "line": 14
+   },
+   {
+    "value": "rgba(255, 255, 255, 0.07)",
+    "file": "styles/tracking.css",
+    "line": 13
+   }
+  ],
+  "--btn-bg": [
+   {
+    "value": "rgba(255, 255, 255, .07)",
+    "file": "mpv-overlay.html",
+    "line": 78
+   }
+  ],
+  "--btn-hover": [
+   {
+    "value": "rgba(255, 255, 255, .88)",
+    "file": "mpv-overlay.html",
+    "line": 79
+   }
+  ],
+  "--btn-lit": [
+   {
+    "value": "rgba(58, 43, 0, .82)",
+    "file": "mpv-overlay.html",
+    "line": 80
+   }
+  ],
+  "--progress-track-white": [
+   {
+    "value": "rgba(255,255,255,.32)",
+    "file": "mpv-overlay.html",
+    "line": 659
+   }
+  ],
+  "--progress-buffer-white": [
+   {
+    "value": "rgba(255,255,255,.58)",
+    "file": "mpv-overlay.html",
+    "line": 660
+   }
+  ],
+  "--progress-played-white": [
+   {
+    "value": "#fff",
+    "file": "mpv-overlay.html",
+    "line": 661
+   }
+  ],
+  "--pending": [
+   {
+    "value": "hover .ep-card-play { opacity: 0",
+    "file": "mpv-overlay.html",
+    "line": 1312
+   }
+  ],
+  "--polaris-hrail-width": [
+   {
+    "value": "clamp(180px, 36%, 520px)",
+    "file": "mpv-overlay.html",
+    "line": 2865
+   },
+   {
+    "value": "clamp(180px, 36%, 520px)",
+    "file": "styles/main.css",
+    "line": 38279
+   }
+  ],
+  "--bg-dark": [
+   {
+    "value": "#000000",
+    "file": "styles/main.css",
+    "line": 2
+   }
+  ],
+  "--gold-primary": [
+   {
+    "value": "#D4AF37",
+    "file": "styles/main.css",
+    "line": 4
+   }
+  ],
+  "--gold-light": [
+   {
+    "value": "#F1D78A",
+    "file": "styles/main.css",
+    "line": 5
+   }
+  ],
+  "--gold-dark": [
+   {
+    "value": "#8A6E24",
+    "file": "styles/main.css",
+    "line": 6
+   }
+  ],
+  "--gold-glow": [
+   {
+    "value": "rgba(212,175,55,0.5)",
+    "file": "styles/main.css",
+    "line": 7
+   }
+  ],
+  "--text-main": [
+   {
+    "value": "rgba(255,255,255,0.95)",
+    "file": "styles/main.css",
+    "line": 9
+   }
+  ],
+  "--text-sub": [
+   {
+    "value": "rgba(255,255,255,0.60)",
+    "file": "styles/main.css",
+    "line": 10
+   }
+  ],
+  "--glass-base": [
+   {
+    "value": "rgba(20, 20, 20, 0.55)",
+    "file": "styles/main.css",
+    "line": 13
+   }
+  ],
+  "--glass-blur": [
+   {
+    "value": "blur(20px)",
+    "file": "styles/main.css",
+    "line": 15
+   }
+  ],
+  "--radius-l": [
+   {
+    "value": "24px",
+    "file": "styles/main.css",
+    "line": 16
+   }
+  ],
+  "--radius-m": [
+   {
+    "value": "16px",
+    "file": "styles/main.css",
+    "line": 17
+   }
+  ],
+  "--ease-ios": [
+   {
+    "value": "cubic-bezier(0.25, 1, 0.5, 1)",
+    "file": "styles/main.css",
+    "line": 19
+   }
+  ],
+  "--ease-spring": [
+   {
+    "value": "cubic-bezier(0.175, 0.885, 0.32, 1.275)",
+    "file": "styles/main.css",
+    "line": 20
+   }
+  ],
+  "--p": [
+   {
+    "value": "100%",
+    "file": "styles/main.css",
+    "line": 1767
+   },
+   {
+    "value": "hover { transform: translateY(-4px)",
+    "file": "styles/main.css",
+    "line": 11133
+   },
+   {
+    "value": "hover .pw-cw-pposter { box-shadow: var(--pw-elev)",
+    "file": "styles/main.css",
+    "line": 11135
+   }
+  ],
+  "--subpage-scale": [
+   {
+    "value": "min(1, tan(atan2(100vw, 1380px)), tan(atan2(100vh, 730px)))",
+    "file": "styles/main.css",
+    "line": 3343
+   }
+  ],
+  "--r": [
+   {
+    "value": "28px",
+    "file": "styles/main.css",
+    "line": 3357
+   },
+   {
+    "value": "28px",
+    "file": "styles/main.css",
+    "line": 13868
+   },
+   {
+    "value": "12px",
+    "file": "styles/main.css",
+    "line": 13914
+   },
+   {
+    "value": "10px",
+    "file": "styles/main.css",
+    "line": 14121
+   },
+   {
+    "value": "14px",
+    "file": "styles/main.css",
+    "line": 14266
+   },
+   {
+    "value": "4px",
+    "file": "styles/main.css",
+    "line": 14279
+   },
+   {
+    "value": "10px",
+    "file": "styles/main.css",
+    "line": 14309
+   },
+   {
+    "value": "4px",
+    "file": "styles/main.css",
+    "line": 14310
+   },
+   {
+    "value": "12px",
+    "file": "styles/main.css",
+    "line": 14322
+   },
+   {
+    "value": "28px",
+    "file": "styles/main.css",
+    "line": 27325
+   },
+   {
+    "value": "14px",
+    "file": "styles/main.css",
+    "line": 27373
+   }
+  ],
+  "--pw-elev": [
+   {
+    "value": "0 1px 3px rgba(0,0,0,0.32), 0 6px 14px rgba(0,0,0,0.36), 0 12px 24px rgba(0,0,0,0.28)",
+    "file": "styles/main.css",
+    "line": 9275
+   }
+  ],
+  "--pops-card-w": [
+   {
+    "value": "clamp(300px, 22.5vw, 432px)",
+    "file": "styles/main.css",
+    "line": 10815
+   },
+   {
+    "value": "clamp(176px, 13.5vw, 232px)",
+    "file": "styles/main.css",
+    "line": 10819
+   }
+  ],
+  "--pops-art-h": [
+   {
+    "value": "calc(var(--pops-card-w) * 0.575)",
+    "file": "styles/main.css",
+    "line": 10816
+   },
+   {
+    "value": "calc(var(--pops-card-w) * 1.5)",
+    "file": "styles/main.css",
+    "line": 10820
+   }
+  ],
+  "--tbu": [
+   {
+    "value": "clamp(0.78px, calc(100vw / 1280), 1px)",
+    "file": "styles/main.css",
+    "line": 12916
+   }
+  ],
+  "--lsd-top": [
+   {
+    "value": "calc(55px + 20 * var(--tbu) + 26px)",
+    "file": "styles/main.css",
+    "line": 13860
+   }
+  ],
+  "--lsd-ink": [
+   {
+    "value": "#1c1c1e",
+    "file": "styles/main.css",
+    "line": 13861
+   }
+  ],
+  "--lsd-ink-2": [
+   {
+    "value": "rgba(60, 60, 67, 0.6)",
+    "file": "styles/main.css",
+    "line": 13862
+   }
+  ],
+  "--lsd-ink-3": [
+   {
+    "value": "rgba(60, 60, 67, 0.35)",
+    "file": "styles/main.css",
+    "line": 13863
+   }
+  ],
+  "--lsd-fill": [
+   {
+    "value": "rgba(120, 120, 128, 0.14)",
+    "file": "styles/main.css",
+    "line": 13864
+   }
+  ],
+  "--lsd-fill-2": [
+   {
+    "value": "rgba(120, 120, 128, 0.22)",
+    "file": "styles/main.css",
+    "line": 13865
+   }
+  ],
+  "--lsd-spring": [
+   {
+    "value": "cubic-bezier(0.34, 1.4, 0.5, 1)",
+    "file": "styles/main.css",
+    "line": 13866
+   }
+  ],
+  "--lsd-ease-out": [
+   {
+    "value": "cubic-bezier(0.22, 1, 0.36, 1)",
+    "file": "styles/main.css",
+    "line": 13867
+   }
+  ],
+  "--ic-ease-apple": [
+   {
+    "value": "cubic-bezier(0.25, 0.1, 0.25, 1.0)",
+    "file": "styles/main.css",
+    "line": 14471
+   }
+  ],
+  "--ic-card-width": [
+   {
+    "value": "1fr",
+    "file": "styles/main.css",
+    "line": 14472
+   }
+  ],
+  "--ic-card-height": [
+   {
+    "value": "160px",
+    "file": "styles/main.css",
+    "line": 14473
+   }
+  ],
+  "--qa-card-w": [
+   {
+    "value": "154px",
+    "file": "styles/main.css",
+    "line": 15641
+   }
+  ],
+  "--qa-card-h": [
+   {
+    "value": "231px",
+    "file": "styles/main.css",
+    "line": 15642
+   }
+  ],
+  "--cos-glass-base": [
+   {
+    "value": "rgba(255, 255, 255, 0.05)",
+    "file": "styles/main.css",
+    "line": 18567
+   }
+  ],
+  "--cos-glass-border": [
+   {
+    "value": "rgba(255, 255, 255, 0.1)",
+    "file": "styles/main.css",
+    "line": 18568
+   }
+  ],
+  "--cos-glass-highlight": [
+   {
+    "value": "rgba(255, 255, 255, 0.2)",
+    "file": "styles/main.css",
+    "line": 18569
+   }
+  ],
+  "--cos-text-main": [
+   {
+    "value": "rgba(255, 255, 255, 0.9)",
+    "file": "styles/main.css",
+    "line": 18570
+   }
+  ],
+  "--cos-text-dim": [
+   {
+    "value": "rgba(255, 255, 255, 0.5)",
+    "file": "styles/main.css",
+    "line": 18571
+   }
+  ],
+  "--cos-blob-color-1": [
+   {
+    "value": "#4f46e5",
+    "file": "styles/main.css",
+    "line": 18572
+   }
+  ],
+  "--cos-blob-color-2": [
+   {
+    "value": "#7c3aed",
+    "file": "styles/main.css",
+    "line": 18573
+   }
+  ],
+  "--cos-blob-color-3": [
+   {
+    "value": "#2563eb",
+    "file": "styles/main.css",
+    "line": 18574
+   }
+  ],
+  "--cos-overlay-bg": [
+   {
+    "value": "transparent",
+    "file": "styles/main.css",
+    "line": 18576
+   }
+  ],
+  "--cos-title-gradient": [
+   {
+    "value": "linear-gradient(to bottom, #fff, rgba(255,255,255,0.7))",
+    "file": "styles/main.css",
+    "line": 18582
+   }
+  ],
+  "--cos-title-shadow": [
+   {
+    "value": "0 0 24px rgba(255,255,255,0.3)",
+    "file": "styles/main.css",
+    "line": 18583
+   }
+  ],
+  "--cos-back-bg": [
+   {
+    "value": "rgba(255, 255, 255, 0.20)",
+    "file": "styles/main.css",
+    "line": 18584
+   }
+  ],
+  "--cos-back-border": [
+   {
+    "value": "rgba(255, 255, 255, 0.1)",
+    "file": "styles/main.css",
+    "line": 18585
+   }
+  ],
+  "--cos-back-color": [
+   {
+    "value": "rgba(255, 255, 255, 0.8)",
+    "file": "styles/main.css",
+    "line": 18586
+   }
+  ],
+  "--cos-back-hover-bg": [
+   {
+    "value": "rgba(255, 255, 255, 0.2)",
+    "file": "styles/main.css",
+    "line": 18587
+   }
+  ],
+  "--cos-back-hover-color": [
+   {
+    "value": "white",
+    "file": "styles/main.css",
+    "line": 18588
+   }
+  ],
+  "--cos-blob-opacity": [
+   {
+    "value": "0.6",
+    "file": "styles/main.css",
+    "line": 18589
+   }
+  ],
+  "--cos-blob-blend": [
+   {
+    "value": "screen",
+    "file": "styles/main.css",
+    "line": 18590
+   }
+  ],
+  "--cos-icon-color": [
+   {
+    "value": "white",
+    "file": "styles/main.css",
+    "line": 18591
+   }
+  ],
+  "--cos-icon-glass-bg": [
+   {
+    "value": "linear-gradient(135deg, rgba(255,255,255,0.20), rgba(255,255,255,0.13))",
+    "file": "styles/main.css",
+    "line": 18592
+   }
+  ],
+  "--cos-icon-glass-border": [
+   {
+    "value": "rgba(255,255,255,0.1)",
+    "file": "styles/main.css",
+    "line": 18593
+   }
+  ],
+  "--cos-icon-glass-shadow": [
+   {
+    "value": "0 10px 20px rgba(0,0,0,0.2)",
+    "file": "styles/main.css",
+    "line": 18594
+   }
+  ],
+  "--cos-hover-name-color": [
+   {
+    "value": "white",
+    "file": "styles/main.css",
+    "line": 18595
+   }
+  ],
+  "--cos-server-meta-bg": [
+   {
+    "value": "rgba(255, 255, 255, 0.1)",
+    "file": "styles/main.css",
+    "line": 18596
+   }
+  ],
+  "--cos-server-meta-border": [
+   {
+    "value": "rgba(255, 255, 255, 0.1)",
+    "file": "styles/main.css",
+    "line": 18597
+   }
+  ],
+  "--cos-server-meta-icon": [
+   {
+    "value": "rgba(255,255,255,0.6)",
+    "file": "styles/main.css",
+    "line": 18598
+   }
+  ],
+  "--cos-dock-bottom-gap": [
+   {
+    "value": "34px",
+    "file": "styles/main.css",
+    "line": 18606
+   },
+   {
+    "value": "14px",
+    "file": "styles/main.css",
+    "line": 21559
+   }
+  ],
+  "--cos-dock-arrow-half": [
+   {
+    "value": "3px",
+    "file": "styles/main.css",
+    "line": 18607
+   }
+  ],
+  "--cb-sidebar-width": [
+   {
+    "value": "260px",
+    "file": "styles/main.css",
+    "line": 21650
+   }
+  ],
+  "--cb-ease-apple": [
+   {
+    "value": "cubic-bezier(0.25, 1, 0.5, 1)",
+    "file": "styles/main.css",
+    "line": 21651
+   }
+  ],
+  "--cb-text-primary": [
+   {
+    "value": "rgba(255, 255, 255, 0.95)",
+    "file": "styles/main.css",
+    "line": 21652
+   }
+  ],
+  "--cb-text-secondary": [
+   {
+    "value": "rgba(255, 255, 255, 0.6)",
+    "file": "styles/main.css",
+    "line": 21653
+   }
+  ],
+  "--cb-text-tertiary": [
+   {
+    "value": "rgba(255, 255, 255, 0.35)",
+    "file": "styles/main.css",
+    "line": 21654
+   }
+  ],
+  "--cb-accent-blue": [
+   {
+    "value": "#0A84FF",
+    "file": "styles/main.css",
+    "line": 21655
+   }
+  ],
+  "--cb-accent-green": [
+   {
+    "value": "#30D158",
+    "file": "styles/main.css",
+    "line": 21656
+   }
+  ],
+  "--cb-accent-purple": [
+   {
+    "value": "#BF5AF2",
+    "file": "styles/main.css",
+    "line": 21657
+   }
+  ],
+  "--cb-tb-sh": [
+   {
+    "value": "var(--nv-rest-shadow, inset 0 1px 0 rgba(255, 255, 255, 0.22))",
+    "file": "styles/main.css",
+    "line": 23235
+   },
+   {
+    "value": "none",
+    "file": "styles/main.css",
+    "line": 23257
+   },
+   {
+    "value": "var(--nv-hi-shadow-in, 0 3px 10px rgba(0, 0, 0, 0.22))",
+    "file": "styles/main.css",
+    "line": 23275
+   },
+   {
+    "value": "var(--nv-sel-shadow-in, 0 2px 8px rgba(0, 0, 0, 0.16))",
+    "file": "styles/main.css",
+    "line": 23276
+   },
+   {
+    "value": "var(--nv-dim-ring, inset 0 0 0 1px rgba(255, 255, 255, 0.36))",
+    "file": "styles/main.css",
+    "line": 23277
+   },
+   {
+    "value": "var(--nv-sel-shadow-in, 0 2px 8px rgba(0, 0, 0, 0.16))",
+    "file": "styles/main.css",
+    "line": 23298
+   },
+   {
+    "value": "none",
+    "file": "styles/main.css",
+    "line": 23313
+   },
+   {
+    "value": "var(--nv-rest-shadow, inset 0 1px 0 rgba(255, 255, 255, 0.22))",
+    "file": "styles/main.css",
+    "line": 23340
+   },
+   {
+    "value": "none",
+    "file": "styles/main.css",
+    "line": 23359
+   },
+   {
+    "value": "var(--nv-hi-shadow-in, 0 3px 10px rgba(0, 0, 0, 0.22))",
+    "file": "styles/main.css",
+    "line": 23360
+   },
+   {
+    "value": "none",
+    "file": "styles/main.css",
+    "line": 23402
+   },
+   {
+    "value": "var(--nv-hi-shadow-in, 0 3px 10px rgba(0, 0, 0, 0.22))",
+    "file": "styles/main.css",
+    "line": 23411
+   },
+   {
+    "value": "none",
+    "file": "styles/main.css",
+    "line": 23428
+   },
+   {
+    "value": "var(--nv-hi-shadow-in, 0 3px 10px rgba(0, 0, 0, 0.22))",
+    "file": "styles/main.css",
+    "line": 23429
+   },
+   {
+    "value": "var(--nv-sel-shadow-in, 0 2px 8px rgba(0, 0, 0, 0.16))",
+    "file": "styles/main.css",
+    "line": 23668
+   },
+   {
+    "value": "none",
+    "file": "styles/main.css",
+    "line": 23672
+   },
+   {
+    "value": "var(--nv-sel-shadow-in, 0 2px 8px rgba(0, 0, 0, 0.16))",
+    "file": "styles/main.css",
+    "line": 23674
+   },
+   {
+    "value": "var(--nv-hi-shadow-in, 0 3px 10px rgba(0, 0, 0, 0.22))",
+    "file": "styles/main.css",
+    "line": 23675
+   }
+  ],
+  "--ink": [
+   {
+    "value": "var(--nv-ink, rgba(255, 255, 255, 0.95))",
+    "file": "styles/main.css",
+    "line": 23359
+   },
+   {
+    "value": "#1a1a1a",
+    "file": "styles/main.css",
+    "line": 23360
+   },
+   {
+    "value": "var(--nv-ink, rgba(255, 255, 255, 0.95))",
+    "file": "styles/main.css",
+    "line": 23428
+   },
+   {
+    "value": "#1a1a1a",
+    "file": "styles/main.css",
+    "line": 23429
+   },
+   {
+    "value": "var(--nv-ink, rgba(255, 255, 255, 0.95))",
+    "file": "styles/main.css",
+    "line": 23715
+   },
+   {
+    "value": "#1a1a1a",
+    "file": "styles/main.css",
+    "line": 23716
+   },
+   {
+    "value": "var(--nv-ink, rgba(255, 255, 255, 0.95))",
+    "file": "styles/main.css",
+    "line": 23732
+   },
+   {
+    "value": "#1a1a1a",
+    "file": "styles/main.css",
+    "line": 23733
+   },
+   {
+    "value": "#1a1a1a",
+    "file": "styles/main.css",
+    "line": 23734
+   },
+   {
+    "value": "var(--nv-ink, rgba(255, 255, 255, 0.95))",
+    "file": "styles/main.css",
+    "line": 23735
+   },
+   {
+    "value": "#fff",
+    "file": "styles/main.css",
+    "line": 28621
+   },
+   {
+    "value": "#1a1a1a",
+    "file": "styles/main.css",
+    "line": 28629
+   },
+   {
+    "value": "#fff",
+    "file": "styles/main.css",
+    "line": 28637
+   },
+   {
+    "value": "#1a1a1a",
+    "file": "styles/main.css",
+    "line": 38842
+   }
+  ],
+  "--ink2": [
+   {
+    "value": "rgba(255, 255, 255, 0.55)",
+    "file": "styles/main.css",
+    "line": 23359
+   },
+   {
+    "value": "rgba(0, 0, 0, 0.5)",
+    "file": "styles/main.css",
+    "line": 23360
+   },
+   {
+    "value": "rgba(255, 255, 255, 0.55)",
+    "file": "styles/main.css",
+    "line": 23428
+   },
+   {
+    "value": "rgba(0, 0, 0, 0.45)",
+    "file": "styles/main.css",
+    "line": 23429
+   },
+   {
+    "value": "rgba(255, 255, 255, 0.55)",
+    "file": "styles/main.css",
+    "line": 23715
+   },
+   {
+    "value": "rgba(0, 0, 0, 0.45)",
+    "file": "styles/main.css",
+    "line": 23716
+   },
+   {
+    "value": "rgba(255,255,255,0.5)",
+    "file": "styles/main.css",
+    "line": 28621
+   },
+   {
+    "value": "rgba(0,0,0,0.5)",
+    "file": "styles/main.css",
+    "line": 28629
+   },
+   {
+    "value": "rgba(255,255,255,0.5)",
+    "file": "styles/main.css",
+    "line": 28637
+   }
+  ],
+  "--ink3": [
+   {
+    "value": "rgba(255, 255, 255, 0.55)",
+    "file": "styles/main.css",
+    "line": 23732
+   },
+   {
+    "value": "rgba(0, 0, 0, 0.45)",
+    "file": "styles/main.css",
+    "line": 23733
+   },
+   {
+    "value": "rgba(0, 0, 0, 0.45)",
+    "file": "styles/main.css",
+    "line": 23734
+   },
+   {
+    "value": "rgba(255, 255, 255, 0.55)",
+    "file": "styles/main.css",
+    "line": 23735
+   }
+  ],
+  "--vy": [
+   {
+    "value": "-6px",
+    "file": "styles/main.css",
+    "line": 24263
+   },
+   {
+    "value": "-2px",
+    "file": "styles/main.css",
+    "line": 24264
+   }
+  ],
+  "--sl": [
+   {
+    "value": "22%",
+    "file": "styles/main.css",
+    "line": 24347
+   },
+   {
+    "value": "50%",
+    "file": "styles/main.css",
+    "line": 24348
+   },
+   {
+    "value": "78%",
+    "file": "styles/main.css",
+    "line": 24349
+   }
+  ],
+  "--sr": [
+   {
+    "value": "-6deg",
+    "file": "styles/main.css",
+    "line": 24347
+   },
+   {
+    "value": "0deg",
+    "file": "styles/main.css",
+    "line": 24348
+   },
+   {
+    "value": "5deg",
+    "file": "styles/main.css",
+    "line": 24349
+   }
+  ],
+  "--sd": [
+   {
+    "value": "0s",
+    "file": "styles/main.css",
+    "line": 24347
+   },
+   {
+    "value": ".06s",
+    "file": "styles/main.css",
+    "line": 24348
+   },
+   {
+    "value": ".12s",
+    "file": "styles/main.css",
+    "line": 24349
+   }
+  ],
+  "--sy": [
+   {
+    "value": "52px",
+    "file": "styles/main.css",
+    "line": 24347
+   },
+   {
+    "value": "46px",
+    "file": "styles/main.css",
+    "line": 24348
+   },
+   {
+    "value": "58px",
+    "file": "styles/main.css",
+    "line": 24349
+   },
+   {
+    "value": "12px",
+    "file": "styles/main.css",
+    "line": 24350
+   },
+   {
+    "value": "0px",
+    "file": "styles/main.css",
+    "line": 24351
+   },
+   {
+    "value": "20px",
+    "file": "styles/main.css",
+    "line": 24352
+   }
+  ],
+  "--v10-bg-base": [
+   {
+    "value": "#050505",
+    "file": "styles/main.css",
+    "line": 26680
+   }
+  ],
+  "--blob-color-1": [
+   {
+    "value": "#434343",
+    "file": "styles/main.css",
+    "line": 26681
+   }
+  ],
+  "--blob-color-2": [
+   {
+    "value": "#1a1714",
+    "file": "styles/main.css",
+    "line": 26682
+   }
+  ],
+  "--blob-color-3": [
+   {
+    "value": "#000000",
+    "file": "styles/main.css",
+    "line": 26683
+   }
+  ],
+  "--v10-glass-surface": [
+   {
+    "value": "rgba(20, 20, 20, 0.65)",
+    "file": "styles/main.css",
+    "line": 26684
+   }
+  ],
+  "--v10-glass-border": [
+   {
+    "value": "rgba(255, 255, 255, 0.08)",
+    "file": "styles/main.css",
+    "line": 26685
+   }
+  ],
+  "--glass-highlight": [
+   {
+    "value": "rgba(255, 255, 255, 0.15)",
+    "file": "styles/main.css",
+    "line": 26686
+   }
+  ],
+  "--blur-strength": [
+   {
+    "value": "18px",
+    "file": "styles/main.css",
+    "line": 26687
+   }
+  ],
+  "--v10-text-primary": [
+   {
+    "value": "#ffffff",
+    "file": "styles/main.css",
+    "line": 26688
+   }
+  ],
+  "--v10-text-secondary": [
+   {
+    "value": "rgba(255, 255, 255, 0.6)",
+    "file": "styles/main.css",
+    "line": 26689
+   }
+  ],
+  "--v10-text-tertiary": [
+   {
+    "value": "rgba(255, 255, 255, 0.4)",
+    "file": "styles/main.css",
+    "line": 26690
+   }
+  ],
+  "--accent-play": [
+   {
+    "value": "#32D74B",
+    "file": "styles/main.css",
+    "line": 26691
+   }
+  ],
+  "--ease-out-expo": [
+   {
+    "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+    "file": "styles/main.css",
+    "line": 26692
+   }
+  ],
+  "--ease-elastic": [
+   {
+    "value": "cubic-bezier(0.34, 1.56, 0.64, 1)",
+    "file": "styles/main.css",
+    "line": 26693
+   }
+  ],
+  "--ai-card-bg": [
+   {
+    "value": "rgba(255, 255, 255, 0.06)",
+    "file": "styles/main.css",
+    "line": 26695
+   },
+   {
+    "value": "rgba(243, 245, 240, 0.72)",
+    "file": "styles/tracking.css",
+    "line": 63
+   }
+  ],
+  "--ai-surface": [
+   {
+    "value": "rgba(255, 255, 255, 0.06)",
+    "file": "styles/main.css",
+    "line": 26696
+   },
+   {
+    "value": "rgba(243, 245, 240, 0.72)",
+    "file": "styles/tracking.css",
+    "line": 64
+   }
+  ],
+  "--ai-surface-hover": [
+   {
+    "value": "rgba(255, 255, 255, 0.12)",
+    "file": "styles/main.css",
+    "line": 26697
+   },
+   {
+    "value": "rgba(248, 250, 245, 0.82)",
+    "file": "styles/tracking.css",
+    "line": 65
+   }
+  ],
+  "--ai-border": [
+   {
+    "value": "rgba(255, 255, 255, 0.08)",
+    "file": "styles/main.css",
+    "line": 26698
+   },
+   {
+    "value": "rgba(255, 255, 255, 0.55)",
+    "file": "styles/tracking.css",
+    "line": 66
+   }
+  ],
+  "--ai-border-light": [
+   {
+    "value": "rgba(255, 255, 255, 0.05)",
+    "file": "styles/main.css",
+    "line": 26699
+   }
+  ],
+  "--ai-text": [
+   {
+    "value": "#ffffff",
+    "file": "styles/main.css",
+    "line": 26700
+   },
+   {
+    "value": "#1c1c1e",
+    "file": "styles/tracking.css",
+    "line": 67
+   }
+  ],
+  "--ai-text-secondary": [
+   {
+    "value": "rgba(255, 255, 255, 0.5)",
+    "file": "styles/main.css",
+    "line": 26701
+   },
+   {
+    "value": "rgba(60, 60, 67, 0.62)",
+    "file": "styles/tracking.css",
+    "line": 68
+   }
+  ],
+  "--ai-text-faint": [
+   {
+    "value": "rgba(255, 255, 255, 0.35)",
+    "file": "styles/main.css",
+    "line": 26702
+   },
+   {
+    "value": "rgba(60, 60, 67, 0.42)",
+    "file": "styles/tracking.css",
+    "line": 69
+   }
+  ],
+  "--ai-icon": [
+   {
+    "value": "rgba(255, 255, 255, 0.5)",
+    "file": "styles/main.css",
+    "line": 26703
+   }
+  ],
+  "--ai-icon-hover": [
+   {
+    "value": "rgba(255, 255, 255, 0.8)",
+    "file": "styles/main.css",
+    "line": 26704
+   }
+  ],
+  "--ai-input-bg": [
+   {
+    "value": "rgba(255, 255, 255, 0.08)",
+    "file": "styles/main.css",
+    "line": 26705
+   }
+  ],
+  "--ai-input-border": [
+   {
+    "value": "rgba(255, 255, 255, 0.1)",
+    "file": "styles/main.css",
+    "line": 26706
+   }
+  ],
+  "--ai-dot-bg": [
+   {
+    "value": "rgba(255, 255, 255, 0.5)",
+    "file": "styles/main.css",
+    "line": 26707
+   }
+  ],
+  "--ai-shadow": [
+   {
+    "value": "rgba(0, 0, 0, 0.35)",
+    "file": "styles/main.css",
+    "line": 26708
+   }
+  ],
+  "--name": [
+   {
+    "value": "#fff",
+    "file": "styles/main.css",
+    "line": 28621
+   },
+   {
+    "value": "#1a1a1a",
+    "file": "styles/main.css",
+    "line": 28629
+   },
+   {
+    "value": "#fff",
+    "file": "styles/main.css",
+    "line": 28637
+   },
+   {
+    "value": "#d9bd72",
+    "file": "styles/main.css",
+    "line": 28639
+   },
+   {
+    "value": "#b08a28",
+    "file": "styles/main.css",
+    "line": 28640
+   },
+   {
+    "value": "#d9bd72",
+    "file": "styles/main.css",
+    "line": 28641
+   }
+  ],
+  "--badge-bg": [
+   {
+    "value": "rgba(255,255,255,0.14)",
+    "file": "styles/main.css",
+    "line": 28621
+   },
+   {
+    "value": "#1a1a1a",
+    "file": "styles/main.css",
+    "line": 28629
+   },
+   {
+    "value": "rgba(255,255,255,0.14)",
+    "file": "styles/main.css",
+    "line": 28637
+   },
+   {
+    "value": "rgba(217,189,114,0.18)",
+    "file": "styles/main.css",
+    "line": 28639
+   },
+   {
+    "value": "#b08a28",
+    "file": "styles/main.css",
+    "line": 28640
+   },
+   {
+    "value": "rgba(217,189,114,0.18)",
+    "file": "styles/main.css",
+    "line": 28641
+   }
+  ],
+  "--badge-ink": [
+   {
+    "value": "#fff",
+    "file": "styles/main.css",
+    "line": 28621
+   },
+   {
+    "value": "#fff",
+    "file": "styles/main.css",
+    "line": 28629
+   },
+   {
+    "value": "#fff",
+    "file": "styles/main.css",
+    "line": 28637
+   },
+   {
+    "value": "#d9bd72",
+    "file": "styles/main.css",
+    "line": 28639
+   },
+   {
+    "value": "#fff",
+    "file": "styles/main.css",
+    "line": 28640
+   },
+   {
+    "value": "#d9bd72",
+    "file": "styles/main.css",
+    "line": 28641
+   }
+  ],
+  "--lift": [
+   {
+    "value": "1",
+    "file": "styles/main.css",
+    "line": 28621
+   },
+   {
+    "value": "1.03",
+    "file": "styles/main.css",
+    "line": 28631
+   },
+   {
+    "value": "0.985",
+    "file": "styles/main.css",
+    "line": 28633
+   }
+  ],
+  "--vm-accent": [
+   {
+    "value": "#ffffff",
+    "file": "styles/main.css",
+    "line": 28764
+   },
+   {
+    "value": "#e8cf8f",
+    "file": "styles/main.css",
+    "line": 28769
+   }
+  ],
+  "--vm-accent-soft": [
+   {
+    "value": "rgba(255,255,255,0.10)",
+    "file": "styles/main.css",
+    "line": 28765
+   },
+   {
+    "value": "rgba(212,175,55,0.14)",
+    "file": "styles/main.css",
+    "line": 28770
+   }
+  ],
+  "--vm-accent-line": [
+   {
+    "value": "rgba(255,255,255,0.34)",
+    "file": "styles/main.css",
+    "line": 28766
+   },
+   {
+    "value": "rgba(212,175,55,0.46)",
+    "file": "styles/main.css",
+    "line": 28771
+   }
+  ],
+  "--v10-ios-text-primary": [
+   {
+    "value": "#1c1c1e",
+    "file": "styles/main.css",
+    "line": 28855
+   }
+  ],
+  "--v10-ios-text-secondary": [
+   {
+    "value": "rgba(60, 60, 67, 0.6)",
+    "file": "styles/main.css",
+    "line": 28856
+   }
+  ],
+  "--v10-ios-text-tertiary": [
+   {
+    "value": "rgba(60, 60, 67, 0.35)",
+    "file": "styles/main.css",
+    "line": 28857
+   }
+  ],
+  "--v10-ios-success": [
+   {
+    "value": "#34c759",
+    "file": "styles/main.css",
+    "line": 28858
+   }
+  ],
+  "--v10-ios-danger": [
+   {
+    "value": "#ff3b30",
+    "file": "styles/main.css",
+    "line": 28859
+   }
+  ],
+  "--v10-ios-ease": [
+   {
+    "value": "cubic-bezier(0.25, 0.1, 0.25, 1.0)",
+    "file": "styles/main.css",
+    "line": 28860
+   }
+  ],
+  "--lib-portrait-min-w": [
+   {
+    "value": "240px",
+    "file": "styles/main.css",
+    "line": 30376
+   }
+  ],
+  "--track-cal-fg": [
+   {
+    "value": "rgba(0,0,0,0.9)",
+    "file": "styles/main.css",
+    "line": 33012
+   },
+   {
+    "value": "rgba(28, 28, 30, 0.94)",
+    "file": "styles/main.css",
+    "line": 33034
+   }
+  ],
+  "--track-cal-muted": [
+   {
+    "value": "rgba(0,0,0,0.5)",
+    "file": "styles/main.css",
+    "line": 33013
+   },
+   {
+    "value": "rgba(60, 60, 67, 0.56)",
+    "file": "styles/main.css",
+    "line": 33035
+   }
+  ],
+  "--track-cal-band": [
+   {
+    "value": "rgba(10, 132, 255, 0.20)",
+    "file": "styles/main.css",
+    "line": 33037
+   }
+  ],
+  "--track-cal-band-edge": [
+   {
+    "value": "rgba(10, 132, 255, 0.30)",
+    "file": "styles/main.css",
+    "line": 33038
+   }
+  ],
+  "--ph-frost-bg": [
+   {
+    "value": "linear-gradient(180deg, rgba(255,255,255,0.13) 0%, rgba(255,255,255,0.05) 100%), rgba(120,120,128,0.20)",
+    "file": "styles/main.css",
+    "line": 34124
+   }
+  ],
+  "--ph-frost-flat": [
+   {
+    "value": "linear-gradient(180deg, rgba(255,255,255,0.08) 0%, rgba(255,255,255,0.03) 55%, rgba(255,255,255,0.05) 100%), rgba(38,38,42,0.94)",
+    "file": "styles/main.css",
+    "line": 34125
+   }
+  ],
+  "--ph-frost-blur": [
+   {
+    "value": "blur(26px) saturate(165%)",
+    "file": "styles/main.css",
+    "line": 34126
+   }
+  ],
+  "--ph-glyph-color": [
+   {
+    "value": "rgba(255,255,255,0.30)",
+    "file": "styles/main.css",
+    "line": 34127
+   }
+  ],
+  "--ph-glyph-mask": [
+   {
+    "value": "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='5.5' width='18' height='13' rx='3'/%3E%3Ccircle cx='8.4' cy='10' r='1.5'/%3E%3Cpath d='M4 16.5l4.4-3.8 3 2.4 3.4-3.1 5.2 4.5'/%3E%3C/svg%3E\")",
+    "file": "styles/main.css",
+    "line": 34128
+   }
+  ],
+  "--ph-glyph-img": [
+   {
+    "value": "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-opacity='0.3' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='5.5' width='18' height='13' rx='3'/%3E%3Ccircle cx='8.4' cy='10' r='1.5'/%3E%3Cpath d='M4 16.5l4.4-3.8 3 2.4 3.4-3.1 5.2 4.5'/%3E%3C/svg%3E\")",
+    "file": "styles/main.css",
+    "line": 34129
+   }
+  ],
+  "--pw-disc-r": [
+   {
+    "value": "clamp(16px, 1.23vw, 24px)",
+    "file": "styles/main.css",
+    "line": 34669
+   }
+  ],
+  "--pw-disc-cw": [
+   {
+    "value": "clamp(260px, 19.8vw, 380px)",
+    "file": "styles/main.css",
+    "line": 34670
+   }
+  ],
+  "--pw-disc-ch": [
+   {
+    "value": "clamp(149.5px, 11.385vw, 218.5px)",
+    "file": "styles/main.css",
+    "line": 34671
+   }
+  ],
+  "--pw-disc-pw": [
+   {
+    "value": "clamp(150px, 11.6vw, 220px)",
+    "file": "styles/main.css",
+    "line": 34672
+   }
+  ],
+  "--pw-disc-ease": [
+   {
+    "value": "cubic-bezier(0.25, 1, 0.5, 1)",
+    "file": "styles/main.css",
+    "line": 34673
+   }
+  ],
+  "--pw-disc-spring": [
+   {
+    "value": "cubic-bezier(0.32, 0.72, 0, 1)",
+    "file": "styles/main.css",
+    "line": 34674
+   }
+  ],
+  "--pw-disc-deck-h": [
+   {
+    "value": "var(--pw-disc-ch)",
+    "file": "styles/main.css",
+    "line": 34752
+   },
+   {
+    "value": "calc(var(--pw-disc-pw) * 1.5 - 52px)",
+    "file": "styles/main.css",
+    "line": 34912
+   }
+  ],
+  "--pw-disc-mq-logo-h": [
+   {
+    "value": "clamp(60px, 6vw, 104px)",
+    "file": "styles/main.css",
+    "line": 34803
+   }
+  ],
+  "--pwfav-w": [
+   {
+    "value": "clamp(140px, 11vw, 190px)",
+    "file": "styles/main.css",
+    "line": 36352
+   },
+   {
+    "value": "clamp(140px, 11vw, 190px)",
+    "file": "styles/main.css",
+    "line": 36895
+   },
+   {
+    "value": "clamp(112px, 11.6vw, 164px)",
+    "file": "styles/main.css",
+    "line": 36913
+   }
+  ],
+  "--pwfav-t": [
+   {
+    "value": "32px",
+    "file": "styles/main.css",
+    "line": 36353
+   },
+   {
+    "value": "32px",
+    "file": "styles/main.css",
+    "line": 37029
+   }
+  ],
+  "--pwfav-rest": [
+   {
+    "value": "36deg",
+    "file": "styles/main.css",
+    "line": 36354
+   },
+   {
+    "value": "36deg",
+    "file": "styles/main.css",
+    "line": 37030
+   }
+  ],
+  "--pwfav-front": [
+   {
+    "value": "-2deg",
+    "file": "styles/main.css",
+    "line": 36354
+   },
+   {
+    "value": "-2deg",
+    "file": "styles/main.css",
+    "line": 37030
+   }
+  ],
+  "--pwfav-lift": [
+   {
+    "value": "30px",
+    "file": "styles/main.css",
+    "line": 36354
+   },
+   {
+    "value": "30px",
+    "file": "styles/main.css",
+    "line": 37030
+   }
+  ],
+  "--pwfav-deck-w": [
+   {
+    "value": "92%",
+    "file": "styles/main.css",
+    "line": 36355
+   },
+   {
+    "value": "92%",
+    "file": "styles/main.css",
+    "line": 37031
+   }
+  ],
+  "--pwfav-deck-d": [
+   {
+    "value": "calc(var(--pwfav-w) * 0.74)",
+    "file": "styles/main.css",
+    "line": 36356
+   },
+   {
+    "value": "calc(var(--pwfav-w) * 0.74)",
+    "file": "styles/main.css",
+    "line": 37032
+   }
+  ],
+  "--pwfav-deck-h": [
+   {
+    "value": "12px",
+    "file": "styles/main.css",
+    "line": 36356
+   },
+   {
+    "value": "12px",
+    "file": "styles/main.css",
+    "line": 37032
+   }
+  ],
+  "--pwfav-deck-rest": [
+   {
+    "value": "calc(var(--pwfav-deck-d) + 18px)",
+    "file": "styles/main.css",
+    "line": 36357
+   },
+   {
+    "value": "calc(var(--pwfav-deck-d) + 18px)",
+    "file": "styles/main.css",
+    "line": 37033
+   }
+  ],
+  "--pwfav-deck-out": [
+   {
+    "value": "calc(var(--pwfav-deck-d) + 52px)",
+    "file": "styles/main.css",
+    "line": 36358
+   },
+   {
+    "value": "calc(var(--pwfav-deck-d) + 52px)",
+    "file": "styles/main.css",
+    "line": 37034
+   }
+  ],
+  "--pwfav-tilt": [
+   {
+    "value": "-30deg",
+    "file": "styles/main.css",
+    "line": 36359
+   },
+   {
+    "value": "-30deg",
+    "file": "styles/main.css",
+    "line": 37035
+   }
+  ],
+  "--pwfav-platter": [
+   {
+    "value": "calc(var(--pwfav-w) * 0.58)",
+    "file": "styles/main.css",
+    "line": 36360
+   },
+   {
+    "value": "calc(var(--pwfav-w) * 0.58)",
+    "file": "styles/main.css",
+    "line": 37036
+   }
+  ],
+  "--pwfav-disc": [
+   {
+    "value": "calc(var(--pwfav-w) * 0.52)",
+    "file": "styles/main.css",
+    "line": 36361
+   },
+   {
+    "value": "calc(var(--pwfav-w) * 0.52)",
+    "file": "styles/main.css",
+    "line": 37037
+   }
+  ],
+  "--favcab-post": [
+   {
+    "value": "18px",
+    "file": "styles/main.css",
+    "line": 36896
+   }
+  ],
+  "--favcab-crown": [
+   {
+    "value": "14px",
+    "file": "styles/main.css",
+    "line": 36896
+   }
+  ],
+  "--favcab-plinth": [
+   {
+    "value": "24px",
+    "file": "styles/main.css",
+    "line": 36896
+   }
+  ],
+  "--favcab-head": [
+   {
+    "value": "44px",
+    "file": "styles/main.css",
+    "line": 36897
+   }
+  ],
+  "--favcab-rise": [
+   {
+    "value": "56px",
+    "file": "styles/main.css",
+    "line": 36897
+   }
+  ],
+  "--favcab-foot": [
+   {
+    "value": "10px",
+    "file": "styles/main.css",
+    "line": 36897
+   }
+  ],
+  "--favcab-lip": [
+   {
+    "value": "12px",
+    "file": "styles/main.css",
+    "line": 36898
+   }
+  ],
+  "--favcab-label": [
+   {
+    "value": "30px",
+    "file": "styles/main.css",
+    "line": 36898
+   }
+  ],
+  "--favcab-side": [
+   {
+    "value": "clamp(20px, 2.4vw, 44px)",
+    "file": "styles/main.css",
+    "line": 36899
+   }
+  ],
+  "--favcab-gap": [
+   {
+    "value": "clamp(16px, 1.4vw, 28px)",
+    "file": "styles/main.css",
+    "line": 36900
+   }
+  ],
+  "--mf-lift-y": [
+   {
+    "value": "-6px",
+    "file": "styles/main.css",
+    "line": 37635
+   },
+   {
+    "value": "-24px",
+    "file": "styles/main.css",
+    "line": 39338
+   },
+   {
+    "value": "-44px",
+    "file": "styles/main.css",
+    "line": 39339
+   }
+  ],
+  "--mf-card-y": [
+   {
+    "value": "95px",
+    "file": "styles/main.css",
+    "line": 37726
+   },
+   {
+    "value": "101px",
+    "file": "styles/main.css",
+    "line": 37772
+   },
+   {
+    "value": "85px",
+    "file": "styles/main.css",
+    "line": 37908
+   }
+  ],
+  "--mf-card-r": [
+   {
+    "value": "-5deg",
+    "file": "styles/main.css",
+    "line": 37727
+   },
+   {
+    "value": "5deg",
+    "file": "styles/main.css",
+    "line": 37773
+   },
+   {
+    "value": "0deg",
+    "file": "styles/main.css",
+    "line": 37909
+   },
+   {
+    "value": "-5deg",
+    "file": "styles/main.css",
+    "line": 38113
+   },
+   {
+    "value": "0deg",
+    "file": "styles/main.css",
+    "line": 38121
+   },
+   {
+    "value": "5deg",
+    "file": "styles/main.css",
+    "line": 38129
+   },
+   {
+    "value": "0deg",
+    "file": "styles/main.css",
+    "line": 38137
+   },
+   {
+    "value": "-5deg",
+    "file": "styles/main.css",
+    "line": 38145
+   },
+   {
+    "value": "5deg",
+    "file": "styles/main.css",
+    "line": 38153
+   },
+   {
+    "value": "-8deg",
+    "file": "styles/main.css",
+    "line": 38161
+   },
+   {
+    "value": "-3deg",
+    "file": "styles/main.css",
+    "line": 38169
+   },
+   {
+    "value": "3deg",
+    "file": "styles/main.css",
+    "line": 38177
+   },
+   {
+    "value": "8deg",
+    "file": "styles/main.css",
+    "line": 38185
+   },
+   {
+    "value": "-10deg",
+    "file": "styles/main.css",
+    "line": 38193
+   },
+   {
+    "value": "-5deg",
+    "file": "styles/main.css",
+    "line": 38201
+   },
+   {
+    "value": "0deg",
+    "file": "styles/main.css",
+    "line": 38209
+   },
+   {
+    "value": "5deg",
+    "file": "styles/main.css",
+    "line": 38217
+   },
+   {
+    "value": "10deg",
+    "file": "styles/main.css",
+    "line": 38225
+   }
+  ],
+  "--mf-card-rest-y": [
+   {
+    "value": "95px",
+    "file": "styles/main.css",
+    "line": 38111
+   },
+   {
+    "value": "85px",
+    "file": "styles/main.css",
+    "line": 38119
+   },
+   {
+    "value": "101px",
+    "file": "styles/main.css",
+    "line": 38127
+   },
+   {
+    "value": "85px",
+    "file": "styles/main.css",
+    "line": 38135
+   },
+   {
+    "value": "95px",
+    "file": "styles/main.css",
+    "line": 38143
+   },
+   {
+    "value": "95px",
+    "file": "styles/main.css",
+    "line": 38151
+   },
+   {
+    "value": "106px",
+    "file": "styles/main.css",
+    "line": 38159
+   },
+   {
+    "value": "92px",
+    "file": "styles/main.css",
+    "line": 38167
+   },
+   {
+    "value": "92px",
+    "file": "styles/main.css",
+    "line": 38175
+   },
+   {
+    "value": "106px",
+    "file": "styles/main.css",
+    "line": 38183
+   },
+   {
+    "value": "112px",
+    "file": "styles/main.css",
+    "line": 38191
+   },
+   {
+    "value": "100px",
+    "file": "styles/main.css",
+    "line": 38199
+   },
+   {
+    "value": "85px",
+    "file": "styles/main.css",
+    "line": 38207
+   },
+   {
+    "value": "100px",
+    "file": "styles/main.css",
+    "line": 38215
+   },
+   {
+    "value": "112px",
+    "file": "styles/main.css",
+    "line": 38223
+   }
+  ],
+  "--mf-card-open-y": [
+   {
+    "value": "14px",
+    "file": "styles/main.css",
+    "line": 38112
+   },
+   {
+    "value": "0px",
+    "file": "styles/main.css",
+    "line": 38120
+   },
+   {
+    "value": "20px",
+    "file": "styles/main.css",
+    "line": 38128
+   },
+   {
+    "value": "0px",
+    "file": "styles/main.css",
+    "line": 38136
+   },
+   {
+    "value": "14px",
+    "file": "styles/main.css",
+    "line": 38144
+   },
+   {
+    "value": "14px",
+    "file": "styles/main.css",
+    "line": 38152
+   },
+   {
+    "value": "26px",
+    "file": "styles/main.css",
+    "line": 38160
+   },
+   {
+    "value": "8px",
+    "file": "styles/main.css",
+    "line": 38168
+   },
+   {
+    "value": "8px",
+    "file": "styles/main.css",
+    "line": 38176
+   },
+   {
+    "value": "26px",
+    "file": "styles/main.css",
+    "line": 38184
+   },
+   {
+    "value": "32px",
+    "file": "styles/main.css",
+    "line": 38192
+   },
+   {
+    "value": "18px",
+    "file": "styles/main.css",
+    "line": 38200
+   },
+   {
+    "value": "0px",
+    "file": "styles/main.css",
+    "line": 38208
+   },
+   {
+    "value": "18px",
+    "file": "styles/main.css",
+    "line": 38216
+   },
+   {
+    "value": "32px",
+    "file": "styles/main.css",
+    "line": 38224
+   }
+  ],
+  "--mf-card-current-y": [
+   {
+    "value": "var(--mf-card-open-y)",
+    "file": "styles/main.css",
+    "line": 38233
+   }
+  ],
+  "--v10-pst-cut": [
+   {
+    "value": "50%",
+    "file": "styles/main.css",
+    "line": 38678
+   }
+  ],
+  "--ln": [
+   {
+    "value": "rgba(18,18,26,0.17)",
+    "file": "styles/main.css",
+    "line": 38842
+   }
+  ],
+  "--dot": [
+   {
+    "value": "rgba(18,18,26,0.34)",
+    "file": "styles/main.css",
+    "line": 38842
+   }
+  ],
+  "--lns-spring": [
+   {
+    "value": "var(--nv-spring, cubic-bezier(0.25, 1, 0.5, 1))",
+    "file": "styles/main.css",
+    "line": 39174
+   }
+  ],
+  "--lns-ease": [
+   {
+    "value": "cubic-bezier(0.25, 1, 0.5, 1)",
+    "file": "styles/main.css",
+    "line": 39174
+   }
+  ],
+  "--lns-sh": [
+   {
+    "value": "none",
+    "file": "styles/main.css",
+    "line": 39186
+   },
+   {
+    "value": "var(--pp-hi-shadow, 0 3px 10px rgba(0, 0, 0, 0.22))",
+    "file": "styles/main.css",
+    "line": 39187
+   },
+   {
+    "value": "var(--pp-card-ring, inset 0 0 0 1px rgba(255, 255, 255, 0.08))",
+    "file": "styles/main.css",
+    "line": 39201
+   },
+   {
+    "value": "var(--pp-hi-shadow, 0 3px 10px rgba(0, 0, 0, 0.22))",
+    "file": "styles/main.css",
+    "line": 39209
+   },
+   {
+    "value": "var(--pp-hi-shadow, 0 3px 10px rgba(0, 0, 0, 0.22)), 0 0 0 2px rgba(255, 255, 255, 0.6)",
+    "file": "styles/main.css",
+    "line": 39212
+   },
+   {
+    "value": "var(--pp-dim-ring, inset 0 0 0 1px rgba(255, 255, 255, 0.36))",
+    "file": "styles/main.css",
+    "line": 39219
+   },
+   {
+    "value": "0 2px 8px rgba(0, 0, 0, 0.16)",
+    "file": "styles/main.css",
+    "line": 39296
+   },
+   {
+    "value": "0 4px 14px rgba(0, 0, 0, 0.24)",
+    "file": "styles/main.css",
+    "line": 39297
+   },
+   {
+    "value": "none",
+    "file": "styles/main.css",
+    "line": 39299
+   },
+   {
+    "value": "none",
+    "file": "styles/main.css",
+    "line": 39300
+   },
+   {
+    "value": "none",
+    "file": "styles/main.css",
+    "line": 39306
+   },
+   {
+    "value": "var(--pp-hi-shadow, 0 3px 10px rgba(0, 0, 0, 0.22))",
+    "file": "styles/main.css",
+    "line": 39308
+   },
+   {
+    "value": "none",
+    "file": "styles/main.css",
+    "line": 39324
+   },
+   {
+    "value": "0 2px 8px rgba(0, 0, 0, 0.16)",
+    "file": "styles/main.css",
+    "line": 39326
+   },
+   {
+    "value": "var(--pp-card-ring, inset 0 0 0 1px rgba(255, 255, 255, 0.08))",
+    "file": "styles/main.css",
+    "line": 39329
+   },
+   {
+    "value": "inset 0 0 0 2px rgba(255, 255, 255, 0.6)",
+    "file": "styles/main.css",
+    "line": 39331
+   },
+   {
+    "value": "var(--pp-hi-shadow, 0 3px 10px rgba(0, 0, 0, 0.22))",
+    "file": "styles/main.css",
+    "line": 39333
+   }
+  ],
+  "--lns-ink": [
+   {
+    "value": "rgba(255, 255, 255, 0.95)",
+    "file": "styles/main.css",
+    "line": 39198
+   },
+   {
+    "value": "#1a1a1a",
+    "file": "styles/main.css",
+    "line": 39207
+   },
+   {
+    "value": "rgba(255, 255, 255, 0.95)",
+    "file": "styles/main.css",
+    "line": 39217
+   }
+  ],
+  "--lns-ink2": [
+   {
+    "value": "rgba(255, 255, 255, 0.55)",
+    "file": "styles/main.css",
+    "line": 39198
+   },
+   {
+    "value": "rgba(0, 0, 0, 0.55)",
+    "file": "styles/main.css",
+    "line": 39207
+   },
+   {
+    "value": "rgba(255, 255, 255, 0.55)",
+    "file": "styles/main.css",
+    "line": 39217
+   },
+   {
+    "value": "rgba(255, 255, 255, 0.55)",
+    "file": "styles/main.css",
+    "line": 39329
+   },
+   {
+    "value": "rgba(0, 0, 0, 0.5)",
+    "file": "styles/main.css",
+    "line": 39333
+   }
+  ],
+  "--lns-chev": [
+   {
+    "value": "rgba(255, 255, 255, 0.45)",
+    "file": "styles/main.css",
+    "line": 39198
+   },
+   {
+    "value": "rgba(0, 0, 0, 0.42)",
+    "file": "styles/main.css",
+    "line": 39207
+   },
+   {
+    "value": "rgba(255, 255, 255, 0.45)",
+    "file": "styles/main.css",
+    "line": 39217
+   }
+  ],
+  "--lns-pill": [
+   {
+    "value": "rgba(255, 255, 255, 0.14)",
+    "file": "styles/main.css",
+    "line": 39199
+   },
+   {
+    "value": "rgba(0, 0, 0, 0.07)",
+    "file": "styles/main.css",
+    "line": 39207
+   },
+   {
+    "value": "rgba(255, 255, 255, 0.14)",
+    "file": "styles/main.css",
+    "line": 39217
+   }
+  ],
+  "--lns-pill-ink": [
+   {
+    "value": "#fff",
+    "file": "styles/main.css",
+    "line": 39199
+   },
+   {
+    "value": "#1a1a1a",
+    "file": "styles/main.css",
+    "line": 39207
+   },
+   {
+    "value": "#fff",
+    "file": "styles/main.css",
+    "line": 39217
+   }
+  ],
+  "--lns-chk-bg": [
+   {
+    "value": "rgba(255, 255, 255, 0.95)",
+    "file": "styles/main.css",
+    "line": 39199
+   },
+   {
+    "value": "#1a1a1a",
+    "file": "styles/main.css",
+    "line": 39208
+   },
+   {
+    "value": "rgba(255, 255, 255, 0.95)",
+    "file": "styles/main.css",
+    "line": 39218
+   }
+  ],
+  "--lns-chk-ink": [
+   {
+    "value": "#1a1a1a",
+    "file": "styles/main.css",
+    "line": 39199
+   },
+   {
+    "value": "#fff",
+    "file": "styles/main.css",
+    "line": 39208
+   },
+   {
+    "value": "#1a1a1a",
+    "file": "styles/main.css",
+    "line": 39218
+   }
+  ],
+  "--lns-line": [
+   {
+    "value": "rgba(255, 255, 255, 0.12)",
+    "file": "styles/main.css",
+    "line": 39200
+   },
+   {
+    "value": "rgba(0, 0, 0, 0.08)",
+    "file": "styles/main.css",
+    "line": 39208
+   },
+   {
+    "value": "rgba(255, 255, 255, 0.12)",
+    "file": "styles/main.css",
+    "line": 39218
+   }
+  ],
+  "--lns-ring-tr": [
+   {
+    "value": "rgba(255, 255, 255, 0.2)",
+    "file": "styles/main.css",
+    "line": 39200
+   },
+   {
+    "value": "rgba(0, 0, 0, 0.1)",
+    "file": "styles/main.css",
+    "line": 39208
+   },
+   {
+    "value": "rgba(255, 255, 255, 0.2)",
+    "file": "styles/main.css",
+    "line": 39218
+   },
+   {
+    "value": "rgba(255, 255, 255, 0.2)",
+    "file": "styles/main.css",
+    "line": 39312
+   }
+  ],
+  "--lns-ring-fl": [
+   {
+    "value": "rgba(255, 255, 255, 0.95)",
+    "file": "styles/main.css",
+    "line": 39200
+   },
+   {
+    "value": "#1a1a1a",
+    "file": "styles/main.css",
+    "line": 39208
+   },
+   {
+    "value": "rgba(255, 255, 255, 0.95)",
+    "file": "styles/main.css",
+    "line": 39218
+   },
+   {
+    "value": "#ff9f0a",
+    "file": "styles/main.css",
+    "line": 39268
+   },
+   {
+    "value": "#ff453a",
+    "file": "styles/main.css",
+    "line": 39269
+   },
+   {
+    "value": "rgba(255, 255, 255, 0.95)",
+    "file": "styles/main.css",
+    "line": 39312
+   }
+  ],
+  "--lns-ring-bg": [
+   {
+    "value": "rgba(255, 255, 255, 0.07)",
+    "file": "styles/main.css",
+    "line": 39200
+   },
+   {
+    "value": "rgba(0, 0, 0, 0.035)",
+    "file": "styles/main.css",
+    "line": 39208
+   },
+   {
+    "value": "rgba(255, 255, 255, 0.07)",
+    "file": "styles/main.css",
+    "line": 39218
+   },
+   {
+    "value": "rgba(255, 255, 255, 0.07)",
+    "file": "styles/main.css",
+    "line": 39312
+   }
+  ],
+  "--nv-ease": [
+   {
+    "value": "cubic-bezier(0.25, 1, 0.5, 1)",
+    "file": "styles/nav-fangan1.css",
+    "line": 4
+   }
+  ],
+  "--nv-spring": [
+   {
+    "value": "linear(0, 0.0119, 0.0442, 0.0917, 0.1503, 0.2164, 0.2868, 0.3591, 0.4312, 0.5015, 0.5688, 0.6321, 0.6907, 0.7444, 0.7928, 0.836, 0.8741, 0.9072, 0.9356, 0.9596, 0.9796, 0.9959, 1.0089, 1.0191, 1.0267, 1.0321, 1.0357, 1.0377, 1.0384, 1.0381, 1.037, 1.0352, 1.033, 1.0305, 1.0279, 1.0251, 1.0223, 1.0196, 1.017, 1.0145, 1.0122, 1.0102, 1.0083, 1.0066, 1.0051, 1.0038, 1.0026, 1.0017, 1.0009, 1.0003, 0.9997, 0.9993, 0.999, 0.9988, 0.9986, 0.9986, 1)",
+    "file": "styles/nav-fangan1.css",
+    "line": 6
+   }
+  ],
+  "--nv-rest-bg": [
+   {
+    "value": "rgba(0, 0, 0, 0.16)",
+    "file": "styles/nav-fangan1.css",
+    "line": 10
+   },
+   {
+    "value": "rgba(0, 0, 0, 0.40)",
+    "file": "styles/nav-fangan1.css",
+    "line": 35
+   }
+  ],
+  "--nv-rest-border": [
+   {
+    "value": "transparent",
+    "file": "styles/nav-fangan1.css",
+    "line": 10
+   }
+  ],
+  "--nv-rest-shadow": [
+   {
+    "value": "inset 0 1px 0 rgba(255, 255, 255, 0.22)",
+    "file": "styles/nav-fangan1.css",
+    "line": 10
+   }
+  ],
+  "--nv-rest-filter": [
+   {
+    "value": "blur(20px) saturate(110%)",
+    "file": "styles/nav-fangan1.css",
+    "line": 10
+   },
+   {
+    "value": "blur(20px) saturate(110%) brightness(0.92)",
+    "file": "styles/nav-fangan1.css",
+    "line": 35
+   }
+  ],
+  "--nv-ink": [
+   {
+    "value": "rgba(255, 255, 255, 0.95)",
+    "file": "styles/nav-fangan1.css",
+    "line": 11
+   }
+  ],
+  "--nv-hi-bg": [
+   {
+    "value": "rgba(255, 255, 255, 0.96)",
+    "file": "styles/nav-fangan1.css",
+    "line": 12
+   }
+  ],
+  "--nv-hi-bg-in": [
+   {
+    "value": "rgba(255, 255, 255, 0.96)",
+    "file": "styles/nav-fangan1.css",
+    "line": 12
+   }
+  ],
+  "--nv-hi-border": [
+   {
+    "value": "transparent",
+    "file": "styles/nav-fangan1.css",
+    "line": 12
+   }
+  ],
+  "--nv-hi-ink": [
+   {
+    "value": "#1a1a1a",
+    "file": "styles/nav-fangan1.css",
+    "line": 12
+   }
+  ],
+  "--nv-hi-shadow": [
+   {
+    "value": "0 6px 16px rgba(0, 0, 0, 0.26)",
+    "file": "styles/nav-fangan1.css",
+    "line": 13
+   }
+  ],
+  "--nv-hi-shadow-in": [
+   {
+    "value": "0 3px 10px rgba(0, 0, 0, 0.22)",
+    "file": "styles/nav-fangan1.css",
+    "line": 13
+   }
+  ],
+  "--nv-sel-bg-in": [
+   {
+    "value": "rgba(255, 255, 255, 0.96)",
+    "file": "styles/nav-fangan1.css",
+    "line": 14
+   }
+  ],
+  "--nv-sel-ink": [
+   {
+    "value": "#1a1a1a",
+    "file": "styles/nav-fangan1.css",
+    "line": 14
+   }
+  ],
+  "--nv-sel-shadow-in": [
+   {
+    "value": "0 2px 8px rgba(0, 0, 0, 0.16)",
+    "file": "styles/nav-fangan1.css",
+    "line": 14
+   }
+  ],
+  "--nv-dim-bg-in": [
+   {
+    "value": "rgba(255, 255, 255, 0.12)",
+    "file": "styles/nav-fangan1.css",
+    "line": 15
+   }
+  ],
+  "--nv-dim-ring": [
+   {
+    "value": "inset 0 0 0 1px rgba(255, 255, 255, 0.36)",
+    "file": "styles/nav-fangan1.css",
+    "line": 15
+   }
+  ],
+  "--nv-av-shadow": [
+   {
+    "value": "0 6px 16px rgba(0, 0, 0, 0.26)",
+    "file": "styles/nav-fangan1.css",
+    "line": 16
+   }
+  ],
+  "--pp-bg": [
+   {
+    "value": "rgba(0, 0, 0, 0.42)",
+    "file": "styles/nav-fangan1.css",
+    "line": 18
+   },
+   {
+    "value": "rgba(0, 0, 0, 0.52)",
+    "file": "styles/nav-fangan1.css",
+    "line": 35
+   }
+  ],
+  "--pp-filter": [
+   {
+    "value": "blur(26px) saturate(110%)",
+    "file": "styles/nav-fangan1.css",
+    "line": 19
+   }
+  ],
+  "--pp-shadow": [
+   {
+    "value": "inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 18px 44px rgba(0, 0, 0, 0.34)",
+    "file": "styles/nav-fangan1.css",
+    "line": 20
+   }
+  ],
+  "--pp-ink": [
+   {
+    "value": "rgba(255, 255, 255, 0.95)",
+    "file": "styles/nav-fangan1.css",
+    "line": 21
+   }
+  ],
+  "--pp-ink2": [
+   {
+    "value": "rgba(255, 255, 255, 0.58)",
+    "file": "styles/nav-fangan1.css",
+    "line": 22
+   }
+  ],
+  "--pp-ink3": [
+   {
+    "value": "rgba(255, 255, 255, 0.42)",
+    "file": "styles/nav-fangan1.css",
+    "line": 23
+   }
+  ],
+  "--pp-line": [
+   {
+    "value": "rgba(255, 255, 255, 0.12)",
+    "file": "styles/nav-fangan1.css",
+    "line": 24
+   }
+  ],
+  "--pp-card": [
+   {
+    "value": "rgba(255, 255, 255, 0.08)",
+    "file": "styles/nav-fangan1.css",
+    "line": 25
+   }
+  ],
+  "--pp-card-ring": [
+   {
+    "value": "inset 0 0 0 1px rgba(255, 255, 255, 0.08)",
+    "file": "styles/nav-fangan1.css",
+    "line": 26
+   }
+  ],
+  "--pp-hi-bg": [
+   {
+    "value": "rgba(255, 255, 255, 0.96)",
+    "file": "styles/nav-fangan1.css",
+    "line": 27
+   }
+  ],
+  "--pp-hi-ink": [
+   {
+    "value": "#1a1a1a",
+    "file": "styles/nav-fangan1.css",
+    "line": 28
+   }
+  ],
+  "--pp-hi-ink2": [
+   {
+    "value": "rgba(0, 0, 0, 0.55)",
+    "file": "styles/nav-fangan1.css",
+    "line": 29
+   }
+  ],
+  "--pp-hi-shadow": [
+   {
+    "value": "0 3px 10px rgba(0, 0, 0, 0.22)",
+    "file": "styles/nav-fangan1.css",
+    "line": 30
+   }
+  ],
+  "--pp-dim-bg": [
+   {
+    "value": "rgba(255, 255, 255, 0.12)",
+    "file": "styles/nav-fangan1.css",
+    "line": 31
+   }
+  ],
+  "--pp-dim-ring": [
+   {
+    "value": "inset 0 0 0 1px rgba(255, 255, 255, 0.36)",
+    "file": "styles/nav-fangan1.css",
+    "line": 32
+   }
+  ],
+  "--it-ink": [
+   {
+    "value": "var(--pp-ink)",
+    "file": "styles/nav-fangan1.css",
+    "line": 129
+   },
+   {
+    "value": "var(--pp-hi-ink)",
+    "file": "styles/nav-fangan1.css",
+    "line": 140
+   },
+   {
+    "value": "var(--pp-ink)",
+    "file": "styles/nav-fangan1.css",
+    "line": 146
+   }
+  ],
+  "--it-ink2": [
+   {
+    "value": "var(--pp-ink2)",
+    "file": "styles/nav-fangan1.css",
+    "line": 129
+   },
+   {
+    "value": "var(--pp-hi-ink2)",
+    "file": "styles/nav-fangan1.css",
+    "line": 140
+   },
+   {
+    "value": "var(--pp-ink2)",
+    "file": "styles/nav-fangan1.css",
+    "line": 146
+   }
+  ],
+  "--it-chev": [
+   {
+    "value": "rgba(255, 255, 255, 0.45)",
+    "file": "styles/nav-fangan1.css",
+    "line": 129
+   },
+   {
+    "value": "rgba(0, 0, 0, 0.45)",
+    "file": "styles/nav-fangan1.css",
+    "line": 140
+   },
+   {
+    "value": "rgba(255, 255, 255, 0.45)",
+    "file": "styles/nav-fangan1.css",
+    "line": 146
+   }
+  ],
+  "--it-btn": [
+   {
+    "value": "rgba(255, 255, 255, 0.14)",
+    "file": "styles/nav-fangan1.css",
+    "line": 129
+   },
+   {
+    "value": "rgba(0, 0, 0, 0.06)",
+    "file": "styles/nav-fangan1.css",
+    "line": 140
+   },
+   {
+    "value": "rgba(255, 255, 255, 0.14)",
+    "file": "styles/nav-fangan1.css",
+    "line": 146
+   }
+  ],
+  "--it-pill": [
+   {
+    "value": "#fff",
+    "file": "styles/nav-fangan1.css",
+    "line": 130
+   },
+   {
+    "value": "rgba(0, 0, 0, 0.07)",
+    "file": "styles/nav-fangan1.css",
+    "line": 141
+   },
+   {
+    "value": "#fff",
+    "file": "styles/nav-fangan1.css",
+    "line": 147
+   }
+  ],
+  "--it-pill-shadow": [
+   {
+    "value": "0 1px 3px rgba(0, 0, 0, 0.2)",
+    "file": "styles/nav-fangan1.css",
+    "line": 130
+   },
+   {
+    "value": "none",
+    "file": "styles/nav-fangan1.css",
+    "line": 141
+   },
+   {
+    "value": "0 1px 3px rgba(0, 0, 0, 0.2)",
+    "file": "styles/nav-fangan1.css",
+    "line": 147
+   }
+  ],
+  "--nv-i": [
+   {
+    "value": "3",
+    "file": "styles/nav-fangan1.css",
+    "line": 205
+   },
+   {
+    "value": "2",
+    "file": "styles/nav-fangan1.css",
+    "line": 206
+   },
+   {
+    "value": "1",
+    "file": "styles/nav-fangan1.css",
+    "line": 207
+   },
+   {
+    "value": "0",
+    "file": "styles/nav-fangan1.css",
+    "line": 208
+   }
+  ],
+  "--v2-fz": [
+   {
+    "value": "\"PolarisNavFZ\", \"PolarisCWSC\", \"PingFang SC\", \"Microsoft YaHei\", \"Source Han Sans SC\", \"Hiragino Sans GB\", system-ui, sans-serif",
+    "file": "styles/tail.css",
+    "line": 1959
+   }
+  ],
+  "--v2-ease": [
+   {
+    "value": "var(--nv-ease, cubic-bezier(0.25, 1, 0.5, 1))",
+    "file": "styles/tail.css",
+    "line": 1960
+   }
+  ],
+  "--v2-ease-out": [
+   {
+    "value": "cubic-bezier(0.22, 1, 0.36, 1)",
+    "file": "styles/tail.css",
+    "line": 1961
+   }
+  ],
+  "--v2-spring": [
+   {
+    "value": "cubic-bezier(0.34, 1.35, 0.4, 1)",
+    "file": "styles/tail.css",
+    "line": 1962
+   }
+  ],
+  "--v2-ease-sheet": [
+   {
+    "value": "cubic-bezier(0.32, 0.72, 0, 1)",
+    "file": "styles/tail.css",
+    "line": 1963
+   }
+  ],
+  "--lcb-row-n": [
+   {
+    "value": "var(--lcb-cols-land, 5)",
+    "file": "styles/tail.css",
+    "line": 2094
+   },
+   {
+    "value": "var(--lcb-cols-port, 5)",
+    "file": "styles/tail.css",
+    "line": 2098
+   }
+  ],
+  "--lcb-row-gap": [
+   {
+    "value": "20px",
+    "file": "styles/tail.css",
+    "line": 2095
+   }
+  ],
+  "--lcb-row-bleed": [
+   {
+    "value": "10px",
+    "file": "styles/tail.css",
+    "line": 2096
+   }
+  ],
+  "--lcb-poster-r": [
+   {
+    "value": "12px",
+    "file": "styles/tail.css",
+    "line": 2147
+   },
+   {
+    "value": "12px",
+    "file": "styles/tail.css",
+    "line": 2263
+   },
+   {
+    "value": "12px",
+    "file": "styles/tail.css",
+    "line": 2338
+   }
+  ],
+  "--lcb-cap-h": [
+   {
+    "value": "50.4px",
+    "file": "styles/tail.css",
+    "line": 2147
+   }
+  ],
+  "--v2-r": [
+   {
+    "value": "12px",
+    "file": "styles/tail.css",
+    "line": 2446
+   },
+   {
+    "value": "12px",
+    "file": "styles/tail.css",
+    "line": 2558
+   }
+  ],
+  "--lcb-wc-top": [
+   {
+    "value": "35px",
+    "file": "styles/tail.css",
+    "line": 2682
+   }
+  ],
+  "--lcb-wc-h": [
+   {
+    "value": "40px",
+    "file": "styles/tail.css",
+    "line": 2683
+   }
+  ],
+  "--lcb-wc-w": [
+   {
+    "value": "110px",
+    "file": "styles/tail.css",
+    "line": 2684
+   }
+  ],
+  "--lcb-wc-right": [
+   {
+    "value": "40px",
+    "file": "styles/tail.css",
+    "line": 2685
+   }
+  ],
+  "--lcb-head-gap": [
+   {
+    "value": "12px",
+    "file": "styles/tail.css",
+    "line": 2686
+   }
+  ],
+  "--lcb-edge-fade": [
+   {
+    "value": "22px",
+    "file": "styles/tail.css",
+    "line": 2687
+   }
+  ],
+  "--lcb-pad-x": [
+   {
+    "value": "clamp(24px, 4vw, 56px)",
+    "file": "styles/tail.css",
+    "line": 2688
+   }
+  ],
+  "--lcb-gp-r": [
+   {
+    "value": "21px",
+    "file": "styles/tail.css",
+    "line": 2689
+   }
+  ],
+  "--lcb-gt-r": [
+   {
+    "value": "13px",
+    "file": "styles/tail.css",
+    "line": 2690
+   }
+  ],
+  "--ft": [
+   {
+    "value": "0px",
+    "file": "styles/tail.css",
+    "line": 2918
+   },
+   {
+    "value": "12px",
+    "file": "styles/tail.css",
+    "line": 2924
+   }
+  ],
+  "--fb": [
+   {
+    "value": "0px",
+    "file": "styles/tail.css",
+    "line": 2919
+   },
+   {
+    "value": "12px",
+    "file": "styles/tail.css",
+    "line": 2925
+   }
+  ],
+  "--ink-0": [
+   {
+    "value": "#050405",
+    "file": "styles/tracking.css",
+    "line": 8
+   }
+  ],
+  "--ink-1": [
+   {
+    "value": "#0c0a0b",
+    "file": "styles/tracking.css",
+    "line": 9
+   }
+  ],
+  "--ink-2": [
+   {
+    "value": "#141213",
+    "file": "styles/tracking.css",
+    "line": 10
+   }
+  ],
+  "--glass-bg": [
+   {
+    "value": "rgba(28, 26, 28, 0.56)",
+    "file": "styles/tracking.css",
+    "line": 11
+   }
+  ],
+  "--glass-bg-strong": [
+   {
+    "value": "rgba(22, 20, 22, 0.78)",
+    "file": "styles/tracking.css",
+    "line": 12
+   }
+  ],
+  "--glass-border-bright": [
+   {
+    "value": "rgba(255, 255, 255, 0.12)",
+    "file": "styles/tracking.css",
+    "line": 14
+   }
+  ],
+  "--hairline-inner": [
+   {
+    "value": "rgba(255, 255, 255, 0.045)",
+    "file": "styles/tracking.css",
+    "line": 15
+   }
+  ],
+  "--highlight-top": [
+   {
+    "value": "rgba(255, 255, 255, 0.09)",
+    "file": "styles/tracking.css",
+    "line": 16
+   }
+  ],
+  "--text": [
+   {
+    "value": "#f5f5f7",
+    "file": "styles/tracking.css",
+    "line": 18
+   }
+  ],
+  "--text-mute": [
+   {
+    "value": "rgba(235, 235, 245, 0.6)",
+    "file": "styles/tracking.css",
+    "line": 19
+   }
+  ],
+  "--text-faint": [
+   {
+    "value": "rgba(235, 235, 245, 0.38)",
+    "file": "styles/tracking.css",
+    "line": 20
+   }
+  ],
+  "--red": [
+   {
+    "value": "#ff453a",
+    "file": "styles/tracking.css",
+    "line": 23
+   }
+  ],
+  "--orange": [
+   {
+    "value": "#ff9f0a",
+    "file": "styles/tracking.css",
+    "line": 24
+   }
+  ],
+  "--radius-card": [
+   {
+    "value": "26px",
+    "file": "styles/tracking.css",
+    "line": 27
+   }
+  ],
+  "--radius-inner": [
+   {
+    "value": "18px",
+    "file": "styles/tracking.css",
+    "line": 28
+   }
+  ],
+  "--radius-poster": [
+   {
+    "value": "12px",
+    "file": "styles/tracking.css",
+    "line": 29
+   }
+  ]
+ },
+ "topColors": [
+  [
+   "#fff",
+   589
+  ],
+  [
+   "#000",
+   190
+  ],
+  [
+   "#1c1c1e",
+   116
+  ],
+  [
+   "rgba(255,255,255,0.1)",
+   104
+  ],
+  [
+   "#1a1a1a",
+   103
+  ],
+  [
+   "rgba(255,255,255,0.08)",
+   95
+  ],
+  [
+   "rgba(255,255,255,0.5)",
+   78
+  ],
+  [
+   "rgba(255, 255, 255, 0.95)",
+   73
+  ],
+  [
+   "rgba(255,255,255,0.4)",
+   72
+  ],
+  [
+   "#ffffff",
+   67
+  ],
+  [
+   "rgba(255,255,255,0.22)",
+   66
+  ],
+  [
+   "rgba(255,255,255,0.06)",
+   66
+  ],
+  [
+   "rgba(0,0,0,0.5)",
+   65
+  ],
+  [
+   "#111",
+   61
+  ],
+  [
+   "rgba(255, 255, 255, 0.08)",
+   60
+  ],
+  [
+   "rgba(255, 255, 255, 0.12)",
+   59
+  ],
+  [
+   "rgba(255, 255, 255, 0.5)",
+   58
+  ],
+  [
+   "rgba(255, 255, 255, 0.1)",
+   56
+  ],
+  [
+   "rgba(255,255,255,0.35)",
+   52
+  ],
+  [
+   "#1f2937",
+   51
+  ],
+  [
+   "rgba(255, 255, 255, 0.24)",
+   51
+  ],
+  [
+   "rgba(0, 0, 0, 0.06)",
+   51
+  ],
+  [
+   "rgba(0,0,0,0.28)",
+   49
+  ],
+  [
+   "rgba(255, 255, 255, 0.6)",
+   49
+  ],
+  [
+   "rgba(255, 255, 255, 0.96)",
+   48
+  ],
+  [
+   "rgba(255,255,255,0.12)",
+   47
+  ],
+  [
+   "rgba(255,255,255,0.45)",
+   46
+  ],
+  [
+   "rgba(255, 255, 255, 0.2)",
+   46
+  ],
+  [
+   "rgba(255,255,255,0.15)",
+   45
+  ],
+  [
+   "rgba(255, 255, 255, 0.55)",
+   45
+  ],
+  [
+   "rgba(255,255,255,0.6)",
+   44
+  ],
+  [
+   "rgba(255,255,255,0.28)",
+   44
+  ],
+  [
+   "rgba(255,255,255,0.05)",
+   43
+  ],
+  [
+   "rgba(0, 0, 0, 0.4)",
+   42
+  ],
+  [
+   "rgba(0,0,0,0)",
+   42
+  ],
+  [
+   "rgba(255,255,255,0.3)",
+   40
+  ],
+  [
+   "rgba(255,255,255,0.2)",
+   39
+  ],
+  [
+   "rgba(0,0,0,0.06)",
+   39
+  ],
+  [
+   "rgba(255,255,255,0.9)",
+   38
+  ],
+  [
+   "rgba(255, 255, 255, 0.15)",
+   38
+  ],
+  [
+   "rgba(255,255,255,0.7)",
+   37
+  ],
+  [
+   "rgba(0,0,0,0.4)",
+   37
+  ],
+  [
+   "rgba(255,255,255,0.92)",
+   37
+  ],
+  [
+   "#0a84ff",
+   36
+  ],
+  [
+   "rgba(255, 255, 255, 0.9)",
+   36
+  ],
+  [
+   "rgba(255, 255, 255, 0.22)",
+   35
+  ],
+  [
+   "rgba(0, 0, 0, 0.55)",
+   35
+  ],
+  [
+   "#4ade80",
+   35
+  ],
+  [
+   "rgba(255, 255, 255, 0.4)",
+   34
+  ],
+  [
+   "rgba(255, 255, 255, 0.06)",
+   34
+  ],
+  [
+   "rgba(0,0,0,0.55)",
+   34
+  ],
+  [
+   "rgba(0,0,0,0.35)",
+   33
+  ],
+  [
+   "rgba(255, 255, 255, 0.92)",
+   32
+  ],
+  [
+   "rgba(255,255,255,0.25)",
+   31
+  ],
+  [
+   "rgba(0,0,0,1)",
+   31
+  ],
+  [
+   "rgba(255, 255, 255, 0.7)",
+   31
+  ],
+  [
+   "rgba(255,255,255,0.04)",
+   31
+  ],
+  [
+   "rgba(255,255,255,0.85)",
+   31
+  ],
+  [
+   "rgba(255,255,255,0.14)",
+   31
+  ],
+  [
+   "rgba(0,0,0,0.6)",
+   30
+  ],
+  [
+   "rgba(255, 255, 255, 0.05)",
+   29
+  ],
+  [
+   "rgba(255, 255, 255, 0.3)",
+   29
+  ],
+  [
+   "#9ca3af",
+   28
+  ],
+  [
+   "rgba(255,255,255,0.55)",
+   28
+  ],
+  [
+   "rgba(255, 255, 255, 0.8)",
+   28
+  ],
+  [
+   "rgba(0,0,0,0.85)",
+   28
+  ],
+  [
+   "rgba(0, 0, 0, 0.5)",
+   28
+  ],
+  [
+   "rgba(255,255,255,0.8)",
+   28
+  ],
+  [
+   "rgba(0,0,0,0.1)",
+   27
+  ],
+  [
+   "rgba(0,0,0,0.34)",
+   27
+  ],
+  [
+   "rgba(0, 0, 0, 0.05)",
+   26
+  ],
+  [
+   "rgba(255,255,255,0.18)",
+   26
+  ],
+  [
+   "rgba(255, 255, 255, 0.04)",
+   26
+  ],
+  [
+   "rgba(0, 0, 0, 0.08)",
+   26
+  ],
+  [
+   "rgba(0, 0, 0, 0.12)",
+   26
+  ],
+  [
+   "rgba(0,0,0,0.05)",
+   26
+  ],
+  [
+   "rgba(0, 0, 0, 0.85)",
+   26
+  ],
+  [
+   "rgba(0,0,0,0.7)",
+   26
+  ],
+  [
+   "rgba(0, 0, 0, 0.45)",
+   25
+  ],
+  [
+   "rgba(0,0,0,0.3)",
+   25
+  ],
+  [
+   "rgba(0,0,0,0.08)",
+   25
+  ],
+  [
+   "rgba(0,0,0,0.45)",
+   25
+  ],
+  [
+   "rgba(255, 255, 255, 0.18)",
+   24
+  ],
+  [
+   "rgba(255, 255, 255, 0.85)",
+   24
+  ],
+  [
+   "rgba(255, 255, 255, 0.14)",
+   23
+  ],
+  [
+   "rgba(0, 0, 0, 0.22)",
+   23
+  ],
+  [
+   "rgba(255,255,255,0.95)",
+   23
+  ],
+  [
+   "#6b7280",
+   23
+  ],
+  [
+   "#34c759",
+   22
+  ],
+  [
+   "rgba(0, 0, 0, 0.04)",
+   22
+  ],
+  [
+   "rgba(0,0,0,0.04)",
+   22
+  ],
+  [
+   "#007aff",
+   22
+  ],
+  [
+   "rgba(255,255,255,0)",
+   22
+  ],
+  [
+   "rgba(0,0,0,0.12)",
+   21
+  ],
+  [
+   "rgba(0, 0, 0, 0.25)",
+   21
+  ],
+  [
+   "rgba(255, 255, 255, 0.25)",
+   20
+  ],
+  [
+   "rgba(255, 255, 255, 0.35)",
+   20
+  ],
+  [
+   "rgba(255,255,255,0.10)",
+   20
+  ],
+  [
+   "rgba(0, 0, 0, 0.6)",
+   20
+  ],
+  [
+   "rgba(0, 0, 0, 0.16)",
+   20
+  ],
+  [
+   "rgba(255,255,255,0.16)",
+   20
+  ],
+  [
+   "#1d1d1f",
+   19
+  ],
+  [
+   "rgba(0,0,0,0.18)",
+   19
+  ],
+  [
+   "rgba(60,60,67,.6)",
+   18
+  ],
+  [
+   "rgba(255,255,255,0.42)",
+   18
+  ],
+  [
+   "rgba(0,0,0,0.22)",
+   18
+  ],
+  [
+   "rgba(0, 0, 0, 0.18)",
+   18
+  ],
+  [
+   "#10b981",
+   17
+  ],
+  [
+   "#d4af37",
+   17
+  ],
+  [
+   "rgba(255,255,255,0.96)",
+   17
+  ],
+  [
+   "rgba(0,0,0,0.15)",
+   17
+  ],
+  [
+   "#000000",
+   16
+  ],
+  [
+   "rgba(0,0,0,.55)",
+   16
+  ],
+  [
+   "rgba(255,255,255,.06)",
+   16
+  ],
+  [
+   "rgba(255,255,255,.08)",
+   16
+  ],
+  [
+   "rgba(60,60,67,.18)",
+   16
+  ],
+  [
+   "rgba(0, 0, 0, 0.2)",
+   16
+  ],
+  [
+   "rgba(0,0,0,0.62)",
+   16
+  ],
+  [
+   "rgba(255, 255, 255, 0.07)",
+   16
+  ],
+  [
+   "rgba(255, 255, 255, 0.72)",
+   15
+  ]
+ ],
+ "topFonts": [
+  [
+   "inherit",
+   82
+  ],
+  [
+   "\"PolarisNavFZ\", \"PolarisCWSC\", \"PingFang SC\", \"Microsoft YaHei\", \"Source Han Sans SC\", \"Hiragino Sans GB\", system-ui, sans-serif",
+   75
+  ],
+  [
+   "var(--font-nav)",
+   16
+  ],
+  [
+   "\"PolarisCWSC\", -apple-system, \"SF Pro Rounded\", \"SF Pro Display\", \"PingFang SC\", \"Microsoft YaHei\", system-ui, sans-serif",
+   16
+  ],
+  [
+   "var(--font)",
+   14
+  ],
+  [
+   "'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif",
+   10
+  ],
+  [
+   "-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Noto Sans SC', sans-serif",
+   9
+  ],
+  [
+   "-apple-system, \"SF Pro Rounded\", \"SF Pro Display\", \"PingFang SC\", \"Microsoft YaHei\", system-ui, sans-serif",
+   7
+  ],
+  [
+   "\"PolarisNavFZ\", \"PolarisCWSC\", \"PingFang SC\", \"Microsoft YaHei\", \"Source Han Sans SC\", \"Hiragino Sans GB\", system-ui, sans-serif !important",
+   6
+  ],
+  [
+   "-apple-system, BlinkMacSystemFont, 'SF Pro Text', sans-serif",
+   5
+  ],
+  [
+   "\"PolarisCWSC\", -apple-system, \"SF Pro Rounded\", \"SF Pro Display\", \"PingFang SC\", \"Microsoft YaHei\", system-ui, sans-serif !important",
+   5
+  ],
+  [
+   "'SF Mono', monospace",
+   4
+  ],
+  [
+   "var(--v2-fz)",
+   4
+  ],
+  [
+   "'JetBrains Mono', 'SF Mono', Monaco, 'Cascadia Code', 'Consolas', monospace",
+   3
+  ],
+  [
+   "\"PingFang SC\", \"Microsoft YaHei\", \"Source Han Sans SC\", \"Hiragino Sans GB\", system-ui, sans-serif",
+   3
+  ],
+  [
+   "'Helvetica Neue', Helvetica, Arial, sans-serif",
+   3
+  ],
+  [
+   "\"PolarisCWSC\"",
+   2
+  ],
+  [
+   "\"PolarisNavFZ\"",
+   2
+  ],
+  [
+   "ui-serif, Georgia, Cambria, \"Times New Roman\", serif",
+   2
+  ],
+  [
+   "var(--font-nav) !important",
+   2
+  ],
+  [
+   "'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif",
+   2
+  ],
+  [
+   "-apple-system, BlinkMacSystemFont, 'SF Pro Display', sans-serif",
+   2
+  ],
+  [
+   "'SF Mono', 'Monaco', monospace",
+   2
+  ],
+  [
+   "\"PolarisNavFZ\", \"PolarisCWSC\", \"PingFang SC\", \"Microsoft YaHei\", system-ui, sans-serif",
+   2
+  ],
+  [
+   "-apple-system, \"SF Pro Display\", \"PingFang SC\", sans-serif",
+   2
+  ],
+  [
+   "var(--v2-fz) !important",
+   2
+  ],
+  [
+   "'PolarisNavFZ'",
+   1
+  ],
+  [
+   "var(--dm-font-family, 'PolarisNavFZ'), 'PolarisNavFZ', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif",
+   1
+  ],
+  [
+   "ui-serif, Georgia, Cambria, \"Times New Roman\", serif !important",
+   1
+  ],
+  [
+   "var(--mono)",
+   1
+  ]
+ ],
+ "topRadii": [
+  [
+   "50%",
+   304
+  ],
+  [
+   "12px",
+   101
+  ],
+  [
+   "999px",
+   100
+  ],
+  [
+   "10px",
+   86
+  ],
+  [
+   "14px",
+   85
+  ],
+  [
+   "8px",
+   71
+  ],
+  [
+   "6px",
+   62
+  ],
+  [
+   "4px",
+   58
+  ],
+  [
+   "inherit",
+   55
+  ],
+  [
+   "20px",
+   50
+  ],
+  [
+   "2px",
+   50
+  ],
+  [
+   "16px",
+   46
+  ],
+  [
+   "3px",
+   38
+  ],
+  [
+   "0",
+   33
+  ],
+  [
+   "18px",
+   33
+  ],
+  [
+   "9px",
+   29
+  ],
+  [
+   "100px",
+   28
+  ],
+  [
+   "5px",
+   25
+  ],
+  [
+   "9999px",
+   16
+  ],
+  [
+   "clamp(16px, 1.23vw, 24px)",
+   15
+  ],
+  [
+   "28px",
+   14
+  ],
+  [
+   "1px",
+   13
+  ],
+  [
+   "22px",
+   13
+  ],
+  [
+   "13px",
+   11
+  ],
+  [
+   "24px",
+   10
+  ],
+  [
+   "15px",
+   10
+  ],
+  [
+   "7px",
+   10
+  ],
+  [
+   "11px",
+   8
+  ],
+  [
+   "1.5px",
+   7
+  ],
+  [
+   "var(--pw-disc-r)",
+   7
+  ],
+  [
+   "17px",
+   6
+  ],
+  [
+   "25px",
+   6
+  ],
+  [
+   "2.5px",
+   5
+  ],
+  [
+   "var(--r)",
+   4
+  ],
+  [
+   "var(--lcb-poster-r)",
+   4
+  ],
+  [
+   "0 0 20px 20px",
+   3
+  ],
+  [
+   "20px 20px 0 0",
+   3
+  ],
+  [
+   "var(--radius-l)",
+   3
+  ],
+  [
+   "10px 10px 0 0",
+   3
+  ],
+  [
+   "calc(var(--r) * 1.528)",
+   3
+  ]
+ ],
+ "topShadows": [
+  [
+   "none",
+   121
+  ],
+  [
+   "0 3px 10px rgba(0,0,0,0.28), inset 0 1px 0 rgba(255,255,255,0.35)",
+   26
+  ],
+  [
+   "none !important",
+   21
+  ],
+  [
+   "var(--pw-elev)",
+   20
+  ],
+  [
+   "0 8px 24px rgba(0,0,0,0.34), inset 0 1px 0 rgba(255,255,255,0.45)",
+   18
+  ],
+  [
+   "var(--cb-tb-sh)",
+   9
+  ],
+  [
+   "0 8px 22px rgba(0,0,0,0.25), inset 0 1px 0 rgba(255,255,255,0.25)",
+   7
+  ],
+  [
+   "0 8px 26px rgba(0,0,0,0.22), inset 0 0.5px 0 rgba(255,255,255,0.85)",
+   7
+  ],
+  [
+   "inset 0 1px 0 0 rgba(255,255,255,0.1)",
+   7
+  ],
+  [
+   "0 3px 10px rgba(0,0,0,0.28), inset 0 1px 0 rgba(255,255,255,0.35) !important",
+   6
+  ],
+  [
+   "0 24px 60px rgba(0,0,0,0.4), inset 0 1px 0 rgba(255,255,255,0.6)",
+   6
+  ],
+  [
+   "var(--lns-sh)",
+   6
+  ],
+  [
+   "0 18px 44px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.8)",
+   5
+  ],
+  [
+   "0 14px 34px rgba(0, 0, 0, 0.34)",
+   5
+  ],
+  [
+   "var(--nv-rest-shadow, inset 0 1px 0 rgba(255, 255, 255, 0.22))",
+   5
+  ],
+  [
+   "inset 0 0 0 0.5px rgba(255, 255, 255, 0.08)",
+   5
+  ],
+  [
+   "0 4px 12px rgba(0, 0, 0, 0.25)",
+   5
+  ],
+  [
+   "0 1px 2px rgba(0, 0, 0, 0.12)",
+   5
+  ],
+  [
+   "0 8px 24px rgba(0,0,0,.34), inset 0 1px 0 rgba(255,255,255,.45)",
+   4
+  ],
+  [
+   "0 4px 14px rgba(0,0,0,0.28), 0 1px 3px rgba(0,0,0,0.16)",
+   4
+  ],
+  [
+   "inset 0 1px 0 rgba(255,255,255,0.25)",
+   4
+  ],
+  [
+   "0 4px 14px rgba(0, 0, 0, 0.06)",
+   4
+  ],
+  [
+   "0 10px 20px -10px rgba(0,0,0,0.8)",
+   4
+  ],
+  [
+   "0 0 0 3px rgba(60,60,67,0.08)",
+   4
+  ],
+  [
+   "inset 0 0 0 0.5px rgba(255,255,255,0.08)",
+   4
+  ],
+  [
+   "0 2px 10px rgba(0,0,0,0.06), inset 0 0.5px 0 rgba(255,255,255,0.9)",
+   4
+  ],
+  [
+   "0 8px 22px rgba(0, 0, 0, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.25)",
+   4
+  ],
+  [
+   "0 3px 10px rgba(0,0,0,.28), inset 0 1px 0 rgba(255,255,255,.35)",
+   3
+  ],
+  [
+   "0 0 8px #4ade80",
+   3
+  ],
+  [
+   "0 0 8px rgba(212,175,55,0.25)",
+   3
+  ],
+  [
+   "0 24px 60px rgba(0, 0, 0, 0.4)",
+   3
+  ],
+  [
+   "0 24px 60px rgba(0, 0, 0, 0.4) !important",
+   3
+  ],
+  [
+   "var(--nv-hi-shadow, 0 6px 16px rgba(0, 0, 0, 0.26))",
+   3
+  ],
+  [
+   "0 16px 32px -8px rgba(0, 0, 0, 0.28), inset 0 0.5px 0 rgba(255, 255, 255, 0.85)",
+   3
+  ],
+  [
+   "0 2px 10px rgba(0,0,0,0.1)",
+   3
+  ],
+  [
+   "0 10px 30px rgba(0,0,0,0.38), 0 0 36px rgba(255,255,255,0.45)",
+   3
+  ],
+  [
+   "0 4px 12px rgba(0,0,0,0.2)",
+   3
+  ],
+  [
+   "0 0 0 2px rgba(255,255,255,0.35)",
+   3
+  ],
+  [
+   "0 12px 24px rgba(0,0,0,0.5)",
+   3
+  ],
+  [
+   "0 8px 24px rgba(0,0,0,0.34), inset 0 1px 0 rgba(255,255,255,0.45) !important",
+   3
+  ],
+  [
+   "var(--pw-elev), inset 0 1px 0 rgba(255, 255, 255, 0.55)",
+   3
+  ],
+  [
+   "var(--pp-hi-shadow) !important",
+   3
+  ],
+  [
+   "0 0 10px rgba(239, 68, 68, 0.9)",
+   3
+  ],
+  [
+   "var(--pp-hi-shadow, 0 3px 10px rgba(0, 0, 0, 0.22))",
+   3
+  ],
+  [
+   "0 0 6px rgba(255, 69, 58, 0.65), 0 0 1px rgba(0, 0, 0, 0.4)",
+   2
+  ],
+  [
+   "0 1px 3px rgba(0, 0, 0, .3)",
+   2
+  ],
+  [
+   "0 20px 20px rgba(0, 0, 0, 0.25)",
+   2
+  ],
+  [
+   "0 4px 12px rgba(0,0,0,0.3)",
+   2
+  ],
+  [
+   "0 25px 24px rgba(0,0,0,0.5)",
+   2
+  ],
+  [
+   "0 2px 8px rgba(255, 95, 87, 0.4)",
+   2
+  ],
+  [
+   "0 4px 16px rgba(0,0,0,0.15)",
+   2
+  ],
+  [
+   "inset 0 0.7px 0 rgba(255, 255, 255, 0.9), inset 0 0 0 0.7px rgba(0, 0, 0, 0.10), 0 14px 30px rgba(0, 0, 0, 0.18)",
+   2
+  ],
+  [
+   "0 10px 24px rgba(0,0,0,0.5)",
+   2
+  ],
+  [
+   "0 2px 8px rgba(0, 0, 0, 0.25)",
+   2
+  ],
+  [
+   "0 4px 16px rgba(0,0,0,0.3)",
+   2
+  ],
+  [
+   "0 0 0 4px rgba(255, 255, 255, 0.04)",
+   2
+  ],
+  [
+   "0 2px 8px rgba(0, 0, 0, 0.12)",
+   2
+  ],
+  [
+   "0 0 0 3px rgba(52, 199, 89, 0.18)",
+   2
+  ],
+  [
+   "0 6px 14px rgba(0, 0, 0, 0.22)",
+   2
+  ],
+  [
+   "0 0 6px rgba(74, 222, 128, 0.5)",
+   2
+  ]
+ ],
+ "topBlurs": [
+  [
+   "blur(20px) saturate(180%)",
+   60
+  ],
+  [
+   "blur(20px)",
+   31
+  ],
+  [
+   "blur(8px)",
+   30
+  ],
+  [
+   "var(--nv-rest-filter, blur(20px) saturate(110%))",
+   16
+  ],
+  [
+   "blur(18px) saturate(180%)",
+   15
+  ],
+  [
+   "blur(22px)",
+   12
+  ],
+  [
+   "blur(10px) saturate(160%)",
+   10
+  ],
+  [
+   "blur(24px) saturate(180%) brightness(0.85)",
+   10
+  ],
+  [
+   "blur(10px)",
+   9
+  ],
+  [
+   "blur(24px) saturate(180%)",
+   8
+  ],
+  [
+   "blur(40px)",
+   6
+  ],
+  [
+   "blur(28px) saturate(180%)",
+   6
+  ],
+  [
+   "blur(var(--pw-glass-blur, 20px)) saturate(1.7) brightness(var(--pw-glass-bright, 1))",
+   6
+  ],
+  [
+   "blur(6px)",
+   5
+  ],
+  [
+   "blur(18px) saturate(160%)",
+   4
+  ],
+  [
+   "blur(22px) saturate(150%)",
+   4
+  ],
+  [
+   "blur(24px) saturate(120%)",
+   4
+  ],
+  [
+   "blur(18px)",
+   4
+  ],
+  [
+   "blur(22px) saturate(160%)",
+   4
+  ],
+  [
+   "var(--glass-blur)",
+   4
+  ],
+  [
+   "blur(5px)",
+   4
+  ],
+  [
+   "saturate(180%) blur(18px)",
+   4
+  ],
+  [
+   "blur(18px) saturate(125%) brightness(1.02)",
+   4
+  ],
+  [
+   "blur(26px) saturate(180%) brightness(1.22)",
+   4
+  ],
+  [
+   "blur(26px) saturate(170%)",
+   4
+  ],
+  [
+   "blur(40px) saturate(180%)",
+   4
+  ],
+  [
+   "blur(12px) saturate(150%)",
+   2
+  ],
+  [
+   "blur(24px) saturate(1.4)",
+   2
+  ],
+  [
+   "blur(20px) saturate(1.7)",
+   2
+  ],
+  [
+   "blur(8px) saturate(120%)",
+   2
+  ]
+ ]
+}
