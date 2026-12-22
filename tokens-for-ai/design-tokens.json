@@ -1,0 +1,1726 @@
+{
+  "meta": {
+    "app": "Polaris Player",
+    "version": "5.3.0.0",
+    "package": "Name.PolarisPlayer",
+    "generated": "2026-12-22",
+    "source": "Tauri embedded assets in Polaris Player.exe",
+    "method": "REA 7.2.0 + PE .rdata asset table scan + Brotli decompression + CSS static scan",
+    "assetCount": 109
+  },
+  "palette": {
+    "brand": [
+      {
+        "name": "gold-primary",
+        "value": "#D4AF37",
+        "usage": "品牌主金（金卡/徽章/强调）"
+      },
+      {
+        "name": "gold-light",
+        "value": "#F1D78A",
+        "usage": "高光金（渐变亮端）"
+      },
+      {
+        "name": "gold-dark",
+        "value": "#8A6E24",
+        "usage": "暗金（渐变暗端）"
+      },
+      {
+        "name": "gold-glow",
+        "value": "rgba(212,175,55,0.5)",
+        "usage": "金色光晕"
+      },
+      {
+        "name": "gold-alt",
+        "value": "#DFAE4A",
+        "usage": "mpv 覆盖层金色"
+      },
+      {
+        "name": "accent-play",
+        "value": "#32D74B",
+        "usage": "播放/成功绿"
+      },
+      {
+        "name": "blue",
+        "value": "#0A84FF",
+        "usage": "iOS 蓝（链接/选中）"
+      },
+      {
+        "name": "green",
+        "value": "#32D74B",
+        "usage": "成功绿"
+      },
+      {
+        "name": "orange",
+        "value": "#ff9f0a",
+        "usage": "警告橙"
+      },
+      {
+        "name": "red",
+        "value": "#ff453a",
+        "usage": "错误红"
+      },
+      {
+        "name": "ios-blue",
+        "value": "#0A84FF",
+        "usage": "库浏览器蓝"
+      },
+      {
+        "name": "ios-green",
+        "value": "#30D158",
+        "usage": "库浏览器绿"
+      },
+      {
+        "name": "ios-purple",
+        "value": "#BF5AF2",
+        "usage": "库浏览器紫"
+      },
+      {
+        "name": "ios-danger",
+        "value": "#ff3b30",
+        "usage": "危险红"
+      },
+      {
+        "name": "ios-success",
+        "value": "#34c759",
+        "usage": "成功绿"
+      }
+    ],
+    "neutralDark": [
+      {
+        "name": "bg-dark",
+        "value": "#000000",
+        "usage": "应用底色"
+      },
+      {
+        "name": "v10-bg-base",
+        "value": "#050505",
+        "usage": "V10 底色"
+      },
+      {
+        "name": "ink-0",
+        "value": "#050405",
+        "usage": "跟踪模块最暗"
+      },
+      {
+        "name": "ink-1",
+        "value": "#0c0a0b",
+        "usage": "跟踪模块暗 1"
+      },
+      {
+        "name": "ink-2",
+        "value": "#141213",
+        "usage": "跟踪模块暗 2"
+      },
+      {
+        "name": "surface-1",
+        "value": "#111111",
+        "usage": "近黑表面"
+      },
+      {
+        "name": "surface-2",
+        "value": "#1a1a1a",
+        "usage": "深灰表面/浅色文本色"
+      },
+      {
+        "name": "surface-3",
+        "value": "#1c1c1e",
+        "usage": "iOS 深灰（浅色面板文字）"
+      },
+      {
+        "name": "surface-4",
+        "value": "#1f2937",
+        "usage": "蓝灰（少量使用）"
+      },
+      {
+        "name": "glass-base",
+        "value": "rgba(20, 20, 20, 0.55)",
+        "usage": "玻璃底"
+      },
+      {
+        "name": "glass-bg",
+        "value": "rgba(28, 26, 28, 0.56)",
+        "usage": "跟踪玻璃底"
+      },
+      {
+        "name": "glass-bg-strong",
+        "value": "rgba(22, 20, 22, 0.78)",
+        "usage": "强玻璃底"
+      },
+      {
+        "name": "v10-glass-surface",
+        "value": "rgba(20, 20, 20, 0.65)",
+        "usage": "V10 玻璃面"
+      },
+      {
+        "name": "mpv-glass",
+        "value": "rgba(11, 11, 11, .92)",
+        "usage": "播放器玻璃"
+      }
+    ],
+    "text": [
+      {
+        "name": "text-main",
+        "value": "rgba(255,255,255,0.95)",
+        "usage": "主文本（暗底）"
+      },
+      {
+        "name": "text-sub",
+        "value": "rgba(255,255,255,0.60)",
+        "usage": "次文本（暗底）"
+      },
+      {
+        "name": "text-mute",
+        "value": "rgba(235,235,245,0.6)",
+        "usage": "跟踪次文本"
+      },
+      {
+        "name": "text-faint",
+        "value": "rgba(235,235,245,0.38)",
+        "usage": "跟踪弱文本"
+      },
+      {
+        "name": "text-on-light",
+        "value": "#1c1c1e",
+        "usage": "浅色面板文字"
+      },
+      {
+        "name": "text-on-light-2",
+        "value": "rgba(60,60,67,0.6)",
+        "usage": "浅色面板次文本"
+      },
+      {
+        "name": "text-on-light-3",
+        "value": "rgba(60,60,67,0.35)",
+        "usage": "浅色面板弱文本"
+      },
+      {
+        "name": "text-inverse",
+        "value": "#1a1a1a",
+        "usage": "白色按钮/选中文字"
+      },
+      {
+        "name": "white",
+        "value": "#ffffff",
+        "usage": "纯白"
+      },
+      {
+        "name": "text-f5",
+        "value": "#f5f5f7",
+        "usage": "跟踪主文本"
+      }
+    ],
+    "borders": [
+      {
+        "name": "border-hairline",
+        "value": "rgba(255,255,255,0.06)",
+        "usage": "分隔线"
+      },
+      {
+        "name": "border-1",
+        "value": "rgba(255,255,255,0.08)",
+        "usage": "常用边框"
+      },
+      {
+        "name": "border-2",
+        "value": "rgba(255,255,255,0.1)",
+        "usage": "常用边框（高）"
+      },
+      {
+        "name": "border-3",
+        "value": "rgba(255,255,255,0.12)",
+        "usage": "常用边框（更高）"
+      },
+      {
+        "name": "border-4",
+        "value": "rgba(255,255,255,0.22)",
+        "usage": "高亮边框"
+      },
+      {
+        "name": "highlight-top",
+        "value": "rgba(255,255,255,0.15)",
+        "usage": "顶部高光"
+      },
+      {
+        "name": "hairline-inner",
+        "value": "rgba(255,255,255,0.045)",
+        "usage": "内发丝线"
+      }
+    ]
+  },
+  "rawColorFrequency": [
+    {
+      "value": "#fff",
+      "count": 589
+    },
+    {
+      "value": "#000",
+      "count": 190
+    },
+    {
+      "value": "#1c1c1e",
+      "count": 116
+    },
+    {
+      "value": "rgba(255,255,255,0.1)",
+      "count": 104
+    },
+    {
+      "value": "#1a1a1a",
+      "count": 103
+    },
+    {
+      "value": "rgba(255,255,255,0.08)",
+      "count": 95
+    },
+    {
+      "value": "rgba(255,255,255,0.5)",
+      "count": 78
+    },
+    {
+      "value": "rgba(255, 255, 255, 0.95)",
+      "count": 73
+    },
+    {
+      "value": "rgba(255,255,255,0.4)",
+      "count": 72
+    },
+    {
+      "value": "#ffffff",
+      "count": 67
+    },
+    {
+      "value": "rgba(255,255,255,0.22)",
+      "count": 66
+    },
+    {
+      "value": "rgba(255,255,255,0.06)",
+      "count": 66
+    },
+    {
+      "value": "rgba(0,0,0,0.5)",
+      "count": 65
+    },
+    {
+      "value": "#111",
+      "count": 61
+    },
+    {
+      "value": "rgba(255, 255, 255, 0.08)",
+      "count": 60
+    },
+    {
+      "value": "rgba(255, 255, 255, 0.12)",
+      "count": 59
+    },
+    {
+      "value": "rgba(255, 255, 255, 0.5)",
+      "count": 58
+    },
+    {
+      "value": "rgba(255, 255, 255, 0.1)",
+      "count": 56
+    },
+    {
+      "value": "rgba(255,255,255,0.35)",
+      "count": 52
+    },
+    {
+      "value": "#1f2937",
+      "count": 51
+    },
+    {
+      "value": "rgba(255, 255, 255, 0.24)",
+      "count": 51
+    },
+    {
+      "value": "rgba(0, 0, 0, 0.06)",
+      "count": 51
+    },
+    {
+      "value": "rgba(0,0,0,0.28)",
+      "count": 49
+    },
+    {
+      "value": "rgba(255, 255, 255, 0.6)",
+      "count": 49
+    },
+    {
+      "value": "rgba(255, 255, 255, 0.96)",
+      "count": 48
+    },
+    {
+      "value": "rgba(255,255,255,0.12)",
+      "count": 47
+    },
+    {
+      "value": "rgba(255,255,255,0.45)",
+      "count": 46
+    },
+    {
+      "value": "rgba(255, 255, 255, 0.2)",
+      "count": 46
+    },
+    {
+      "value": "rgba(255,255,255,0.15)",
+      "count": 45
+    },
+    {
+      "value": "rgba(255, 255, 255, 0.55)",
+      "count": 45
+    },
+    {
+      "value": "rgba(255,255,255,0.6)",
+      "count": 44
+    },
+    {
+      "value": "rgba(255,255,255,0.28)",
+      "count": 44
+    },
+    {
+      "value": "rgba(255,255,255,0.05)",
+      "count": 43
+    },
+    {
+      "value": "rgba(0, 0, 0, 0.4)",
+      "count": 42
+    },
+    {
+      "value": "rgba(0,0,0,0)",
+      "count": 42
+    },
+    {
+      "value": "rgba(255,255,255,0.3)",
+      "count": 40
+    },
+    {
+      "value": "rgba(255,255,255,0.2)",
+      "count": 39
+    },
+    {
+      "value": "rgba(0,0,0,0.06)",
+      "count": 39
+    },
+    {
+      "value": "rgba(255,255,255,0.9)",
+      "count": 38
+    },
+    {
+      "value": "rgba(255, 255, 255, 0.15)",
+      "count": 38
+    },
+    {
+      "value": "rgba(255,255,255,0.7)",
+      "count": 37
+    },
+    {
+      "value": "rgba(0,0,0,0.4)",
+      "count": 37
+    },
+    {
+      "value": "rgba(255,255,255,0.92)",
+      "count": 37
+    },
+    {
+      "value": "#0a84ff",
+      "count": 36
+    },
+    {
+      "value": "rgba(255, 255, 255, 0.9)",
+      "count": 36
+    },
+    {
+      "value": "rgba(255, 255, 255, 0.22)",
+      "count": 35
+    },
+    {
+      "value": "rgba(0, 0, 0, 0.55)",
+      "count": 35
+    },
+    {
+      "value": "#4ade80",
+      "count": 35
+    },
+    {
+      "value": "rgba(255, 255, 255, 0.4)",
+      "count": 34
+    },
+    {
+      "value": "rgba(255, 255, 255, 0.06)",
+      "count": 34
+    },
+    {
+      "value": "rgba(0,0,0,0.55)",
+      "count": 34
+    },
+    {
+      "value": "rgba(0,0,0,0.35)",
+      "count": 33
+    },
+    {
+      "value": "rgba(255, 255, 255, 0.92)",
+      "count": 32
+    },
+    {
+      "value": "rgba(255,255,255,0.25)",
+      "count": 31
+    },
+    {
+      "value": "rgba(0,0,0,1)",
+      "count": 31
+    },
+    {
+      "value": "rgba(255, 255, 255, 0.7)",
+      "count": 31
+    },
+    {
+      "value": "rgba(255,255,255,0.04)",
+      "count": 31
+    },
+    {
+      "value": "rgba(255,255,255,0.85)",
+      "count": 31
+    },
+    {
+      "value": "rgba(255,255,255,0.14)",
+      "count": 31
+    },
+    {
+      "value": "rgba(0,0,0,0.6)",
+      "count": 30
+    },
+    {
+      "value": "rgba(255, 255, 255, 0.05)",
+      "count": 29
+    },
+    {
+      "value": "rgba(255, 255, 255, 0.3)",
+      "count": 29
+    },
+    {
+      "value": "#9ca3af",
+      "count": 28
+    },
+    {
+      "value": "rgba(255,255,255,0.55)",
+      "count": 28
+    },
+    {
+      "value": "rgba(255, 255, 255, 0.8)",
+      "count": 28
+    },
+    {
+      "value": "rgba(0,0,0,0.85)",
+      "count": 28
+    },
+    {
+      "value": "rgba(0, 0, 0, 0.5)",
+      "count": 28
+    },
+    {
+      "value": "rgba(255,255,255,0.8)",
+      "count": 28
+    },
+    {
+      "value": "rgba(0,0,0,0.1)",
+      "count": 27
+    },
+    {
+      "value": "rgba(0,0,0,0.34)",
+      "count": 27
+    },
+    {
+      "value": "rgba(0, 0, 0, 0.05)",
+      "count": 26
+    },
+    {
+      "value": "rgba(255,255,255,0.18)",
+      "count": 26
+    },
+    {
+      "value": "rgba(255, 255, 255, 0.04)",
+      "count": 26
+    },
+    {
+      "value": "rgba(0, 0, 0, 0.08)",
+      "count": 26
+    },
+    {
+      "value": "rgba(0, 0, 0, 0.12)",
+      "count": 26
+    },
+    {
+      "value": "rgba(0,0,0,0.05)",
+      "count": 26
+    },
+    {
+      "value": "rgba(0, 0, 0, 0.85)",
+      "count": 26
+    },
+    {
+      "value": "rgba(0,0,0,0.7)",
+      "count": 26
+    },
+    {
+      "value": "rgba(0, 0, 0, 0.45)",
+      "count": 25
+    },
+    {
+      "value": "rgba(0,0,0,0.3)",
+      "count": 25
+    },
+    {
+      "value": "rgba(0,0,0,0.08)",
+      "count": 25
+    },
+    {
+      "value": "rgba(0,0,0,0.45)",
+      "count": 25
+    },
+    {
+      "value": "rgba(255, 255, 255, 0.18)",
+      "count": 24
+    },
+    {
+      "value": "rgba(255, 255, 255, 0.85)",
+      "count": 24
+    },
+    {
+      "value": "rgba(255, 255, 255, 0.14)",
+      "count": 23
+    },
+    {
+      "value": "rgba(0, 0, 0, 0.22)",
+      "count": 23
+    },
+    {
+      "value": "rgba(255,255,255,0.95)",
+      "count": 23
+    },
+    {
+      "value": "#6b7280",
+      "count": 23
+    },
+    {
+      "value": "#34c759",
+      "count": 22
+    },
+    {
+      "value": "rgba(0, 0, 0, 0.04)",
+      "count": 22
+    },
+    {
+      "value": "rgba(0,0,0,0.04)",
+      "count": 22
+    },
+    {
+      "value": "#007aff",
+      "count": 22
+    },
+    {
+      "value": "rgba(255,255,255,0)",
+      "count": 22
+    },
+    {
+      "value": "rgba(0,0,0,0.12)",
+      "count": 21
+    },
+    {
+      "value": "rgba(0, 0, 0, 0.25)",
+      "count": 21
+    },
+    {
+      "value": "rgba(255, 255, 255, 0.25)",
+      "count": 20
+    },
+    {
+      "value": "rgba(255, 255, 255, 0.35)",
+      "count": 20
+    },
+    {
+      "value": "rgba(255,255,255,0.10)",
+      "count": 20
+    },
+    {
+      "value": "rgba(0, 0, 0, 0.6)",
+      "count": 20
+    },
+    {
+      "value": "rgba(0, 0, 0, 0.16)",
+      "count": 20
+    },
+    {
+      "value": "rgba(255,255,255,0.16)",
+      "count": 20
+    },
+    {
+      "value": "#1d1d1f",
+      "count": 19
+    },
+    {
+      "value": "rgba(0,0,0,0.18)",
+      "count": 19
+    },
+    {
+      "value": "rgba(60,60,67,.6)",
+      "count": 18
+    },
+    {
+      "value": "rgba(255,255,255,0.42)",
+      "count": 18
+    },
+    {
+      "value": "rgba(0,0,0,0.22)",
+      "count": 18
+    },
+    {
+      "value": "rgba(0, 0, 0, 0.18)",
+      "count": 18
+    },
+    {
+      "value": "#10b981",
+      "count": 17
+    },
+    {
+      "value": "#d4af37",
+      "count": 17
+    },
+    {
+      "value": "rgba(255,255,255,0.96)",
+      "count": 17
+    },
+    {
+      "value": "rgba(0,0,0,0.15)",
+      "count": 17
+    },
+    {
+      "value": "#000000",
+      "count": 16
+    },
+    {
+      "value": "rgba(0,0,0,.55)",
+      "count": 16
+    },
+    {
+      "value": "rgba(255,255,255,.06)",
+      "count": 16
+    },
+    {
+      "value": "rgba(255,255,255,.08)",
+      "count": 16
+    },
+    {
+      "value": "rgba(60,60,67,.18)",
+      "count": 16
+    },
+    {
+      "value": "rgba(0, 0, 0, 0.2)",
+      "count": 16
+    },
+    {
+      "value": "rgba(0,0,0,0.62)",
+      "count": 16
+    },
+    {
+      "value": "rgba(255, 255, 255, 0.07)",
+      "count": 16
+    },
+    {
+      "value": "rgba(255, 255, 255, 0.72)",
+      "count": 15
+    }
+  ],
+  "typography": {
+    "fontFaces": [
+      "@font-face { font-family: 'PolarisNavFZ'; src: url('./styles/PolarisNavFZ.ttf') format('truetype'); font-style: normal; font-weight: 400 900; font-display: block; }",
+      "@font-face { font-family: \"PolarisCWSC\"; font-style: normal; font-weight: 400 900; src: url(\"styles/PolarisCWSC.ttf\") format(\"truetype\"); }",
+      "@font-face { font-family: \"PolarisNavFZ\"; font-style: normal; font-weight: 400 900; src: url(\"styles/PolarisNavFZ.ttf\") format(\"truetype\"); }",
+      "@font-face { font-family: \"PolarisCWSC\"; font-style: normal; font-weight: 400 900; src: url(\"PolarisCWSC.ttf\") format(\"truetype\"); }",
+      "@font-face { font-family: \"PolarisNavFZ\"; font-style: normal; font-weight: 400 900; src: url(\"PolarisNavFZ.ttf\") format(\"truetype\"); }"
+    ],
+    "families": {
+      "nav": "\"PolarisNavFZ\", \"PolarisCWSC\", \"PingFang SC\", \"Microsoft YaHei\", \"Source Han Sans SC\", \"Hiragino Sans GB\", system-ui, sans-serif",
+      "body": "\"PolarisCWSC\", -apple-system, \"SF Pro Rounded\", \"SF Pro Display\", \"PingFang SC\", \"Microsoft YaHei\", system-ui, sans-serif",
+      "system": "-apple-system, BlinkMacSystemFont, \"SF Pro Text\", \"Helvetica Neue\", sans-serif",
+      "mono": "ui-monospace, \"SF Mono\", Menlo, monospace"
+    },
+    "fontSizeFrequency": [
+      {
+        "size": 6,
+        "count": 6
+      },
+      {
+        "size": 7,
+        "count": 3
+      },
+      {
+        "size": 8,
+        "count": 7
+      },
+      {
+        "size": 8.5,
+        "count": 2
+      },
+      {
+        "size": 8.8,
+        "count": 1
+      },
+      {
+        "size": 9,
+        "count": 32
+      },
+      {
+        "size": 9.5,
+        "count": 11
+      },
+      {
+        "size": 10,
+        "count": 102
+      },
+      {
+        "size": 10.5,
+        "count": 22
+      },
+      {
+        "size": 11,
+        "count": 204
+      },
+      {
+        "size": 11.5,
+        "count": 22
+      },
+      {
+        "size": 12,
+        "count": 265
+      },
+      {
+        "size": 12.5,
+        "count": 29
+      },
+      {
+        "size": 13,
+        "count": 242
+      },
+      {
+        "size": 13.5,
+        "count": 12
+      },
+      {
+        "size": 14,
+        "count": 186
+      },
+      {
+        "size": 14.5,
+        "count": 8
+      },
+      {
+        "size": 15,
+        "count": 93
+      },
+      {
+        "size": 15.5,
+        "count": 3
+      },
+      {
+        "size": 16,
+        "count": 63
+      },
+      {
+        "size": 17,
+        "count": 17
+      },
+      {
+        "size": 18,
+        "count": 40
+      },
+      {
+        "size": 19,
+        "count": 5
+      },
+      {
+        "size": 20,
+        "count": 14
+      },
+      {
+        "size": 22,
+        "count": 14
+      },
+      {
+        "size": 24,
+        "count": 14
+      },
+      {
+        "size": 26,
+        "count": 2
+      },
+      {
+        "size": 28,
+        "count": 10
+      },
+      {
+        "size": 30,
+        "count": 1
+      },
+      {
+        "size": 32,
+        "count": 10
+      },
+      {
+        "size": 34,
+        "count": 2
+      },
+      {
+        "size": 36,
+        "count": 2
+      },
+      {
+        "size": 38,
+        "count": 3
+      },
+      {
+        "size": 40,
+        "count": 2
+      },
+      {
+        "size": 42,
+        "count": 3
+      },
+      {
+        "size": 46,
+        "count": 1
+      },
+      {
+        "size": 48,
+        "count": 9
+      },
+      {
+        "size": 52,
+        "count": 1
+      },
+      {
+        "size": 55,
+        "count": 1
+      },
+      {
+        "size": 56,
+        "count": 2
+      },
+      {
+        "size": 64,
+        "count": 2
+      },
+      {
+        "size": 96,
+        "count": 1
+      },
+      {
+        "size": 180,
+        "count": 1
+      }
+    ],
+    "fontWeightFrequency": [
+      [
+        "600",
+        273
+      ],
+      [
+        "700",
+        247
+      ],
+      [
+        "500",
+        198
+      ],
+      [
+        "800",
+        68
+      ],
+      [
+        "400",
+        26
+      ],
+      [
+        "650",
+        22
+      ],
+      [
+        "900",
+        7
+      ],
+      [
+        "850",
+        6
+      ],
+      [
+        "300",
+        4
+      ],
+      [
+        "750",
+        2
+      ],
+      [
+        "550",
+        2
+      ],
+      [
+        "100",
+        1
+      ],
+      [
+        "780",
+        1
+      ]
+    ],
+    "lineHeightFrequency": [
+      [
+        "1",
+        92
+      ],
+      [
+        "1.4",
+        36
+      ],
+      [
+        "1.5",
+        33
+      ],
+      [
+        "1.2",
+        23
+      ],
+      [
+        "1.3",
+        21
+      ],
+      [
+        "1.25",
+        16
+      ],
+      [
+        "1.6",
+        15
+      ],
+      [
+        "1.35",
+        13
+      ],
+      [
+        "1.45",
+        12
+      ],
+      [
+        "1.1",
+        12
+      ],
+      [
+        "18px",
+        7
+      ],
+      [
+        "1.7",
+        6
+      ],
+      [
+        "1.55",
+        4
+      ],
+      [
+        "16px",
+        4
+      ],
+      [
+        "14px",
+        4
+      ],
+      [
+        "1.85",
+        3
+      ],
+      [
+        "0.95",
+        3
+      ],
+      [
+        "22px",
+        3
+      ],
+      [
+        "1.15",
+        3
+      ],
+      [
+        "24px",
+        3
+      ],
+      [
+        "2",
+        3
+      ],
+      [
+        "0.8",
+        2
+      ],
+      [
+        "1.65",
+        2
+      ],
+      [
+        "28px",
+        2
+      ],
+      [
+        "15px",
+        2
+      ],
+      [
+        "17px",
+        2
+      ],
+      [
+        "19px",
+        1
+      ],
+      [
+        "normal), 刷新键 34 高 → top 14。 */\n.popup-dm .popup-card { position: relative",
+        1
+      ],
+      [
+        "1.7}\n.gy-auth-body{width:100%",
+        1
+      ],
+      [
+        "1.95",
+        1
+      ]
+    ],
+    "letterSpacingFrequency": [
+      [
+        "0.2px",
+        47
+      ],
+      [
+        "0.3px",
+        39
+      ],
+      [
+        "0.5px",
+        34
+      ],
+      [
+        "1.5px",
+        30
+      ],
+      [
+        "1px",
+        25
+      ],
+      [
+        "2px",
+        22
+      ],
+      [
+        "0",
+        18
+      ],
+      [
+        "-0.2px",
+        17
+      ],
+      [
+        "0.4px",
+        11
+      ],
+      [
+        "0.02em",
+        11
+      ],
+      [
+        "0.05em",
+        9
+      ],
+      [
+        "0.8px",
+        9
+      ],
+      [
+        "0.01em",
+        9
+      ],
+      [
+        "-0.5px",
+        9
+      ],
+      [
+        ".5px",
+        8
+      ],
+      [
+        "1.5px !important",
+        8
+      ],
+      [
+        "-0.01em",
+        7
+      ],
+      [
+        "-0.1px",
+        7
+      ],
+      [
+        "normal",
+        7
+      ],
+      [
+        ".3px",
+        6
+      ],
+      [
+        "calc(1.5 * var(--tbu))",
+        6
+      ],
+      [
+        "-.2px",
+        5
+      ],
+      [
+        "-0.3px",
+        5
+      ],
+      [
+        "0.6px",
+        5
+      ],
+      [
+        "-1.5px",
+        4
+      ],
+      [
+        "-2px",
+        4
+      ],
+      [
+        ".30em",
+        4
+      ],
+      [
+        "3px",
+        3
+      ],
+      [
+        "0.08em",
+        3
+      ],
+      [
+        "-0.02em",
+        3
+      ]
+    ]
+  },
+  "radii": [
+    [
+      "50%",
+      304
+    ],
+    [
+      "12px",
+      101
+    ],
+    [
+      "999px",
+      100
+    ],
+    [
+      "10px",
+      86
+    ],
+    [
+      "14px",
+      85
+    ],
+    [
+      "8px",
+      71
+    ],
+    [
+      "6px",
+      62
+    ],
+    [
+      "4px",
+      58
+    ],
+    [
+      "inherit",
+      55
+    ],
+    [
+      "20px",
+      50
+    ],
+    [
+      "2px",
+      50
+    ],
+    [
+      "16px",
+      46
+    ],
+    [
+      "3px",
+      38
+    ],
+    [
+      "0",
+      33
+    ],
+    [
+      "18px",
+      33
+    ],
+    [
+      "9px",
+      29
+    ],
+    [
+      "100px",
+      28
+    ],
+    [
+      "5px",
+      25
+    ],
+    [
+      "9999px",
+      16
+    ],
+    [
+      "clamp(16px, 1.23vw, 24px)",
+      15
+    ],
+    [
+      "28px",
+      14
+    ],
+    [
+      "1px",
+      13
+    ],
+    [
+      "22px",
+      13
+    ],
+    [
+      "13px",
+      11
+    ],
+    [
+      "24px",
+      10
+    ],
+    [
+      "15px",
+      10
+    ],
+    [
+      "7px",
+      10
+    ],
+    [
+      "11px",
+      8
+    ],
+    [
+      "1.5px",
+      7
+    ],
+    [
+      "var(--pw-disc-r)",
+      7
+    ],
+    [
+      "17px",
+      6
+    ],
+    [
+      "25px",
+      6
+    ],
+    [
+      "2.5px",
+      5
+    ],
+    [
+      "var(--r)",
+      4
+    ],
+    [
+      "var(--lcb-poster-r)",
+      4
+    ],
+    [
+      "0 0 20px 20px",
+      3
+    ],
+    [
+      "20px 20px 0 0",
+      3
+    ],
+    [
+      "var(--radius-l)",
+      3
+    ],
+    [
+      "10px 10px 0 0",
+      3
+    ],
+    [
+      "calc(var(--r) * 1.528)",
+      3
+    ]
+  ],
+  "spacing": [
+    [
+      "8px",
+      176
+    ],
+    [
+      "10px",
+      124
+    ],
+    [
+      "6px",
+      111
+    ],
+    [
+      "12px",
+      99
+    ],
+    [
+      "2px",
+      53
+    ],
+    [
+      "4px",
+      49
+    ],
+    [
+      "16px",
+      41
+    ],
+    [
+      "14px",
+      36
+    ],
+    [
+      "0",
+      30
+    ],
+    [
+      "5px",
+      29
+    ],
+    [
+      "3px",
+      26
+    ],
+    [
+      "7px",
+      17
+    ],
+    [
+      "20px",
+      16
+    ],
+    [
+      "9px",
+      13
+    ],
+    [
+      "24px",
+      10
+    ],
+    [
+      "18px",
+      8
+    ],
+    [
+      "40px",
+      5
+    ],
+    [
+      "1px",
+      4
+    ],
+    [
+      "clamp(18px, 1.2vw, 24px)",
+      4
+    ],
+    [
+      "clamp(16px, 1.4vw, 28px)",
+      4
+    ],
+    [
+      "calc(8 * var(--tbu))",
+      4
+    ],
+    [
+      "32px",
+      3
+    ],
+    [
+      "calc(4 * var(--tbu))",
+      2
+    ],
+    [
+      "0.4vw",
+      2
+    ],
+    [
+      "38px 25px",
+      2
+    ],
+    [
+      "11px",
+      2
+    ],
+    [
+      "clamp(18px, 1.4vw, 26px)",
+      2
+    ],
+    [
+      "var(--favcab-gap)",
+      2
+    ],
+    [
+      "8px(见 747 行), 故横向留白由 gap 提供,\n   本体不设任何 margin → 标题基线与 margin-bottom 逐字节不变。\n   显隐: 无已应用弹幕时 display:none 完全不占位, 标题回到改动前原样。\n   共存校验(面板宽 300, 见 .popup.popup-dm): 标题左起约 16px, \"弹幕\"约 40px + gap 8 → 徽标左缘约 64px",
+      1
+    ],
+    [
+      "2.5px",
+      1
+    ],
+    [
+      "4px 16px",
+      1
+    ],
+    [
+      "16\n         → 吸附点间距 176~256px 随结果文案宽度浮动",
+      1
+    ],
+    [
+      "isNaN(g) ? 10 : g,\n    ratio: (isNaN(r) ? 75 : r) / 100\n  }",
+      1
+    ],
+    [
+      "80px",
+      1
+    ],
+    [
+      "8px 16px",
+      1
+    ],
+    [
+      "50px",
+      1
+    ],
+    [
+      "clamp(12px, 1.04vw, 20px)",
+      1
+    ],
+    [
+      "clamp(7px, 0.52vw, 10px)",
+      1
+    ],
+    [
+      "6px 16px",
+      1
+    ],
+    [
+      "calc(1.2vw * 2 / 14)",
+      1
+    ]
+  ],
+  "shadows": {
+    "elev": "0 1px 3px rgba(0,0,0,0.32), 0 6px 14px rgba(0,0,0,0.36), 0 12px 24px rgba(0,0,0,0.28)",
+    "popover": "0 3px 10px rgba(0,0,0,0.22)",
+    "modal": "0 6px 16px rgba(0,0,0,0.26)",
+    "pp": "inset 0 1px 0 rgba(255,255,255,0.18), 0 18px 44px rgba(0,0,0,0.34)",
+    "iconGlass": "0 10px 20px rgba(0,0,0,0.2)",
+    "navInset": "inset 0 1px 0 rgba(255,255,255,0.22)",
+    "pill": "0 1px 3px rgba(0,0,0,0.2)"
+  },
+  "glass": {
+    "blur": [
+      "blur(20px)",
+      "blur(26px) saturate(110%)",
+      "blur(26px) saturate(165%)"
+    ],
+    "surfaces": [
+      "rgba(20, 20, 20, 0.55)",
+      "rgba(28, 26, 28, 0.56)",
+      "rgba(22, 20, 22, 0.78)",
+      "rgba(20, 20, 20, 0.65)"
+    ]
+  },
+  "motion": {
+    "easings": {
+      "ease-ios": "cubic-bezier(0.25, 1, 0.5, 1)",
+      "ease-spring": "cubic-bezier(0.175, 0.885, 0.32, 1.275)",
+      "ease-elastic": "cubic-bezier(0.34, 1.56, 0.64, 1)",
+      "ease-out-expo": "cubic-bezier(0.16, 1, 0.3, 1)",
+      "v2-ease-sheet": "cubic-bezier(0.32, 0.72, 0, 1)",
+      "press": "cubic-bezier(.2, 0, 0, 1)",
+      "bounce": "cubic-bezier(.175, .885, .32, 1.2)"
+    },
+    "durations": {
+      "fast": "0.2s",
+      "base": "0.3s",
+      "slow": "0.5s",
+      "enter": "0.26s–0.42s",
+      "skeleton": "1.5s–2.8s"
+    }
+  },
+  "zIndex": [
+    [
+      "2",
+      92
+    ],
+    [
+      "1",
+      81
+    ],
+    [
+      "10",
+      56
+    ],
+    [
+      "3",
+      49
+    ],
+    [
+      "20",
+      31
+    ],
+    [
+      "5",
+      31
+    ],
+    [
+      "0",
+      27
+    ],
+    [
+      "4",
+      23
+    ],
+    [
+      "100",
+      23
+    ],
+    [
+      "6",
+      22
+    ],
+    [
+      "99999",
+      20
+    ],
+    [
+      "-1",
+      16
+    ],
+    [
+      "50",
+      13
+    ],
+    [
+      "30",
+      10
+    ],
+    [
+      "9999",
+      9
+    ],
+    [
+      "60",
+      9
+    ],
+    [
+      "1000",
+      8
+    ],
+    [
+      "9",
+      6
+    ],
+    [
+      "12",
+      6
+    ],
+    [
+      "40",
+      6
+    ],
+    [
+      "999999",
+      6
+    ],
+    [
+      "100000",
+      6
+    ],
+    [
+      "200",
+      6
+    ],
+    [
+      "10001",
+      6
+    ],
+    [
+      "600",
+      6
+    ],
+    [
+      "100001",
+      5
+    ],
+    [
+      "99998",
+      4
+    ],
+    [
+      "25",
+      4
+    ],
+    [
+      "11",
+      3
+    ],
+    [
+      "15",
+      3
+    ]
+  ],
+  "layout": {
+    "sidebar": "260px",
+    "paddings": [
+      "clamp(20px, 2.4vw, 44px)",
+      "clamp(24px, 4vw, 56px)"
+    ],
+    "posterCardWidth": "clamp(300px, 22.5vw, 432px)",
+    "discRadius": "clamp(16px, 1.23vw, 24px)",
+    "tbu": "clamp(0.78px, calc(100vw / 1280), 1px)",
+    "portraitMinWidth": "240px"
+  },
+  "counts": {
+    "files": 109,
+    "cssHtmlFiles": 11,
+    "customProperties": 289,
+    "colors": 120,
+    "fonts": 30,
+    "radii": 40,
+    "shadows": 60
+  }
+}

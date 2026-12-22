@@ -1,0 +1,464 @@
+﻿/* main.css 精选片段 — 从 1.2MB 原文件提取，供 AI 提取设计令牌/动效/玻璃语言 */
+/* 来源：Polaris Player 内嵌资产 REA 逆向；每段标注原始行号 */
+
+/* ==== main.css L440-535 : glass blur variants / saturate ==== */
+     
+    .app-container.style-transparent{
+      background:transparent !important;
+    }
+    .app-container.style-transparent .player-stage{
+      background:transparent !important;
+    }
+
+     
+    .app-container.style-ios-dark{
+      background:rgba(28,28,30,0.85) !important;
+      backdrop-filter:blur(20px) saturate(180%);-webkit-backdrop-filter:blur(20px) saturate(180%);
+    }
+    .app-container.style-ios-dark .player-stage{
+      background:linear-gradient(180deg, rgba(28,28,30,0.6) 0%, rgba(44,44,46,0.5) 50%, rgba(28,28,30,0.6) 100%) !important;
+    }
+
+     
+    .app-container.style-ios-light{
+      background:rgba(242,242,247,0.75) !important;
+      backdrop-filter:blur(22px) saturate(200%);-webkit-backdrop-filter:blur(22px) saturate(200%);
+    }
+    .app-container.style-ios-light .player-stage{
+      background:linear-gradient(180deg, rgba(255,255,255,0.4) 0%, rgba(242,242,247,0.3) 100%) !important;
+    }
+
+     
+    .app-container.style-ios-blue{
+      background:linear-gradient(145deg, rgba(180,200,220,0.7) 0%, rgba(160,185,215,0.65) 50%, rgba(175,195,220,0.7) 100%) !important;
+      backdrop-filter:blur(22px) saturate(150%);-webkit-backdrop-filter:blur(22px) saturate(150%);
+    }
+    .app-container.style-ios-blue .player-stage{
+      background:linear-gradient(135deg, rgba(200,218,235,0.25) 0%, rgba(185,205,225,0.2) 100%) !important;
+    }
+    
+     
+    .app-container.style-ios-minimal{
+      background:linear-gradient(180deg, rgba(18, 18, 20, 0.94), rgba(8, 8, 10, 0.97)) !important;
+      backdrop-filter:blur(24px) saturate(120%);-webkit-backdrop-filter:blur(24px) saturate(120%);
+    }
+    .app-container.style-ios-minimal .player-stage{
+      background:transparent !important;
+    }
+    
+    .app-container.style-ios-aurora{
+      background:linear-gradient(135deg, 
+        rgba(20, 10, 35, 0.9) 0%, 
+        rgba(15, 25, 45, 0.88) 35%,
+        rgba(10, 30, 40, 0.88) 65%,
+        rgba(25, 15, 35, 0.9) 100%) !important;
+      backdrop-filter:blur(24px) saturate(140%);-webkit-backdrop-filter:blur(24px) saturate(140%);
+    }
+    .app-container.style-ios-aurora .player-stage{
+      background:transparent !important;
+    }
+    
+    .app-container.style-ios-noir{
+      background:linear-gradient(180deg, rgba(5, 5, 8, 0.97), rgba(0, 0, 0, 0.99)) !important;
+      backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
+    }
+    .app-container.style-ios-noir .player-stage{
+      background:transparent !important;
+    }
+    
+    .app-container.style-ios-sunset{
+      background:linear-gradient(135deg, 
+        rgba(35, 15, 25, 0.9) 0%, 
+        rgba(25, 20, 35, 0.88) 50%,
+        rgba(20, 25, 45, 0.9) 100%) !important;
+      backdrop-filter:blur(22px) saturate(160%);-webkit-backdrop-filter:blur(22px) saturate(160%);
+    }
+    .app-container.style-ios-sunset .player-stage{
+      background:transparent !important;
+    }
+    
+    .app-container.style-ios-ocean{
+      background:linear-gradient(180deg, 
+        rgba(8, 20, 35, 0.94) 0%, 
+        rgba(5, 15, 30, 0.96) 100%) !important;
+      backdrop-filter:blur(24px) saturate(130%);-webkit-backdrop-filter:blur(24px) saturate(130%);
+    }
+    .app-container.style-ios-ocean .player-stage{
+      background:transparent !important;
+    }
+
+     
+    .app-container.dragging-state{
+      background:rgba(20,20,24,0.92) !important;
+      backdrop-filter:none !important;
+      -webkit-backdrop-filter:none !important;
+      isolation:isolate;
+      transition:none !important;
+      animation:none !important;
+      will-change:transform;
+    }
+    .app-container.dragging-state *,
+
+/* ==== main.css L4860-4880 : pwFadeIn / pwBgFadeIn ==== */
+}
+
+ 
+.pw-fade-update {
+    animation: pwFadeIn 0.5s ease-out;
+}
+@keyframes pwFadeIn {
+    from { opacity: 0.7; }
+    to { opacity: 1; }
+}
+.pw-spotlight-bg.pw-fade-update {
+    animation: pwBgFadeIn 0.8s ease-out;
+}
+@keyframes pwBgFadeIn {
+    from { opacity: 0; transform: scale(1.02); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+ 
+.poster-wall-container {
+    position: absolute;
+
+/* ==== main.css L4930-4945 : pwPageEnter / reduced-motion ==== */
+#pwLibraryPage.pw-page.active,
+#pwCloudBrowserPage.pw-page.active {
+    animation: pwPageEnter 1.31s cubic-bezier(0.32, 0.72, 0, 1);    
+}
+@keyframes pwPageEnter {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+    #pwHomePage.pw-page.active,
+    #pwLibraryPage.pw-page.active,
+    #pwCloudBrowserPage.pw-page.active { animation: none; }
+}
+
+ 
+
+
+/* ==== main.css L4995-5010 : pw-breathe ==== */
+    height: 40px;
+    width: auto;
+}
+@keyframes pw-breathe {
+    0%, 100% { opacity: 0.6; }
+    50% { opacity: 1; }
+}
+ 
+.pw-top-icons {
+    position: absolute;
+    right: 0;
+    top: 0;
+    width: 150px;
+    height: 50px;
+    display: flex;
+    gap: 12px;
+
+/* ==== main.css L5100-5115 : ken-burns ==== */
+    animation: ken-burns 40s ease-in-out infinite alternate;
+}
+@keyframes ken-burns {
+    0%   { transform: scale(1.1)  translate(0%, 0%); }
+    100% { transform: scale(1.12) translate(-1.5%, -1%); }
+}
+ 
+.pw-detail-overlay.is-detail-scrolling .pw-detail-backdrop-img {
+    animation-play-state: paused !important;
+}
+.pw-detail-backdrop-gradient {
+    position: absolute;
+    inset: 0;
+     
+    background: linear-gradient(to bottom,
+        rgba(10,10,14,0) 0%,
+
+/* ==== main.css L5140-5160 : nv-rest-filter glass ==== */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--nv-ink, rgba(255, 255, 255, 0.95));
+    z-index: 100;
+    cursor: pointer;
+    isolation: isolate;
+    -webkit-app-region: no-drag;    
+    transition: background .25s var(--nv-ease, cubic-bezier(0.25, 1, 0.5, 1)), border-color .25s var(--nv-ease, cubic-bezier(0.25, 1, 0.5, 1)), color .25s var(--nv-ease, cubic-bezier(0.25, 1, 0.5, 1)), scale .25s var(--nv-ease, cubic-bezier(0.25, 1, 0.5, 1));
+}
+html:not(.fx-lite) .pw-detail-close {
+    -webkit-backdrop-filter: var(--nv-rest-filter, blur(20px) saturate(110%));
+    backdrop-filter: var(--nv-rest-filter, blur(20px) saturate(110%));
+}
+.pw-detail-close::before,
+.pw-detail-close::after {
+    content: "";
+    position: absolute;
+    border-radius: inherit;
+    pointer-events: none;
+}
+
+/* ==== main.css L5290-5365 : pwGlassBreathe / pwGlassShimmer ==== */
+}
+
+@keyframes pwGlassBreathe {
+    0%, 100% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.02); opacity: 0.92; }
+}
+
+ 
+ 
+.pw-detail-poster-fallback.is-loading,
+.pw-detail-poster-fallback:not(.is-error) {
+    background:
+        linear-gradient(180deg,
+            rgba(255, 255, 255, 0.06) 0%,
+            rgba(255, 255, 255, 0.03) 50%,
+            rgba(255, 255, 255, 0.05) 100%),
+        rgba(20, 20, 22, 0.4);
+    box-shadow:
+        inset 0 0 0 0.5px rgba(255, 255, 255, 0.12),
+        inset 0 1px 0 0 rgba(255, 255, 255, 0.18),
+        inset 0 -1px 0 0 rgba(0, 0, 0, 0.25);
+    font-size: 0;  
+    overflow: hidden;
+}
+.pw-detail-poster-fallback.is-loading::before,
+.pw-detail-poster-fallback:not(.is-error)::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 12%;
+    right: 12%;
+    height: 1px;
+    background: linear-gradient(to right,
+        transparent 0%,
+        rgba(255, 255, 255, 0.35) 50%,
+        transparent 100%);
+}
+.pw-detail-poster-fallback.is-loading::after,
+.pw-detail-poster-fallback:not(.is-error)::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(105deg,
+        transparent 40%,
+        rgba(255, 255, 255, 0.04) 50%,
+        transparent 60%);
+    background-size: 250% 100%;
+    animation: pwGlassShimmer 3.5s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+ 
+.pw-detail-poster-fallback.is-error {
+    background:
+        linear-gradient(180deg,
+            rgba(255, 255, 255, 0.04) 0%,
+            rgba(255, 255, 255, 0.02) 50%,
+            rgba(255, 255, 255, 0.03) 100%),
+        rgba(15, 15, 17, 0.6);
+    box-shadow:
+        inset 0 0 0 0.5px rgba(255, 255, 255, 0.08),
+        inset 0 1px 0 0 rgba(255, 255, 255, 0.1);
+    font-size: 0;  
+}
+
+@keyframes pwGlassShimmer {
+    0% { background-position: 200% 0; }
+    100% { background-position: -100% 0; }
+}
+
+ 
+.pw-cast-skel-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    flex-shrink: 0;
+
+/* ==== main.css L5520-5535 : pwSkelShimmer ==== */
+        transparent 100%);
+    background-size: 200% 100%;
+    animation: pwSkelShimmer 2.8s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+@keyframes pwSkelShimmer {
+    0% { background-position: 200% 50%; }
+    100% { background-position: -200% 50%; }
+}
+ 
+
+ 
+.pw-detail-hero-info {
+    flex: 1;
+    padding-bottom: 0;    
+}
+
+/* ==== main.css L6640-6645 : pw-spin ==== */
+}
+
+.pw-detail-source-card {
+    flex: 0 0 auto;
+    min-width: 160px;
+    max-width: 240px;
+
+/* ==== main.css L6810-6845 : glass var / lg-bf ==== */
+@media screen and (max-width: 768px) {
+    .pw-detail-source-card {
+        flex: 0 0 auto;
+        min-width: 140px;
+        max-width: 200px;
+        padding: 10px 12px;
+    }
+    .pw-detail-res-tag {
+        font-size: 13px;
+    }
+    .pw-detail-server-name {
+        font-size: 12px;
+    }
+}
+
+ 
+.pw-detail-source-card {
+     
+    background: var(--lg-bg, var(--pw-glass-scrim, rgba(255, 255, 255, 0.5)));
+    border: none;
+    border-radius: 14px;
+    color: rgba(0, 0, 0, 0.85);
+    box-shadow: inset 0 0.7px 0 rgba(255, 255, 255, 0.6);    
+    -webkit-backdrop-filter: var(--lg-bf, blur(var(--pw-glass-blur, 20px)) saturate(1.7) brightness(var(--pw-glass-bright, 1)));
+    backdrop-filter: var(--lg-bf, blur(var(--pw-glass-blur, 20px)) saturate(1.7) brightness(var(--pw-glass-bright, 1)));
+}
+.pw-detail-source-card:hover {
+    background: var(--lg-bg-hover, var(--pw-glass-scrim-hover, rgba(255, 255, 255, 0.58)));
+    box-shadow: inset 0 0.7px 0 rgba(255, 255, 255, 0.7);    
+}
+.pw-detail-source-card.active {
+    background: var(--lg-bg-active, var(--pw-glass-scrim-active, rgba(255, 255, 255, 0.66)));    
+    box-shadow: inset 0 0.7px 0 rgba(255, 255, 255, 0.85);    
+    color: rgba(0, 0, 0, 0.9);
+}
+.pw-detail-source-card .pw-detail-res-tag,
+
+/* ==== main.css L7015-7025 : glass saturate brightness ==== */
+    background: var(--pw-glass-scrim, rgba(255, 255, 255, 0.5));
+    border: none;
+    border-radius: 14px;
+    box-shadow: inset 0 0.7px 0 rgba(255, 255, 255, 0.9), inset 0 0 0 0.7px rgba(0, 0, 0, 0.10), 0 14px 30px rgba(0, 0, 0, 0.18);
+    -webkit-backdrop-filter: blur(var(--pw-glass-blur, 20px)) saturate(1.7) brightness(var(--pw-glass-bright, 1));
+    backdrop-filter: blur(var(--pw-glass-blur, 20px)) saturate(1.7) brightness(var(--pw-glass-bright, 1));
+}
+
+ 
+.pw-detail-expanded-title {
+    font-size: 14px;
+
+/* ==== main.css L15380-15430 : lib dot pulse / fade / card slide ==== */
+.lib-refresh-dot.visible {
+    display: block;
+}
+@keyframes lib-dot-pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.7; transform: scale(1.1); }
+}
+ 
+.lib-card-grid.refreshing {
+    opacity: 0.5;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+}
+.lib-card-grid.fade-in {
+    animation: lib-fade-in 0.4s ease-out forwards;
+}
+@keyframes lib-fade-in {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+ 
+.lib-new-badge {
+    position: absolute;
+    top: 8px;
+    left: 8px;
+    padding: 4px 8px;
+    background: linear-gradient(135deg, #ff3b30 0%, #ff6b5b 100%);
+    color: #fff;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    border-radius: 6px;
+    box-shadow: 0 2px 8px rgba(255, 59, 48, 0.5);
+    z-index: 10;
+    animation: lib-new-badge-pulse 1.5s ease-in-out 3;
+    pointer-events: none;
+}
+.lib-new-badge.fade-out {
+    animation: lib-new-badge-fadeout 0.5s ease-out forwards;
+}
+@keyframes lib-new-badge-pulse {
+    0%, 100% { transform: scale(1); box-shadow: 0 2px 8px rgba(255, 59, 48, 0.5); }
+    50% { transform: scale(1.05); box-shadow: 0 4px 12px rgba(255, 59, 48, 0.7); }
+}
+@keyframes lib-new-badge-fadeout {
+    from { opacity: 1; }
+    to { opacity: 0; }
+}
+
+ 
+
+/* ==== main.css L18670-18710 : cos-float / glass ==== */
+    opacity: 0.4;
+}
+
+@keyframes cos-float {
+    0% { transform: translate(0, 0) scale(1) rotate(0deg); }
+    33% { transform: translate(50px, -50px) scale(1.1) rotate(10deg); }
+    66% { transform: translate(-30px, 20px) scale(0.9) rotate(-5deg); }
+    100% { transform: translate(20px, 40px) scale(1.05) rotate(5deg); }
+}
+
+.cos-noise-overlay {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    background-image: none;
+    pointer-events: none;
+    z-index: 1;
+}
+
+ 
+.cos-blob-1 { background-color: rgba(255,255,255,0.045) !important; filter: blur(220px) !important; opacity: 0.22 !important; }
+.cos-blob-2 { background-color: rgba(255,255,255,0.036) !important; filter: blur(230px) !important; opacity: 0.18 !important; }
+.cos-blob-3 { background-color: rgba(255,255,255,0.030) !important; filter: blur(210px) !important; opacity: 0.14 !important; }
+ 
+.cos-blob { display: none !important; }
+.cos-login-overlay {
+    background: var(--cos-overlay-bg) !important;
+    backdrop-filter: blur(54px) saturate(145%) brightness(1.02) contrast(1.02) !important;
+    -webkit-backdrop-filter: blur(54px) saturate(145%) brightness(1.02) contrast(1.02) !important;
+}
+.cos-aurora-container {
+    background: var(--cos-aurora-bg) !important;
+    backdrop-filter: blur(18px) saturate(125%) brightness(1.02);
+    -webkit-backdrop-filter: blur(18px) saturate(125%) brightness(1.02);
+}
+.cos-aurora-container.login-mode { filter: saturate(1.05) brightness(1) contrast(1.03) !important; transform: scale(1.02); }
+.cos-noise-overlay { opacity: 0 !important; background-image: none !important; }
+ 
+.cos-aurora-container::after {
+    content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 2;
+    background:
+
+/* ==== main.css L19755-19765 : cos slideUp/slideDown ==== */
+.cos-slide-content.slide-up-in { animation: cos-slideUpIn 0.4s forwards; }
+.cos-slide-content.slide-down-in { animation: cos-slideDownIn 0.4s forwards; }
+
+@keyframes cos-slideUpIn { from { transform: translateY(30px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+@keyframes cos-slideDownIn { from { transform: translateY(-30px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+
+ 
+.cos-form-container {
+    width: 100%;
+    max-width: 460px;
+    display: flex;
