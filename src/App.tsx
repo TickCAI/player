@@ -1,4 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { Maximize2, X } from 'lucide-react';
 import { FEATURED_ITEMS, MEDIA_CATALOG, MUSIC_TRACKS } from './data/catalog';
 import {
   INITIAL_FOLDER_FAVORITES,
@@ -267,6 +268,14 @@ export const App: React.FC = () => {
   const [sourceHubState, setSourceHubState] = useState<{ open: boolean; protocol?: SourceProtocol }>({
     open: false,
   });
+  const [windowState, setWindowState] = useState<'normal' | 'minimized' | 'closed'>('normal');
+  const [isAppFullscreen, setIsAppFullscreen] = useState(false);
+
+  useEffect(() => {
+    const onFsChange = () => setIsAppFullscreen(Boolean(document.fullscreenElement));
+    document.addEventListener('fullscreenchange', onFsChange);
+    return () => document.removeEventListener('fullscreenchange', onFsChange);
+  }, []);
 
   const toastStackRef = useRef<LucianToastHandle>(null);
 
@@ -1056,6 +1065,32 @@ export const App: React.FC = () => {
         totalWatchMinutes={totalWatchMinutes}
         favoriteCount={favorites.length}
         scrolled={scrolled}
+        isFullscreen={isAppFullscreen}
+        onMinimizeWindow={() => {
+          if (document.fullscreenElement && document.exitFullscreen) {
+            document.exitFullscreen().catch(() => undefined);
+          }
+          setWindowState('minimized');
+        }}
+        onToggleFullscreenWindow={async () => {
+          try {
+            if (!document.fullscreenElement && document.documentElement.requestFullscreen) {
+              await document.documentElement.requestFullscreen();
+            } else if (document.fullscreenElement && document.exitFullscreen) {
+              await document.exitFullscreen();
+            }
+          } catch {
+            notify('当前预览环境不支持全屏切换');
+          }
+        }}
+        onCloseWindow={() => {
+          if (document.fullscreenElement && document.exitFullscreen) {
+            document.exitFullscreen().catch(() => undefined);
+          }
+          setMusicPlaying(false);
+          setMiniSession((prev) => (prev ? { ...prev, isPlaying: false } : null));
+          setWindowState('closed');
+        }}
       />
 
       <main className="flex-1">
@@ -1440,6 +1475,55 @@ export const App: React.FC = () => {
 
       {/* Lucian #070 Stacking Toast Notifications */}
       <LucianToastStack ref={toastStackRef} />
+
+      {/* App-level Minimized Dock */}
+      {windowState === 'minimized' && (
+        <div className="mdn-fade-in fixed inset-0 z-[200] flex items-end justify-center bg-black/72 pb-8 backdrop-blur-2xl">
+          <div className="flex items-center gap-3 rounded-full border border-white/[0.12] bg-[#141417]/92 py-2 pl-4 pr-2 shadow-[0_24px_64px_rgba(0,0,0,0.72)]">
+            <span className="h-2 w-2 rounded-full bg-white/75" aria-hidden="true" />
+            <span className="text-[13.5px] font-medium tracking-wide text-white/90">
+              Meridian · 沉浸影像馆
+            </span>
+            <button
+              type="button"
+              onClick={() => setWindowState('normal')}
+              className="ml-2 inline-flex h-8 items-center gap-1.5 rounded-full bg-white px-3.5 text-[12.5px] font-semibold text-[#111] transition-transform hover:scale-[1.02]"
+            >
+              <Maximize2 className="h-3.5 w-3.5" aria-hidden="true" />
+              <span>还原窗口</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                setMusicPlaying(false);
+                setMiniSession((prev) => (prev ? { ...prev, isPlaying: false } : null));
+                setWindowState('closed');
+              }}
+              aria-label="关闭窗口"
+              className="flex h-8 w-8 items-center justify-center rounded-full text-white/60 transition-colors hover:bg-[#E5484D]/85 hover:text-white"
+            >
+              <X className="h-4 w-4" aria-hidden="true" />
+            </button>
+          </div>
+        </div>
+      )}
+
+      {/* App-level Closed Standby Overlay */}
+      {windowState === 'closed' && (
+        <div className="mdn-fade-in fixed inset-0 z-[210] flex flex-col items-center justify-center bg-[#09090b] px-6 text-center">
+          <p className="font-[var(--mdn-font-display)] text-[22px] font-semibold tracking-tight text-white">
+            Meridian
+          </p>
+          <p className="mt-2 text-[13px] text-white/48">窗口已关闭，观影进度与配置已自动保存</p>
+          <button
+            type="button"
+            onClick={() => setWindowState('normal')}
+            className="mt-6 h-10 rounded-full bg-white px-6 text-[13.5px] font-semibold text-[#111] transition-transform hover:scale-[1.02]"
+          >
+            重新打开
+          </button>
+        </div>
+      )}
     </div>
   );
 };

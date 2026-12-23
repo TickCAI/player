@@ -9,9 +9,8 @@ import {
   Maximize2,
   MessageSquareText,
   Minimize2,
-  Monitor,
+  Minus,
   Pause,
-  PictureInPicture2,
   Play,
   Repeat,
   RotateCcw,
@@ -32,15 +31,17 @@ import { parseSubtitleFile } from '../utils/subtitleParser';
 import { ArtworkFrame } from './ArtworkFrame';
 
 type SubtitleMode = 'zh' | 'both' | 'en' | 'off';
+type PlayerPanel = 'none' | 'url' | 'speed' | 'subtitle' | 'settings' | 'episodes' | 'danmaku';
+type AspectMode = 'contain' | 'cover' | '16/9' | '21/9';
 
-const SPEEDS = [0.5, 1, 1.25, 1.5, 2] as const;
+const SPEEDS = [0.5, 0.75, 1, 1.25, 1.5, 2] as const;
+const SUB_MODES: SubtitleMode[] = ['zh', 'both', 'en', 'off'];
 const SUB_MODE_LABEL: Record<SubtitleMode, string> = {
   zh: '中文',
   both: '双语',
   en: 'English',
   off: '关闭',
 };
-const SUB_MODES: SubtitleMode[] = ['zh', 'both', 'en', 'off'];
 
 const DANMAKU_LANE_SETS: Record<AppSettings['danmakuArea'], number[]> = {
   top: [12, 20, 28],
@@ -48,15 +49,14 @@ const DANMAKU_LANE_SETS: Record<AppSettings['danmakuArea'], number[]> = {
   full: [12, 22, 34, 46, 58, 70, 80],
 };
 
+const HDR_PRESETS: AppSettings['hdrPreset'][] = ['standard', 'hdr-enhance', 'dovi-fix', 'anime'];
 const HDR_PRESET_LABEL: Record<AppSettings['hdrPreset'], string> = {
   standard: '标准',
   'hdr-enhance': 'HDR增强',
   'dovi-fix': '杜比修复',
   anime: '动漫锐化',
 };
-const HDR_PRESETS: AppSettings['hdrPreset'][] = ['standard', 'hdr-enhance', 'dovi-fix', 'anime'];
 
-type AspectMode = 'contain' | 'cover' | '16/9' | '21/9';
 const ASPECT_MODES: AspectMode[] = ['contain', 'cover', '16/9', '21/9'];
 const ASPECT_LABEL: Record<AspectMode, string> = {
   contain: '适应',
@@ -109,6 +109,12 @@ interface TheaterPlayerProps {
   onNotify?: (message: string) => void;
 }
 
+const POPOVER_BASE =
+  'mdn-sheet-in rounded-[16px] border border-white/[0.1] bg-[#141417]/94 shadow-[0_20px_54px_rgba(0,0,0,0.68)] backdrop-blur-2xl';
+
+const ICON_BTN =
+  'relative flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-white/82 transition-colors duration-150 hover:bg-white/[0.12] hover:text-white active:scale-95 disabled:opacity-30 disabled:hover:bg-transparent';
+
 export const TheaterPlayer: React.FC<TheaterPlayerProps> = ({
   item,
   settings,
@@ -139,14 +145,14 @@ export const TheaterPlayer: React.FC<TheaterPlayerProps> = ({
   const [streamError, setStreamError] = useState<string | null>(null);
   const [videoDuration, setVideoDuration] = useState<number | null>(null);
   const [isDragging, setIsDragging] = useState(false);
-  const [showUrlPopover, setShowUrlPopover] = useState(false);
   const [urlDraft, setUrlDraft] = useState(initialStreamUrl ?? '');
 
   const [customCues, setCustomCues] = useState<SubtitleCue[] | null>(null);
   const [customSubLabel, setCustomSubLabel] = useState<string | null>(null);
 
   const baseDurationSec = currentEpisode?.durationSec ?? item.durationSec;
-  const durationSec = streamUrl && videoDuration && videoDuration > 0 ? videoDuration : baseDurationSec;
+  const durationSec =
+    streamUrl && videoDuration && videoDuration > 0 ? videoDuration : baseDurationSec;
 
   const [positionSec, setPositionSec] = useState(() =>
     Math.min(Math.max(0, initialPositionSec), Math.max(0, baseDurationSec - 1))
@@ -162,7 +168,10 @@ export const TheaterPlayer: React.FC<TheaterPlayerProps> = ({
   );
   const [subOffsetSec, setSubOffsetSec] = useState<number>(initialPrefs.subOffsetSec ?? 0);
   const [aspectMode, setAspectMode] = useState<AspectMode>(initialPrefs.aspectMode ?? 'contain');
-  const [abLoop, setAbLoop] = useState<{ a: number | null; b: number | null }>({ a: null, b: null });
+  const [abLoop, setAbLoop] = useState<{ a: number | null; b: number | null }>({
+    a: null,
+    b: null,
+  });
   const [hdrPreset, setHdrPreset] = useState<AppSettings['hdrPreset']>(settings.hdrPreset);
   const [danmakuEnabled, setDanmakuEnabled] = useState(settings.danmakuDefaultOn);
   const [danmakuInput, setDanmakuInput] = useState('');
@@ -170,13 +179,15 @@ export const TheaterPlayer: React.FC<TheaterPlayerProps> = ({
   const [danmakuItems, setDanmakuItems] = useState<DanmakuEntry[]>([]);
   const [controlsVisible, setControlsVisible] = useState(true);
   const [showStats, setShowStats] = useState(false);
-  const [showEpDrawer, setShowEpDrawer] = useState(false);
+  const [activePanel, setActivePanel] = useState<PlayerPanel>('none');
   const [nextCountdown, setNextCountdown] = useState<number | null>(null);
+  const [hoverTime, setHoverTime] = useState<{ pct: number; sec: number } | null>(null);
 
   const stageRef = useRef<HTMLDivElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
   const videoInputRef = useRef<HTMLInputElement>(null);
   const subInputRef = useRef<HTMLInputElement>(null);
+  const scrubRef = useRef<HTMLDivElement>(null);
   const objectUrlRef = useRef<string | null>(null);
   const completedEpRef = useRef<Set<string>>(new Set());
   const danmakuTimersRef = useRef<number[]>([]);
@@ -187,10 +198,18 @@ export const TheaterPlayer: React.FC<TheaterPlayerProps> = ({
   const sampleIdxRef = useRef(0);
   const laneIdxRef = useRef(0);
   const dragCounterRef = useRef(0);
+  const activePanelRef = useRef<PlayerPanel>('none');
 
   posRef.current = positionSec;
   epRef.current = currentEpisode?.id;
   durRef.current = durationSec;
+  activePanelRef.current = activePanel;
+
+  const togglePanel = useCallback((panel: PlayerPanel) => {
+    setActivePanel((prev) => (prev === panel ? 'none' : panel));
+    setControlsVisible(true);
+    if (hideTimerRef.current) window.clearTimeout(hideTimerRef.current);
+  }, []);
 
   // Persist per-item playback preferences
   useEffect(() => {
@@ -314,7 +333,10 @@ export const TheaterPlayer: React.FC<TheaterPlayerProps> = ({
       const lane = laneIdxRef.current % danmakuLanes.length;
       laneIdxRef.current += 1;
       const id = `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`;
-      setDanmakuItems((prev) => [...prev.slice(-14), { id, text, lane, color, createdAt: Date.now() }]);
+      setDanmakuItems((prev) => [
+        ...prev.slice(-14),
+        { id, text, lane, color, createdAt: Date.now() },
+      ]);
       const timerId = window.setTimeout(() => {
         setDanmakuItems((prev) => prev.filter((d) => d.id !== id));
         danmakuTimersRef.current = danmakuTimersRef.current.filter((t) => t !== timerId);
@@ -347,21 +369,23 @@ export const TheaterPlayer: React.FC<TheaterPlayerProps> = ({
   const revealControls = useCallback(() => {
     setControlsVisible(true);
     if (hideTimerRef.current) window.clearTimeout(hideTimerRef.current);
-    if (isPlaying) {
+    if (isPlaying && activePanelRef.current === 'none') {
       hideTimerRef.current = window.setTimeout(() => {
-        setControlsVisible(false);
-      }, 3600);
+        if (activePanelRef.current === 'none') {
+          setControlsVisible(false);
+        }
+      }, 3400);
     }
   }, [isPlaying]);
 
   useEffect(() => {
-    if (!isPlaying) {
+    if (!isPlaying || activePanel !== 'none') {
       setControlsVisible(true);
       if (hideTimerRef.current) window.clearTimeout(hideTimerRef.current);
     } else {
       revealControls();
     }
-  }, [isPlaying, revealControls]);
+  }, [activePanel, isPlaying, revealControls]);
 
   useEffect(() => {
     return () => {
@@ -395,6 +419,14 @@ export const TheaterPlayer: React.FC<TheaterPlayerProps> = ({
     onClose(latest);
   }, [buildProgress, onClose]);
 
+  const handleMinimize = useCallback(() => {
+    const latest = buildProgress();
+    if (document.fullscreenElement && document.exitFullscreen) {
+      document.exitFullscreen().catch(() => undefined);
+    }
+    onMinimize(latest);
+  }, [buildProgress, onMinimize]);
+
   const seekTo = useCallback(
     (targetSec: number) => {
       const clamped = Math.min(durRef.current, Math.max(0, targetSec));
@@ -424,7 +456,7 @@ export const TheaterPlayer: React.FC<TheaterPlayerProps> = ({
       setPositionSec(0);
       setNextCountdown(null);
       setIsPlaying(true);
-      setShowEpDrawer(false);
+      setActivePanel('none');
       if (videoRef.current && streamUrl) {
         videoRef.current.currentTime = 0;
       }
@@ -478,7 +510,7 @@ export const TheaterPlayer: React.FC<TheaterPlayerProps> = ({
       setPositionSec(0);
       setNextCountdown(null);
       setIsPlaying(true);
-      setShowUrlPopover(false);
+      setActivePanel('none');
       onNotify?.('已加载直连视频流');
     },
     [onNotify, revokeObjectUrl]
@@ -562,8 +594,8 @@ export const TheaterPlayer: React.FC<TheaterPlayerProps> = ({
       } else if (e.code === 'KeyI') {
         setShowStats((s) => !s);
       } else if (e.key === 'Escape') {
-        if (showUrlPopover) {
-          setShowUrlPopover(false);
+        if (activePanelRef.current !== 'none') {
+          setActivePanel('none');
         } else if (nextCountdown !== null) {
           setNextCountdown(null);
         } else {
@@ -581,7 +613,6 @@ export const TheaterPlayer: React.FC<TheaterPlayerProps> = ({
     onSaveProgress,
     revealControls,
     seekBy,
-    showUrlPopover,
     toggleFullscreen,
   ]);
 
@@ -607,7 +638,34 @@ export const TheaterPlayer: React.FC<TheaterPlayerProps> = ({
     onNotify?.('弹幕已发送');
   };
 
+  const handleAbLoopCycle = () => {
+    if (abLoop.a === null) {
+      setAbLoop({ a: positionSec, b: null });
+      onNotify?.(`已设 A 点：${formatTimecode(positionSec)}`);
+    } else if (abLoop.b === null) {
+      if (positionSec <= abLoop.a + 1) {
+        onNotify?.('B 点需晚于 A 点至少 1 秒');
+      } else {
+        setAbLoop({ a: abLoop.a, b: positionSec });
+        onNotify?.(`A-B 循环：${formatTimecode(abLoop.a)} – ${formatTimecode(positionSec)}`);
+      }
+    } else {
+      setAbLoop({ a: null, b: null });
+      onNotify?.('已取消 A-B 循环');
+    }
+  };
+
+  const handleScrubMove = (e: React.MouseEvent<HTMLDivElement>) => {
+    const el = scrubRef.current;
+    if (!el || durationSec <= 0) return;
+    const rect = el.getBoundingClientRect();
+    const ratio = Math.min(1, Math.max(0, (e.clientX - rect.left) / rect.width));
+    setHoverTime({ pct: ratio * 100, sec: ratio * durationSec });
+  };
+
   const pct = progressPercent(positionSec, durationSec);
+  const abStartPct = abLoop.a !== null && durationSec > 0 ? progressPercent(abLoop.a, durationSec) : null;
+  const abEndPct = abLoop.b !== null && durationSec > 0 ? progressPercent(abLoop.b, durationSec) : null;
   const volumePct = muted ? 0 : Math.round(volume * 100);
   const filterClass =
     hdrPreset === 'hdr-enhance'
@@ -627,6 +685,9 @@ export const TheaterPlayer: React.FC<TheaterPlayerProps> = ({
     nextCountdown === null;
 
   const nextEpisode = episodeIndex < episodes.length - 1 ? episodes[episodeIndex + 1] : null;
+  const hasAdvancedActive =
+    aspectMode !== 'contain' || hdrPreset !== 'standard' || abLoop.a !== null;
+  const hasSubActive = Boolean(customSubLabel) || subOffsetSec !== 0;
 
   return (
     <div
@@ -648,7 +709,9 @@ export const TheaterPlayer: React.FC<TheaterPlayerProps> = ({
         if (dragCounterRef.current === 0) setIsDragging(false);
       }}
       onDrop={handleDrop}
-      className="mdn-fade-in fixed inset-0 z-[var(--mdn-z-player)] flex flex-col justify-between overflow-hidden bg-black text-[var(--mdn-text)] select-none"
+      className={`mdn-fade-in fixed inset-0 z-[var(--mdn-z-player)] flex flex-col justify-between overflow-hidden bg-black text-white select-none ${
+        controlsVisible ? '' : 'cursor-none'
+      }`}
     >
       {/* Hidden file pickers */}
       <input
@@ -674,8 +737,10 @@ export const TheaterPlayer: React.FC<TheaterPlayerProps> = ({
         }}
       />
 
-      {/* Real HTML5 Video or animated cinema backdrop */}
-      <div className={`pointer-events-none absolute inset-0 flex items-center justify-center overflow-hidden bg-black ${filterClass}`}>
+      {/* Video / Stage Background */}
+      <div
+        className={`pointer-events-none absolute inset-0 flex items-center justify-center overflow-hidden bg-black ${filterClass}`}
+      >
         {streamUrl && !streamError ? (
           <video
             ref={videoRef}
@@ -699,7 +764,11 @@ export const TheaterPlayer: React.FC<TheaterPlayerProps> = ({
               vid.volume = volume;
               vid.muted = muted;
               vid.playbackRate = speed;
-              if (initialPositionSec > 0 && initialPositionSec < vid.duration - 2 && !objectUrlRef.current) {
+              if (
+                initialPositionSec > 0 &&
+                initialPositionSec < vid.duration - 2 &&
+                !objectUrlRef.current
+              ) {
                 vid.currentTime = initialPositionSec;
               }
             }}
@@ -730,8 +799,8 @@ export const TheaterPlayer: React.FC<TheaterPlayerProps> = ({
           />
         ) : (
           <div
-            className={`h-full w-full transition-transform duration-700 ${
-              isPlaying ? 'scale-100 opacity-92' : 'scale-[0.99] opacity-65'
+            className={`h-full w-full transition-opacity duration-500 ${
+              isPlaying ? 'opacity-95' : 'opacity-65'
             }`}
           >
             <ArtworkFrame
@@ -749,7 +818,7 @@ export const TheaterPlayer: React.FC<TheaterPlayerProps> = ({
             className="absolute inset-0"
             style={{
               background:
-                'radial-gradient(ellipse 85% 75% at 50% 48%, rgba(0,0,0,0.06) 0%, rgba(0,0,0,0.55) 78%, rgba(0,0,0,0.88) 100%)',
+                'radial-gradient(ellipse 85% 75% at 50% 48%, rgba(0,0,0,0.04) 0%, rgba(0,0,0,0.45) 78%, rgba(0,0,0,0.82) 100%)',
             }}
           />
         )}
@@ -758,10 +827,10 @@ export const TheaterPlayer: React.FC<TheaterPlayerProps> = ({
       {/* Drag & drop overlay */}
       {isDragging && (
         <div className="pointer-events-none fixed inset-0 z-50 flex flex-col items-center justify-center bg-black/75 backdrop-blur-md">
-          <div className="flex flex-col items-center gap-3 rounded-[28px] border border-dashed border-[var(--mdn-gold)]/80 bg-black/45 px-10 py-8 text-center">
-            <Upload className="h-10 w-10 text-[var(--mdn-gold-light)]" />
-            <p className="text-[18px] font-semibold text-white">松开以挂载本地媒体或外挂字幕</p>
-            <p className="text-[13px] text-white/60">支持 MP4 / WebM / MOV 视频与 .SRT / .VTT 字幕</p>
+          <div className="flex flex-col items-center gap-3 rounded-[20px] border border-dashed border-white/45 bg-black/50 px-10 py-8 text-center">
+            <Upload className="h-9 w-9 text-white/85" />
+            <p className="text-[17px] font-semibold text-white">松开以挂载视频或字幕</p>
+            <p className="text-[12.5px] text-white/55">支持 MP4 / WebM / MOV 与 .SRT / .VTT</p>
           </div>
         </div>
       )}
@@ -791,214 +860,15 @@ export const TheaterPlayer: React.FC<TheaterPlayerProps> = ({
         </div>
       )}
 
-      {/* Direct Stream URL popover */}
-      {showUrlPopover && (
-        <div className="mdn-glass-panel mdn-sheet-in fixed right-6 top-20 z-40 w-[min(360px,calc(100vw-32px))] rounded-[20px] p-4">
-          <div className="flex items-center justify-between">
-            <p className="text-[13.5px] font-semibold text-white">加载直连视频流 / 本地文件</p>
-            <button
-              type="button"
-              onClick={() => setShowUrlPopover(false)}
-              aria-label="关闭"
-              className="rounded-full p-1 text-white/55 hover:bg-white/10 hover:text-white"
-            >
-              <X className="h-4 w-4" />
-            </button>
-          </div>
-          <form
-            onSubmit={(e) => {
-              e.preventDefault();
-              loadDirectUrl(urlDraft);
-            }}
-            className="mt-3 space-y-2.5"
-          >
-            <input
-              type="url"
-              value={urlDraft}
-              onChange={(e) => setUrlDraft(e.target.value)}
-              placeholder="输入 MP4 / WebM 直链 URL…"
-              className="w-full rounded-[12px] border border-white/15 bg-black/45 px-3 py-2 text-[12.5px] text-white placeholder:text-white/40 focus:border-[var(--mdn-gold)] focus:outline-none"
-            />
-            <div className="flex flex-wrap gap-2">
-              <button
-                type="submit"
-                className="flex-1 rounded-full bg-white/95 px-3.5 py-2 text-[12.5px] font-semibold text-[#111] transition-transform hover:scale-[1.01]"
-              >
-                播放直链
-              </button>
-              <button
-                type="button"
-                onClick={() => {
-                  setShowUrlPopover(false);
-                  videoInputRef.current?.click();
-                }}
-                className="mdn-glass-btn flex-1 rounded-full px-3.5 py-2 text-[12.5px] font-medium"
-              >
-                选择本地视频
-              </button>
-            </div>
-            {streamUrl && (
-              <button
-                type="button"
-                onClick={() => {
-                  clearStream();
-                  setShowUrlPopover(false);
-                }}
-                className="w-full rounded-full border border-white/12 py-1.5 text-[12px] text-white/65 hover:bg-white/10 hover:text-white"
-              >
-                断开当前视频并回到演示舞台
-              </button>
-            )}
-          </form>
-        </div>
-      )}
-
-      {/* Playback Stats Overlay (shortcut I) */}
-      {showStats && activeVersion && (
-        <div className="mdn-glass-panel fixed left-6 top-20 z-30 w-76 rounded-[18px] p-4 text-[12px]">
-          <p className="mb-2.5 flex items-center justify-between font-semibold text-[var(--mdn-gold-light)]">
-            <span>播放统计信息</span>
-            <span className="mdn-tabular text-white/55">
-              {streamUrl ? 'HTML5 解码' : 'HW 演示管线'}
-            </span>
-          </p>
-          <dl className="space-y-1.5 text-white/80">
-            <div className="flex justify-between gap-3">
-              <dt className="text-white/45">源节点</dt>
-              <dd className="truncate">{activeVersion.serverName}</dd>
-            </div>
-            <div className="flex justify-between gap-3">
-              <dt className="text-white/45">所选版本</dt>
-              <dd className="truncate text-[var(--mdn-gold-light)]">{activeVersion.label}</dd>
-            </div>
-            {streamLabel && (
-              <div className="flex justify-between gap-3">
-                <dt className="text-white/45">真实片源</dt>
-                <dd className="truncate">{streamLabel}</dd>
-              </div>
-            )}
-            <div className="flex justify-between gap-3">
-              <dt className="text-white/45">分辨率</dt>
-              <dd className="mdn-tabular">{activeVersion.resolution}</dd>
-            </div>
-            <div className="flex justify-between gap-3">
-              <dt className="text-white/45">动态范围</dt>
-              <dd>{activeVersion.hdr}</dd>
-            </div>
-            <div className="flex justify-between gap-3">
-              <dt className="text-white/45">编码 / 码率</dt>
-              <dd className="mdn-tabular">
-                {activeVersion.videoCodec} · {activeVersion.bitrate}
-              </dd>
-            </div>
-            <div className="flex justify-between gap-3">
-              <dt className="text-white/45">音轨</dt>
-              <dd className="truncate">{activeVersion.audio}</dd>
-            </div>
-            <div className="flex justify-between gap-3">
-              <dt className="text-white/45">画质预设</dt>
-              <dd className="text-[var(--mdn-gold-light)]">{HDR_PRESET_LABEL[hdrPreset]}</dd>
-            </div>
-            {customSubLabel && (
-              <div className="flex justify-between gap-3">
-                <dt className="text-white/45">外挂字幕</dt>
-                <dd className="truncate">{customSubLabel}</dd>
-              </div>
-            )}
-          </dl>
-        </div>
-      )}
-
-      {/* Episode Quick Drawer */}
-      {showEpDrawer && episodes.length > 0 && (
-        <div className="mdn-glass-panel mdn-sheet-in fixed bottom-28 right-6 z-30 max-h-[56vh] w-80 overflow-y-auto rounded-[20px] p-4">
-          <p className="mb-3 text-[13.5px] font-semibold text-white">快速选集</p>
-          <div className="space-y-1.5">
-            {episodes.map((ep, idx) => (
-              <button
-                key={ep.id}
-                type="button"
-                onClick={() => handleSwitchEpisode(idx)}
-                className={`flex w-full items-center justify-between rounded-[12px] px-3 py-2.5 text-left text-[13px] transition-colors ${
-                  idx === episodeIndex
-                    ? 'bg-white/95 font-semibold text-[#111]'
-                    : 'bg-white/[0.06] text-white/85 hover:bg-white/[0.14]'
-                }`}
-              >
-                <span className="truncate">
-                  第 {ep.number} 集 · {ep.title}
-                </span>
-                <span className="mdn-tabular ml-2 shrink-0 text-[11px] opacity-65">
-                  {formatTimecode(ep.durationSec)}
-                </span>
-              </button>
-            ))}
-          </div>
-        </div>
-      )}
-
-      {/* Auto-next episode 8s countdown card */}
-      {nextCountdown !== null && nextEpisode && (
-        <div className="mdn-glass-panel mdn-sheet-in fixed bottom-32 right-6 z-30 w-80 rounded-[20px] p-4">
-          <p className="text-[11.5px] font-medium tracking-wide text-[var(--mdn-gold-light)]">
-            {nextCountdown} 秒后自动连播下一集
-          </p>
-          <p className="mt-1 truncate text-[14.5px] font-semibold text-white">
-            第 {nextEpisode.number} 集 · {nextEpisode.title}
-          </p>
-          <div className="mt-3 flex items-center gap-2">
-            <button
-              type="button"
-              onClick={() => handleSwitchEpisode(episodeIndex + 1)}
-              className="flex-1 rounded-full bg-white/95 py-2 text-[12.5px] font-semibold text-[#111]"
-            >
-              立即播放
-            </button>
-            <button
-              type="button"
-              onClick={() => setNextCountdown(null)}
-              className="mdn-glass-btn rounded-full px-4 py-2 text-[12.5px]"
-            >
-              取消
-            </button>
-          </div>
-        </div>
-      )}
-
-      {/* Skip Intro / Skip Outro Floating Buttons */}
-      {(showSkipIntro || showSkipOutro) && (
-        <div className="fixed bottom-32 right-6 z-20 flex flex-col gap-2">
-          {showSkipIntro && (
-            <button
-              type="button"
-              onClick={() => {
-                seekTo(95);
-                onNotify?.('已跳过片头');
-              }}
-              className="mdn-glass-btn inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-[13px] font-semibold"
-            >
-              <span>跳过片头</span>
-              <FastForward className="h-3.5 w-3.5" />
-            </button>
-          )}
-          {showSkipOutro && (
-            <button
-              type="button"
-              onClick={() => handleSwitchEpisode(episodeIndex + 1)}
-              className="mdn-glass-btn inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-[13px] font-semibold"
-            >
-              <span>跳过片尾 · 下一集</span>
-              <SkipForward className="h-3.5 w-3.5" />
-            </button>
-          )}
-        </div>
-      )}
-
-      {/* Clickable stage to toggle play/pause */}
+      {/* Clickable stage to toggle play/pause & dismiss open panels */}
       <button
         type="button"
         aria-label={isPlaying ? '暂停播放' : '继续播放'}
         onClick={() => {
+          if (activePanel !== 'none') {
+            setActivePanel('none');
+            return;
+          }
           setIsPlaying((prev) => {
             const next = !prev;
             if (!next) onSaveProgress(buildProgress());
@@ -1009,151 +879,294 @@ export const TheaterPlayer: React.FC<TheaterPlayerProps> = ({
         className="absolute inset-0 z-0 cursor-pointer bg-transparent"
       />
 
-      {/* Top chrome */}
+      {/* Quiet centered pause indicator */}
+      {!isPlaying && activePanel === 'none' && (
+        <div
+          aria-hidden="true"
+          className="pointer-events-none fixed left-1/2 top-1/2 z-10 flex h-16 w-16 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-black/55 text-white backdrop-blur-md transition-opacity"
+        >
+          <Play className="ml-1 h-7 w-7 fill-current" />
+        </div>
+      )}
+
+      {/* Playback Stats Overlay (shortcut I) */}
+      {showStats && activeVersion && (
+        <div className={`${POPOVER_BASE} fixed left-6 top-20 z-30 w-72 p-4 text-[12px]`}>
+          <div className="mb-2.5 flex items-center justify-between border-b border-white/[0.08] pb-2">
+            <span className="font-medium text-white">媒体信息</span>
+            <span className="mdn-tabular text-[11px] text-white/45">
+              {streamUrl ? '直连解码' : '演示管线'}
+            </span>
+          </div>
+          <dl className="space-y-1.5 text-white/75">
+            <div className="flex justify-between gap-3">
+              <dt className="text-white/42">节点</dt>
+              <dd className="truncate">{activeVersion.serverName}</dd>
+            </div>
+            <div className="flex justify-between gap-3">
+              <dt className="text-white/42">版本</dt>
+              <dd className="truncate text-white/95">{activeVersion.label}</dd>
+            </div>
+            {streamLabel && (
+              <div className="flex justify-between gap-3">
+                <dt className="text-white/42">片源</dt>
+                <dd className="truncate">{streamLabel}</dd>
+              </div>
+            )}
+            <div className="flex justify-between gap-3">
+              <dt className="text-white/42">分辨率</dt>
+              <dd className="mdn-tabular">{activeVersion.resolution}</dd>
+            </div>
+            <div className="flex justify-between gap-3">
+              <dt className="text-white/42">动态范围</dt>
+              <dd>{activeVersion.hdr}</dd>
+            </div>
+            <div className="flex justify-between gap-3">
+              <dt className="text-white/42">编码</dt>
+              <dd className="mdn-tabular">
+                {activeVersion.videoCodec} · {activeVersion.bitrate}
+              </dd>
+            </div>
+            <div className="flex justify-between gap-3">
+              <dt className="text-white/42">音轨</dt>
+              <dd className="truncate">{activeVersion.audio}</dd>
+            </div>
+            <div className="flex justify-between gap-3">
+              <dt className="text-white/42">预设</dt>
+              <dd>{HDR_PRESET_LABEL[hdrPreset]}</dd>
+            </div>
+            {customSubLabel && (
+              <div className="flex justify-between gap-3">
+                <dt className="text-white/42">字幕</dt>
+                <dd className="truncate">{customSubLabel}</dd>
+              </div>
+            )}
+          </dl>
+        </div>
+      )}
+
+      {/* Top Bar — Ultra-Clean Cinema Header */}
       <div
-        className={`relative z-20 flex items-center justify-between gap-4 bg-gradient-to-b from-black/85 via-black/45 to-transparent px-5 pb-10 pt-5 transition-opacity duration-300 sm:px-8 ${
+        className={`relative z-20 flex items-center justify-between gap-4 bg-gradient-to-b from-black/78 via-black/32 to-transparent px-5 pb-12 pt-5 transition-opacity duration-300 sm:px-8 ${
           controlsVisible ? 'opacity-100' : 'pointer-events-none opacity-0'
         }`}
       >
-        <div className="flex min-w-0 items-center gap-3.5">
+        <div className="flex min-w-0 items-center gap-3">
           <button
             type="button"
             onClick={handleClose}
             aria-label="退出播放"
-            className="mdn-glass-btn flex h-10 w-10 shrink-0 items-center justify-center rounded-full"
+            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-white/85 transition-colors hover:bg-white/[0.12] hover:text-white"
           >
-            <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+            <ArrowLeft className="h-5 w-5" aria-hidden="true" />
           </button>
           <div className="min-w-0">
-            <h2 className="truncate font-[var(--mdn-font-display)] text-[17px] font-semibold text-white">
+            <h2 className="truncate font-[var(--mdn-font-display)] text-[16.5px] font-semibold tracking-[-0.01em] text-white">
               {item.title}
             </h2>
-            <p className="truncate text-[12.5px] text-white/65">
+            <p className="truncate text-[12px] text-white/55">
               {currentEpisode
                 ? `第 ${currentEpisode.number} 集 · ${currentEpisode.title}`
-                : `${item.originalTitle} · ${activeVersion?.label ?? item.format}`}
+                : item.originalTitle}
               {streamLabel ? ` · ${streamLabel}` : ''}
             </p>
           </div>
         </div>
 
-        <div className="flex shrink-0 items-center gap-2">
-          {/* Local video / direct URL button */}
-          <button
-            type="button"
-            onClick={() => setShowUrlPopover((v) => !v)}
-            aria-label="加载本地视频或直链"
-            title="挂载本地视频文件或 MP4/WebM 直链"
-            className={`mdn-glass-btn hidden h-10 items-center gap-1.5 rounded-full px-3 text-[12px] font-medium sm:inline-flex ${
-              streamUrl ? '!border-[var(--mdn-gold)]/55 !text-[var(--mdn-gold-light)]' : ''
-            }`}
-          >
-            {streamUrl ? <FileVideo className="h-3.5 w-3.5" /> : <Link2 className="h-3.5 w-3.5" />}
-            <span>{streamUrl ? '换源' : '挂片源'}</span>
-          </button>
+        <div className="flex shrink-0 items-center gap-1">
+          <div className="relative flex items-center gap-1">
+            <button
+              type="button"
+              onClick={() => togglePanel('url')}
+              aria-label="挂片源"
+              title="挂片源 / 本地视频"
+              className={`${ICON_BTN} ${activePanel === 'url' ? 'bg-white text-[#111] hover:bg-white hover:text-[#111]' : ''}`}
+            >
+              {streamUrl ? <FileVideo className="h-4.5 w-4.5" /> : <Link2 className="h-4.5 w-4.5" />}
+              {streamUrl && activePanel !== 'url' && (
+                <span className="absolute right-1.5 top-1.5 h-1.5 w-1.5 rounded-full bg-white" />
+              )}
+            </button>
 
-          {/* Speed pills */}
-          <div className="hidden items-center gap-0.5 rounded-full border border-[var(--mdn-border-2)] bg-black/45 p-1 backdrop-blur-md md:flex">
-            {SPEEDS.map((s) => (
-              <button
-                key={s}
-                type="button"
-                onClick={() => setSpeed(s)}
-                className={`mdn-tabular min-h-[28px] rounded-full px-2.5 text-[12px] font-medium transition-colors ${
-                  speed === s
-                    ? 'bg-white/95 text-[#111]'
-                    : 'text-white/70 hover:text-white'
-                }`}
-              >
-                {s}x
-              </button>
-            ))}
+            <button
+              type="button"
+              onClick={() => setShowStats((s) => !s)}
+              aria-label="媒体信息"
+              title="媒体信息 (I)"
+              className={`${ICON_BTN} ${showStats ? 'bg-white text-[#111] hover:bg-white hover:text-[#111]' : ''}`}
+            >
+              <Activity className="h-4.5 w-4.5" />
+            </button>
+
+            {/* Direct Stream URL Popover anchored under source button */}
+            {activePanel === 'url' && (
+              <div className={`${POPOVER_BASE} absolute right-0 top-12 z-40 w-[min(320px,calc(100vw-32px))] p-4`}>
+                <div className="mb-3 flex items-center justify-between">
+                  <span className="text-[13px] font-medium text-white">片源</span>
+                  <button
+                    type="button"
+                    onClick={() => setActivePanel('none')}
+                    aria-label="关闭"
+                    className="flex h-6 w-6 items-center justify-center rounded-full text-white/45 hover:bg-white/10 hover:text-white"
+                  >
+                    <X className="h-3.5 w-3.5" />
+                  </button>
+                </div>
+                <form
+                  onSubmit={(e) => {
+                    e.preventDefault();
+                    loadDirectUrl(urlDraft);
+                  }}
+                  className="space-y-2.5"
+                >
+                  <input
+                    type="url"
+                    value={urlDraft}
+                    onChange={(e) => setUrlDraft(e.target.value)}
+                    placeholder="MP4 / WebM 直链 URL"
+                    className="h-9 w-full rounded-[10px] border border-white/[0.1] bg-white/[0.06] px-3 text-[12.5px] text-white placeholder:text-white/35 focus:border-white/40 focus:outline-none"
+                  />
+                  <div className="grid grid-cols-2 gap-2">
+                    <button
+                      type="submit"
+                      className="h-9 rounded-[10px] bg-white text-[12.5px] font-semibold text-[#111] transition-transform hover:scale-[1.01]"
+                    >
+                      播放直链
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setActivePanel('none');
+                        videoInputRef.current?.click();
+                      }}
+                      className="h-9 rounded-[10px] bg-white/[0.08] text-[12.5px] font-medium text-white/88 hover:bg-white/[0.14]"
+                    >
+                      本地文件
+                    </button>
+                  </div>
+                  {streamUrl && (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        clearStream();
+                        setActivePanel('none');
+                      }}
+                      className="h-8 w-full rounded-[8px] text-[12px] text-white/50 hover:bg-white/[0.06] hover:text-white"
+                    >
+                      切回演示画面
+                    </button>
+                  )}
+                </form>
+              </div>
+            )}
           </div>
 
-          {/* Aspect ratio cycle */}
-          <button
-            type="button"
-            onClick={() => {
-              const next = ASPECT_MODES[(ASPECT_MODES.indexOf(aspectMode) + 1) % ASPECT_MODES.length];
-              if (next) {
-                setAspectMode(next);
-                onNotify?.(`画面比例：${ASPECT_LABEL[next]}`);
-              }
-            }}
-            title="切换画面比例"
-            className="mdn-glass-btn hidden h-10 items-center gap-1.5 rounded-full px-3 text-[12px] font-medium lg:inline-flex"
-          >
-            <Monitor className="h-3.5 w-3.5" />
-            <span>{ASPECT_LABEL[aspectMode]}</span>
-          </button>
+          <span aria-hidden="true" className="mx-1.5 h-4 w-px bg-white/15" />
 
-          {/* HDR preset cycle */}
-          <button
-            type="button"
-            onClick={() => {
-              const next = HDR_PRESETS[(HDR_PRESETS.indexOf(hdrPreset) + 1) % HDR_PRESETS.length];
-              if (next) {
-                setHdrPreset(next);
-                onNotify?.(`画质预设：${HDR_PRESET_LABEL[next]}`);
-              }
-            }}
-            title="切换 HDR/画质预设"
-            className="mdn-glass-btn hidden h-10 items-center gap-1.5 rounded-full px-3 text-[12px] font-medium sm:inline-flex"
-          >
-            <SlidersHorizontal className="h-3.5 w-3.5" />
-            <span>{HDR_PRESET_LABEL[hdrPreset]}</span>
-          </button>
+          {/* Window Controls: Minimize / Maximize / Close */}
+          <div className="flex items-center gap-0.5">
+            <button
+              type="button"
+              onClick={handleMinimize}
+              aria-label="缩小到迷你播放器"
+              title="缩小"
+              className={ICON_BTN}
+            >
+              <Minus className="h-4.5 w-4.5" aria-hidden="true" />
+            </button>
 
-          {/* Stats toggle */}
-          <button
-            type="button"
-            onClick={() => setShowStats((s) => !s)}
-            aria-label="播放统计信息"
-            title="统计信息 (I)"
-            className={`mdn-glass-btn flex h-10 w-10 items-center justify-center rounded-full ${
-              showStats ? '!bg-white/95 !text-[#111]' : ''
-            }`}
-          >
-            <Activity className="h-4 w-4" />
-          </button>
+            <button
+              type="button"
+              onClick={toggleFullscreen}
+              aria-label={isFullscreen ? '还原窗口' : '放大全屏'}
+              title={isFullscreen ? '还原 (F)' : '放大 (F)'}
+              className={ICON_BTN}
+            >
+              {isFullscreen ? (
+                <Minimize2 className="h-4 w-4" aria-hidden="true" />
+              ) : (
+                <Maximize2 className="h-4 w-4" aria-hidden="true" />
+              )}
+            </button>
 
-          {/* Minimize to Dynamic Island */}
-          <button
-            type="button"
-            onClick={() => onMinimize(buildProgress())}
-            aria-label="收起至灵动岛"
-            title="收起至底部灵动岛迷你播放器"
-            className="mdn-glass-btn flex h-10 w-10 items-center justify-center rounded-full"
-          >
-            <PictureInPicture2 className="h-4 w-4" />
-          </button>
-
-          <button
-            type="button"
-            onClick={toggleFullscreen}
-            aria-label={isFullscreen ? '退出全屏' : '进入全屏'}
-            className="mdn-glass-btn flex h-10 w-10 items-center justify-center rounded-full"
-          >
-            {isFullscreen ? (
-              <Minimize2 className="h-4 w-4" aria-hidden="true" />
-            ) : (
-              <Maximize2 className="h-4 w-4" aria-hidden="true" />
-            )}
-          </button>
+            <button
+              type="button"
+              onClick={handleClose}
+              aria-label="关闭播放器"
+              title="关闭 (Esc)"
+              className="relative flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-white/82 transition-colors duration-150 hover:bg-[#E5484D]/85 hover:text-white active:scale-95"
+            >
+              <X className="h-4.5 w-4.5" aria-hidden="true" />
+            </button>
+          </div>
         </div>
       </div>
 
       {/* Stream decode error banner */}
       {streamError && (
-        <div className="relative z-20 mx-auto max-w-md rounded-full border border-amber-300/35 bg-black/75 px-4 py-1.5 text-[12px] text-amber-200 backdrop-blur-md">
+        <div className="relative z-20 mx-auto max-w-md rounded-full bg-black/75 px-4 py-1.5 text-[12px] text-white/80 backdrop-blur-md">
           {streamError}
+        </div>
+      )}
+
+      {/* Auto-next episode countdown & Skip Intro/Outro */}
+      {nextCountdown !== null && nextEpisode && (
+        <div className={`${POPOVER_BASE} fixed bottom-28 right-5 z-30 w-72 p-4 sm:right-8`}>
+          <p className="text-[11.5px] text-white/55">{nextCountdown} 秒后播放下一集</p>
+          <p className="mt-1 truncate text-[14px] font-medium text-white">
+            第 {nextEpisode.number} 集 · {nextEpisode.title}
+          </p>
+          <div className="mt-3 flex items-center gap-2">
+            <button
+              type="button"
+              onClick={() => handleSwitchEpisode(episodeIndex + 1)}
+              className="h-8.5 flex-1 rounded-[10px] bg-white text-[12.5px] font-semibold text-[#111]"
+            >
+              立即播放
+            </button>
+            <button
+              type="button"
+              onClick={() => setNextCountdown(null)}
+              className="h-8.5 rounded-[10px] bg-white/[0.08] px-3.5 text-[12.5px] text-white/80 hover:bg-white/[0.14]"
+            >
+              取消
+            </button>
+          </div>
+        </div>
+      )}
+
+      {(showSkipIntro || showSkipOutro) && activePanel === 'none' && (
+        <div className="fixed bottom-28 right-5 z-20 flex flex-col gap-2 sm:right-8">
+          {showSkipIntro && (
+            <button
+              type="button"
+              onClick={() => {
+                seekTo(95);
+                onNotify?.('已跳过片头');
+              }}
+              className="inline-flex h-9 items-center gap-1.5 rounded-full bg-white/95 px-4 text-[12.5px] font-semibold text-[#111] shadow-lg transition-transform hover:scale-[1.02]"
+            >
+              <span>跳过片头</span>
+              <FastForward className="h-3.5 w-3.5" />
+            </button>
+          )}
+          {showSkipOutro && (
+            <button
+              type="button"
+              onClick={() => handleSwitchEpisode(episodeIndex + 1)}
+              className="inline-flex h-9 items-center gap-1.5 rounded-full bg-white/95 px-4 text-[12.5px] font-semibold text-[#111] shadow-lg transition-transform hover:scale-[1.02]"
+            >
+              <span>下一集</span>
+              <SkipForward className="h-3.5 w-3.5" />
+            </button>
+          )}
         </div>
       )}
 
       {/* Live subtitle overlay */}
       <div
         className={`pointer-events-none relative z-20 mx-auto max-w-3xl px-6 text-center transition-all duration-300 ${
-          controlsVisible ? 'mb-2' : 'mb-10'
+          controlsVisible ? 'mb-3' : 'mb-10'
         }`}
       >
         {activeCue && (
@@ -1178,18 +1191,311 @@ export const TheaterPlayer: React.FC<TheaterPlayerProps> = ({
         )}
       </div>
 
-      {/* Bottom controls console */}
+      {/* Bottom Cinema OSD Console — Single Scrubber + Clean Single-Row Controls */}
       <div
-        className={`relative z-20 bg-gradient-to-t from-black/92 via-black/68 to-transparent px-5 pb-6 pt-10 transition-opacity duration-300 sm:px-8 ${
+        className={`relative z-20 bg-gradient-to-t from-black/88 via-black/48 to-transparent px-5 pb-5 pt-14 transition-opacity duration-300 sm:px-8 ${
           controlsVisible ? 'opacity-100' : 'pointer-events-none opacity-0'
         }`}
       >
-        <div className="mx-auto max-w-5xl space-y-3.5">
-          {/* Scrubber row */}
-          <div className="flex items-center gap-3.5">
-            <span className="mdn-tabular w-14 shrink-0 text-right text-[12px] text-white/80">
-              {formatTimecode(positionSec)}
-            </span>
+        <div className="relative mx-auto max-w-[1380px]">
+          {/* Floating Contextual Popovers anchored cleanly above the right side of the OSD */}
+          {activePanel === 'episodes' && episodes.length > 0 && (
+            <div className={`${POPOVER_BASE} absolute bottom-[92px] right-0 z-40 max-h-[52vh] w-[min(300px,calc(100vw-40px))] overflow-y-auto p-3.5`}>
+              <p className="mb-2 px-1 text-[12px] font-medium text-white/45">选集</p>
+              <div className="space-y-1">
+                {episodes.map((ep, idx) => (
+                  <button
+                    key={ep.id}
+                    type="button"
+                    onClick={() => handleSwitchEpisode(idx)}
+                    className={`flex w-full items-center justify-between rounded-[10px] px-3 py-2 text-left text-[13px] transition-colors ${
+                      idx === episodeIndex
+                        ? 'bg-white font-semibold text-[#111]'
+                        : 'text-white/82 hover:bg-white/[0.08] hover:text-white'
+                    }`}
+                  >
+                    <span className="truncate">
+                      {ep.number}. {ep.title}
+                    </span>
+                    <span className="mdn-tabular ml-2 shrink-0 text-[11px] opacity-55">
+                      {formatTimecode(ep.durationSec)}
+                    </span>
+                  </button>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {activePanel === 'speed' && (
+            <div className={`${POPOVER_BASE} absolute bottom-[92px] right-0 z-40 w-44 p-2 sm:right-20`}>
+              <p className="mb-1.5 px-2.5 pt-1 text-[11.5px] font-medium text-white/45">倍速</p>
+              <div className="space-y-0.5">
+                {SPEEDS.map((s) => (
+                  <button
+                    key={s}
+                    type="button"
+                    onClick={() => {
+                      setSpeed(s);
+                      setActivePanel('none');
+                    }}
+                    className={`mdn-tabular flex w-full items-center justify-between rounded-[8px] px-2.5 py-1.5 text-[13px] transition-colors ${
+                      speed === s
+                        ? 'bg-white font-semibold text-[#111]'
+                        : 'text-white/80 hover:bg-white/[0.08] hover:text-white'
+                    }`}
+                  >
+                    <span>{s === 1 ? '正常' : `${s}x`}</span>
+                    {s !== 1 && speed === s && <span className="text-[11px]">当前</span>}
+                  </button>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {activePanel === 'subtitle' && (
+            <div className={`${POPOVER_BASE} absolute bottom-[92px] right-0 z-40 w-[min(280px,calc(100vw-40px))] space-y-4 p-4 sm:right-12`}>
+              <div>
+                <p className="mb-2 text-[11.5px] font-medium text-white/45">字幕轨道</p>
+                <div className="grid grid-cols-4 gap-1 rounded-[10px] bg-white/[0.06] p-1">
+                  {SUB_MODES.map((m) => (
+                    <button
+                      key={m}
+                      type="button"
+                      onClick={() => setSubtitleMode(m)}
+                      className={`h-7 rounded-[7px] text-[12px] font-medium transition-colors ${
+                        subtitleMode === m
+                          ? 'bg-white text-[#111]'
+                          : 'text-white/70 hover:text-white'
+                      }`}
+                    >
+                      {SUB_MODE_LABEL[m]}
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              <div>
+                <div className="mb-2 flex items-center justify-between text-[11.5px]">
+                  <span className="font-medium text-white/45">时间偏移</span>
+                  <button
+                    type="button"
+                    onClick={() => setSubOffsetSec(0)}
+                    className="mdn-tabular text-white/75 hover:text-white"
+                  >
+                    {subOffsetSec > 0 ? `+${subOffsetSec}s` : `${subOffsetSec}s`}
+                  </button>
+                </div>
+                <div className="grid grid-cols-3 gap-1.5">
+                  <button
+                    type="button"
+                    onClick={() => setSubOffsetSec((v) => Math.max(-10, Number((v - 0.5).toFixed(1))))}
+                    className="h-8 rounded-[8px] bg-white/[0.06] text-[12px] text-white/82 hover:bg-white/[0.12]"
+                  >
+                    -0.5s
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setSubOffsetSec(0)}
+                    className="h-8 rounded-[8px] bg-white/[0.06] text-[12px] text-white/65 hover:bg-white/[0.12] hover:text-white"
+                  >
+                    重置
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setSubOffsetSec((v) => Math.min(10, Number((v + 0.5).toFixed(1))))}
+                    className="h-8 rounded-[8px] bg-white/[0.06] text-[12px] text-white/82 hover:bg-white/[0.12]"
+                  >
+                    +0.5s
+                  </button>
+                </div>
+              </div>
+
+              <button
+                type="button"
+                onClick={() => {
+                  setActivePanel('none');
+                  subInputRef.current?.click();
+                }}
+                className="flex h-9 w-full items-center justify-center gap-1.5 rounded-[10px] bg-white/[0.08] text-[12.5px] font-medium text-white/88 transition-colors hover:bg-white/[0.14]"
+              >
+                <Upload className="h-3.5 w-3.5" />
+                <span className="truncate">
+                  {customSubLabel ? `已挂载 · ${customSubLabel}` : '加载外挂字幕 (.srt/.vtt)'}
+                </span>
+              </button>
+            </div>
+          )}
+
+          {activePanel === 'settings' && (
+            <div className={`${POPOVER_BASE} absolute bottom-[92px] right-0 z-40 w-[min(290px,calc(100vw-40px))] space-y-4 p-4 sm:right-6`}>
+              <div>
+                <p className="mb-2 text-[11.5px] font-medium text-white/45">画面比例</p>
+                <div className="grid grid-cols-4 gap-1 rounded-[10px] bg-white/[0.06] p-1">
+                  {ASPECT_MODES.map((m) => (
+                    <button
+                      key={m}
+                      type="button"
+                      onClick={() => setAspectMode(m)}
+                      className={`h-7 rounded-[7px] text-[12px] font-medium transition-colors ${
+                        aspectMode === m
+                          ? 'bg-white text-[#111]'
+                          : 'text-white/70 hover:text-white'
+                      }`}
+                    >
+                      {ASPECT_LABEL[m]}
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              <div>
+                <p className="mb-2 text-[11.5px] font-medium text-white/45">画质预设</p>
+                <div className="grid grid-cols-2 gap-1.5">
+                  {HDR_PRESETS.map((p) => (
+                    <button
+                      key={p}
+                      type="button"
+                      onClick={() => setHdrPreset(p)}
+                      className={`h-8 rounded-[8px] text-[12px] font-medium transition-colors ${
+                        hdrPreset === p
+                          ? 'bg-white text-[#111]'
+                          : 'bg-white/[0.06] text-white/78 hover:bg-white/[0.12] hover:text-white'
+                      }`}
+                    >
+                      {HDR_PRESET_LABEL[p]}
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              <div className="border-t border-white/[0.06] pt-3.5">
+                <div className="mb-2 flex items-center justify-between text-[11.5px]">
+                  <span className="font-medium text-white/45">A-B 片段循环</span>
+                  {abLoop.a !== null && (
+                    <span className="mdn-tabular text-white/75">
+                      {formatTimecode(abLoop.a)}
+                      {abLoop.b !== null ? ` – ${formatTimecode(abLoop.b)}` : ' → …'}
+                    </span>
+                  )}
+                </div>
+                <button
+                  type="button"
+                  onClick={handleAbLoopCycle}
+                  className={`flex h-9 w-full items-center justify-center gap-1.5 rounded-[10px] text-[12.5px] font-medium transition-colors ${
+                    abLoop.a !== null
+                      ? 'bg-white text-[#111]'
+                      : 'bg-white/[0.08] text-white/85 hover:bg-white/[0.14]'
+                  }`}
+                >
+                  <Repeat className="h-3.5 w-3.5" />
+                  <span>
+                    {abLoop.a === null
+                      ? '设当前位置为 A 点'
+                      : abLoop.b === null
+                        ? '设当前位置为 B 点'
+                        : '取消 A-B 循环'}
+                  </span>
+                </button>
+              </div>
+            </div>
+          )}
+
+          {activePanel === 'danmaku' && (
+            <div className={`${POPOVER_BASE} absolute bottom-[92px] right-0 z-40 w-[min(320px,calc(100vw-40px))] space-y-3 p-3.5 sm:right-10`}>
+              <div className="flex items-center justify-between">
+                <span className="text-[12px] font-medium text-white/60">弹幕</span>
+                <button
+                  type="button"
+                  onClick={() => setDanmakuEnabled((prev) => !prev)}
+                  className={`rounded-full px-2.5 py-0.5 text-[11.5px] font-medium transition-colors ${
+                    danmakuEnabled
+                      ? 'bg-white text-[#111]'
+                      : 'bg-white/[0.08] text-white/65 hover:text-white'
+                  }`}
+                >
+                  {danmakuEnabled ? '已开启' : '已关闭'}
+                </button>
+              </div>
+              <form onSubmit={handleSendDanmaku} className="flex items-center gap-2">
+                <button
+                  type="button"
+                  onClick={() =>
+                    setDanmakuColor((prev) => (prev === '#FFFFFF' ? '#F1D78A' : '#FFFFFF'))
+                  }
+                  aria-label="切换弹幕颜色"
+                  title="切换白 / 暖金"
+                  className="h-5 w-5 shrink-0 rounded-full ring-1 ring-white/35"
+                  style={{ backgroundColor: danmakuColor }}
+                />
+                <input
+                  type="text"
+                  value={danmakuInput}
+                  onChange={(e) => setDanmakuInput(e.target.value)}
+                  placeholder="发一条弹幕…"
+                  maxLength={42}
+                  className="h-9 min-w-0 flex-1 rounded-[10px] border border-white/[0.1] bg-white/[0.06] px-3 text-[12.5px] text-white placeholder:text-white/35 focus:border-white/40 focus:outline-none"
+                />
+                <button
+                  type="submit"
+                  aria-label="发送弹幕"
+                  className="flex h-9 w-9 shrink-0 items-center justify-center rounded-[10px] bg-white text-[#111] transition-transform hover:scale-[1.03]"
+                >
+                  <Send className="h-3.5 w-3.5" />
+                </button>
+              </form>
+            </div>
+          )}
+
+          {/* Row 1: Sleek Full-Width Scrubber with Hover Timecode & A-B Range */}
+          <div
+            ref={scrubRef}
+            onMouseMove={handleScrubMove}
+            onMouseLeave={() => setHoverTime(null)}
+            className="group relative flex h-6 items-center"
+          >
+            {hoverTime && (
+              <span
+                aria-hidden="true"
+                className="mdn-tabular pointer-events-none absolute -top-7 -translate-x-1/2 rounded-[6px] bg-black/82 px-2 py-0.5 text-[11px] font-medium text-white/95 backdrop-blur-md"
+                style={{ left: `${Math.min(96, Math.max(4, hoverTime.pct))}%` }}
+              >
+                {formatTimecode(hoverTime.sec)}
+              </span>
+            )}
+
+            {/* Track background */}
+            <div className="pointer-events-none relative h-[3px] w-full overflow-visible rounded-full bg-white/22 transition-all duration-150 group-hover:h-[5px]">
+              {/* A-B Loop Range Highlight */}
+              {abStartPct !== null && abEndPct !== null && abEndPct > abStartPct && (
+                <div
+                  className="absolute inset-y-0 rounded-full bg-white/40"
+                  style={{ left: `${abStartPct}%`, width: `${abEndPct - abStartPct}%` }}
+                />
+              )}
+              {abStartPct !== null && (
+                <span
+                  className="absolute -top-1 h-3 w-[2px] rounded-full bg-white"
+                  style={{ left: `${abStartPct}%` }}
+                />
+              )}
+              {abEndPct !== null && (
+                <span
+                  className="absolute -top-1 h-3 w-[2px] rounded-full bg-white"
+                  style={{ left: `${abEndPct}%` }}
+                />
+              )}
+              {/* Played Fill */}
+              <div
+                className="h-full rounded-full bg-white"
+                style={{ width: `${pct}%` }}
+              />
+              {/* Crisp Scrub Thumb (visible on hover) */}
+              <span
+                className="absolute top-1/2 h-3.5 w-3.5 -translate-x-1/2 -translate-y-1/2 scale-0 rounded-full bg-white shadow-[0_2px_8px_rgba(0,0,0,0.55)] transition-transform duration-150 group-hover:scale-100"
+                style={{ left: `${pct}%` }}
+              />
+            </div>
+
             <input
               type="range"
               aria-label="播放进度"
@@ -1198,21 +1504,14 @@ export const TheaterPlayer: React.FC<TheaterPlayerProps> = ({
               step={1}
               value={Math.min(positionSec, durationSec)}
               onChange={(e) => seekTo(Number(e.target.value))}
-              className="mdn-range h-4 w-full"
-              style={{
-                background: `linear-gradient(90deg, var(--mdn-gold) ${pct}%, rgba(255,255,255,0.22) ${pct}%)`,
-                backgroundSize: '100% 4px',
-                backgroundRepeat: 'no-repeat',
-                backgroundPosition: 'center',
-              }}
+              className="absolute inset-0 h-full w-full cursor-pointer opacity-0"
             />
-            <span className="mdn-tabular w-14 shrink-0 text-[12px] text-white/55">
-              {formatTimecode(durationSec)}
-            </span>
           </div>
 
-          <div className="flex flex-wrap items-center justify-between gap-3">
-            <div className="flex items-center gap-2 sm:gap-2.5">
+          {/* Row 2: Perfectly Balanced Single-Row Transport & Utility Controls */}
+          <div className="mt-1.5 flex items-center justify-between gap-2">
+            {/* Left: Transport + Time + Volume */}
+            <div className="flex min-w-0 items-center gap-0.5 sm:gap-1.5">
               <button
                 type="button"
                 onClick={() => {
@@ -1223,12 +1522,12 @@ export const TheaterPlayer: React.FC<TheaterPlayerProps> = ({
                   });
                 }}
                 aria-label={isPlaying ? '暂停' : '播放'}
-                className="flex h-11 w-11 items-center justify-center rounded-full bg-white/95 text-[#111] shadow-[0_6px_18px_rgba(0,0,0,0.4)] transition-transform hover:scale-105 active:scale-95"
+                className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-white transition-colors hover:bg-white/[0.12] active:scale-95"
               >
                 {isPlaying ? (
-                  <Pause className="h-4.5 w-4.5 fill-current" />
+                  <Pause className="h-5 w-5 fill-current" />
                 ) : (
-                  <Play className="ml-0.5 h-4.5 w-4.5 fill-current" />
+                  <Play className="ml-0.5 h-5 w-5 fill-current" />
                 )}
               </button>
 
@@ -1236,7 +1535,8 @@ export const TheaterPlayer: React.FC<TheaterPlayerProps> = ({
                 type="button"
                 onClick={() => seekBy(-10)}
                 aria-label="快退 10 秒"
-                className="mdn-glass-btn flex h-9 w-9 items-center justify-center rounded-full"
+                title="快退 10 秒 (←)"
+                className="hidden h-9 w-9 shrink-0 items-center justify-center rounded-full text-white/80 transition-colors hover:bg-white/[0.12] hover:text-white active:scale-95 sm:flex"
               >
                 <RotateCcw className="h-4 w-4" />
               </button>
@@ -1244,204 +1544,160 @@ export const TheaterPlayer: React.FC<TheaterPlayerProps> = ({
                 type="button"
                 onClick={() => seekBy(10)}
                 aria-label="快进 10 秒"
-                className="mdn-glass-btn flex h-9 w-9 items-center justify-center rounded-full"
+                title="快进 10 秒 (→)"
+                className="hidden h-9 w-9 shrink-0 items-center justify-center rounded-full text-white/80 transition-colors hover:bg-white/[0.12] hover:text-white active:scale-95 sm:flex"
               >
                 <RotateCw className="h-4 w-4" />
               </button>
 
               {episodes.length > 1 && (
-                <div className="ml-1 flex items-center gap-1.5">
+                <>
                   <button
                     type="button"
                     disabled={episodeIndex <= 0}
                     onClick={() => handleSwitchEpisode(episodeIndex - 1)}
                     aria-label="上一集"
-                    className="mdn-glass-btn flex h-9 w-9 items-center justify-center rounded-full disabled:opacity-35"
+                    className={ICON_BTN}
                   >
-                    <SkipBack className="h-3.5 w-3.5" />
+                    <SkipBack className="h-4 w-4" />
                   </button>
                   <button
                     type="button"
                     disabled={episodeIndex >= episodes.length - 1}
                     onClick={() => handleSwitchEpisode(episodeIndex + 1)}
                     aria-label="下一集"
-                    className="mdn-glass-btn flex h-9 w-9 items-center justify-center rounded-full disabled:opacity-35"
+                    className={ICON_BTN}
                   >
-                    <SkipForward className="h-3.5 w-3.5" />
+                    <SkipForward className="h-4 w-4" />
                   </button>
-                  <button
-                    type="button"
-                    onClick={() => setShowEpDrawer((v) => !v)}
-                    aria-label="选集列表"
-                    className={`mdn-glass-btn flex h-9 w-9 items-center justify-center rounded-full ${
-                      showEpDrawer ? '!bg-white/95 !text-[#111]' : ''
-                    }`}
-                  >
-                    <ListVideo className="h-4 w-4" />
-                  </button>
-                </div>
+                </>
               )}
 
-              <div className="ml-2 hidden items-center gap-2 md:flex">
+              {/* Volume cluster */}
+              <div className="group/vol ml-0.5 hidden items-center md:flex">
                 <button
                   type="button"
                   onClick={() => setMuted((prev) => !prev)}
                   aria-label={muted ? '取消静音' : '静音'}
-                  className="flex h-8 w-8 items-center justify-center rounded-full text-white/80 hover:text-white"
+                  className={ICON_BTN}
                 >
                   {muted || volume === 0 ? (
-                    <VolumeX className="h-4 w-4" />
+                    <VolumeX className="h-4.5 w-4.5" />
                   ) : (
-                    <Volume2 className="h-4 w-4" />
+                    <Volume2 className="h-4.5 w-4.5" />
                   )}
                 </button>
-                <input
-                  type="range"
-                  aria-label="音量"
-                  min={0}
-                  max={1}
-                  step={0.02}
-                  value={muted ? 0 : volume}
-                  onChange={(e) => {
-                    const val = Number(e.target.value);
-                    setVolume(val);
-                    if (val > 0 && muted) setMuted(false);
-                  }}
-                  className="mdn-range h-4 w-20"
-                  style={{
-                    background: `linear-gradient(90deg, #FFFFFF ${volumePct}%, rgba(255,255,255,0.25) ${volumePct}%)`,
-                    backgroundSize: '100% 3px',
-                    backgroundRepeat: 'no-repeat',
-                    backgroundPosition: 'center',
-                  }}
-                />
+                <div className="flex w-0 items-center overflow-hidden opacity-0 transition-all duration-200 group-hover/vol:ml-1 group-hover/vol:w-20 group-hover/vol:opacity-100 focus-within:ml-1 focus-within:w-20 focus-within:opacity-100">
+                  <input
+                    type="range"
+                    aria-label="音量"
+                    min={0}
+                    max={1}
+                    step={0.02}
+                    value={muted ? 0 : volume}
+                    onChange={(e) => {
+                      const val = Number(e.target.value);
+                      setVolume(val);
+                      if (val > 0 && muted) setMuted(false);
+                    }}
+                    className="h-3 w-20 cursor-pointer appearance-none bg-transparent accent-white"
+                    style={{
+                      background: `linear-gradient(90deg, #FFFFFF ${volumePct}%, rgba(255,255,255,0.28) ${volumePct}%)`,
+                      backgroundSize: '100% 3px',
+                      backgroundRepeat: 'no-repeat',
+                      backgroundPosition: 'center',
+                    }}
+                  />
+                </div>
               </div>
+
+              {/* Clean inline timecode */}
+              <span className="mdn-tabular ml-2 shrink-0 text-[12px] text-white/82">
+                {formatTimecode(positionSec)}
+                <span className="mx-1 text-white/35">/</span>
+                <span className="text-white/50">{formatTimecode(durationSec)}</span>
+              </span>
             </div>
 
-            <div className="flex flex-wrap items-center gap-2">
-              <form
-                onSubmit={handleSendDanmaku}
-                className="flex items-center gap-1.5 rounded-full border border-[var(--mdn-border-2)] bg-black/50 py-1 pl-3 pr-1 backdrop-blur-md"
-              >
+            {/* Right: Compact Popover Triggers + Fullscreen */}
+            <div className="flex shrink-0 items-center gap-0.5 sm:gap-1">
+              {episodes.length > 0 && (
                 <button
                   type="button"
-                  onClick={() =>
-                    setDanmakuColor((prev) => (prev === '#FFFFFF' ? '#F1D78A' : '#FFFFFF'))
-                  }
-                  aria-label={danmakuColor === '#F1D78A' ? '切换为白色弹幕' : '切换为金色弹幕'}
-                  className="h-3.5 w-3.5 shrink-0 rounded-full border border-white/40"
-                  style={{ backgroundColor: danmakuColor }}
-                />
-                <input
-                  type="text"
-                  value={danmakuInput}
-                  onChange={(e) => setDanmakuInput(e.target.value)}
-                  placeholder="发一条弹幕…"
-                  maxLength={42}
-                  className="w-28 bg-transparent text-[12.5px] text-white placeholder:text-white/45 focus:outline-none sm:w-36"
-                />
-                <button
-                  type="submit"
-                  aria-label="发送弹幕"
-                  className="flex h-7 w-7 items-center justify-center rounded-full bg-[var(--mdn-gold)] text-[#111]"
+                  onClick={() => togglePanel('episodes')}
+                  aria-label="选集"
+                  title="选集"
+                  className={`${ICON_BTN} ${activePanel === 'episodes' ? 'bg-white text-[#111] hover:bg-white hover:text-[#111]' : ''}`}
                 >
-                  <Send className="h-3 w-3" />
+                  <ListVideo className="h-4.5 w-4.5" />
                 </button>
-              </form>
-
-              <button
-                type="button"
-                onClick={() => setDanmakuEnabled((prev) => !prev)}
-                aria-pressed={danmakuEnabled}
-                className={`mdn-glass-btn inline-flex min-h-[38px] items-center gap-1.5 rounded-full px-3.5 text-[12.5px] font-medium ${
-                  danmakuEnabled ? '!border-[var(--mdn-gold)]/55 !text-[var(--mdn-gold-light)]' : ''
-                }`}
-              >
-                <MessageSquareText className="h-3.5 w-3.5" />
-                <span>{danmakuEnabled ? '弹幕开' : '弹幕关'}</span>
-              </button>
-
-              <button
-                type="button"
-                onClick={() => {
-                  if (abLoop.a === null) {
-                    setAbLoop({ a: positionSec, b: null });
-                    onNotify?.(`已设 A 点：${formatTimecode(positionSec)}`);
-                  } else if (abLoop.b === null) {
-                    if (positionSec <= abLoop.a + 1) {
-                      onNotify?.('B 点需晚于 A 点至少 1 秒');
-                    } else {
-                      setAbLoop({ a: abLoop.a, b: positionSec });
-                      onNotify?.(`已开启 A-B 循环（${formatTimecode(abLoop.a)} - ${formatTimecode(positionSec)}）`);
-                    }
-                  } else {
-                    setAbLoop({ a: null, b: null });
-                    onNotify?.('已取消 A-B 循环');
-                  }
-                }}
-                title="A-B 片段循环"
-                className={`mdn-glass-btn inline-flex min-h-[38px] items-center gap-1.5 rounded-full px-3 text-[12px] font-medium ${
-                  abLoop.a !== null ? '!border-[var(--mdn-gold)]/55 !text-[var(--mdn-gold-light)]' : ''
-                }`}
-              >
-                <Repeat className="h-3.5 w-3.5" />
-                <span>
-                  {abLoop.a === null ? 'A-B' : abLoop.b === null ? '设 B' : '清 A-B'}
-                </span>
-              </button>
-
-              {subtitleMode !== 'off' && (
-                <div className="mdn-glass hidden h-[38px] items-center rounded-full px-1 text-[11.5px] sm:inline-flex">
-                  <button
-                    type="button"
-                    onClick={() => setSubOffsetSec((v) => Math.max(-10, Number((v - 0.5).toFixed(1))))}
-                    aria-label="字幕提前 0.5 秒"
-                    className="px-2 text-white/75 hover:text-white"
-                  >
-                    -0.5
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setSubOffsetSec(0)}
-                    title="点击重置字幕时间偏移"
-                    className="mdn-tabular px-1 font-medium text-[var(--mdn-gold-light)]"
-                  >
-                    {subOffsetSec > 0 ? `+${subOffsetSec}s` : `${subOffsetSec}s`}
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setSubOffsetSec((v) => Math.min(10, Number((v + 0.5).toFixed(1))))}
-                    aria-label="字幕延后 0.5 秒"
-                    className="px-2 text-white/75 hover:text-white"
-                  >
-                    +0.5
-                  </button>
-                </div>
               )}
 
               <button
                 type="button"
-                onClick={() => {
-                  const next = SUB_MODES[(SUB_MODES.indexOf(subtitleMode) + 1) % SUB_MODES.length];
-                  if (next) setSubtitleMode(next);
-                }}
-                className="mdn-glass-btn inline-flex min-h-[38px] items-center gap-1.5 rounded-full px-3.5 text-[12.5px] font-medium"
+                onClick={() => togglePanel('danmaku')}
+                aria-label="弹幕"
+                title="弹幕"
+                className={`${ICON_BTN} ${activePanel === 'danmaku' ? 'bg-white text-[#111] hover:bg-white hover:text-[#111]' : ''}`}
               >
-                <Subtitles className="h-3.5 w-3.5" />
-                <span>{SUB_MODE_LABEL[subtitleMode]}</span>
+                <MessageSquareText className="h-4.5 w-4.5" />
+                {danmakuEnabled && activePanel !== 'danmaku' && (
+                  <span className="absolute right-1.5 top-1.5 h-1.5 w-1.5 rounded-full bg-white" />
+                )}
               </button>
 
               <button
                 type="button"
-                onClick={() => subInputRef.current?.click()}
-                title="加载本地 .srt / .vtt 外挂字幕"
-                aria-label="挂载外挂字幕"
-                className={`mdn-glass-btn inline-flex min-h-[38px] items-center gap-1.5 rounded-full px-3 text-[12px] font-medium ${
-                  customSubLabel ? '!border-[var(--mdn-gold)]/55 !text-[var(--mdn-gold-light)]' : ''
+                onClick={() => togglePanel('speed')}
+                aria-label="倍速"
+                title="倍速"
+                className={`mdn-tabular flex h-9 shrink-0 items-center justify-center rounded-full px-2.5 text-[12.5px] font-medium transition-colors ${
+                  activePanel === 'speed'
+                    ? 'bg-white text-[#111]'
+                    : 'text-white/85 hover:bg-white/[0.12] hover:text-white'
                 }`}
               >
-                <Upload className="h-3.5 w-3.5" />
-                <span className="hidden sm:inline">{customSubLabel ? '已挂字幕' : '外挂字幕'}</span>
+                {speed}x
+              </button>
+
+              <button
+                type="button"
+                onClick={() => togglePanel('subtitle')}
+                aria-label="字幕"
+                title="字幕"
+                className={`${ICON_BTN} ${activePanel === 'subtitle' ? 'bg-white text-[#111] hover:bg-white hover:text-[#111]' : ''}`}
+              >
+                <Subtitles className="h-4.5 w-4.5" />
+                {hasSubActive && activePanel !== 'subtitle' && (
+                  <span className="absolute right-1.5 top-1.5 h-1.5 w-1.5 rounded-full bg-white" />
+                )}
+              </button>
+
+              <button
+                type="button"
+                onClick={() => togglePanel('settings')}
+                aria-label="画面与播放设置"
+                title="画面与播放设置"
+                className={`${ICON_BTN} ${activePanel === 'settings' ? 'bg-white text-[#111] hover:bg-white hover:text-[#111]' : ''}`}
+              >
+                <SlidersHorizontal className="h-4.5 w-4.5" />
+                {hasAdvancedActive && activePanel !== 'settings' && (
+                  <span className="absolute right-1.5 top-1.5 h-1.5 w-1.5 rounded-full bg-white" />
+                )}
+              </button>
+
+              <button
+                type="button"
+                onClick={toggleFullscreen}
+                aria-label={isFullscreen ? '退出全屏' : '进入全屏'}
+                title="全屏 (F)"
+                className={ICON_BTN}
+              >
+                {isFullscreen ? (
+                  <Minimize2 className="h-4.5 w-4.5" aria-hidden="true" />
+                ) : (
+                  <Maximize2 className="h-4.5 w-4.5" aria-hidden="true" />
+                )}
               </button>
             </div>
           </div>

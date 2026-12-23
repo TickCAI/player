@@ -7,11 +7,15 @@ import {
   Crown,
   Eye,
   EyeOff,
+  Maximize2,
+  Minimize2,
+  Minus,
   PlayCircle,
   Plus,
   Server,
   Settings,
   User,
+  X,
 } from 'lucide-react';
 import { LucianBellMenu } from './lucian/LucianBellMenu';
 import { LucianCommandK } from './lucian/LucianCommandK';
@@ -53,6 +57,10 @@ interface TopBarProps {
   totalWatchMinutes: number;
   favoriteCount: number;
   scrolled: boolean;
+  isFullscreen?: boolean;
+  onMinimizeWindow?: () => void;
+  onToggleFullscreenWindow?: () => void;
+  onCloseWindow?: () => void;
 }
 
 const CENTER_NAV: Array<{ id: AppPage; label: string }> = [
@@ -88,6 +96,10 @@ export const TopBar: React.FC<TopBarProps> = ({
   totalWatchMinutes,
   favoriteCount,
   scrolled,
+  isFullscreen = false,
+  onMinimizeWindow,
+  onToggleFullscreenWindow,
+  onCloseWindow,
 }) => {
   const [openMenu, setOpenMenu] = useState<'none' | 'source' | 'view' | 'bell' | 'user'>('none');
   const containerRef = useRef<HTMLDivElement>(null);
@@ -434,6 +446,56 @@ export const TopBar: React.FC<TopBarProps> = ({
             />
           )}
         </button>
+
+        {/* Window Controls: Minimize / Maximize / Close */}
+        {(onMinimizeWindow || onToggleFullscreenWindow || onCloseWindow) && (
+          <div className="hidden items-center sm:flex">
+            <span aria-hidden="true" className="mx-1 h-4 w-px bg-white/15" />
+            <div
+              role="group"
+              aria-label="窗口控制"
+              className="mdn-glass flex h-[40px] items-center gap-0.5 rounded-full p-1"
+            >
+              {onMinimizeWindow && (
+                <button
+                  type="button"
+                  onClick={onMinimizeWindow}
+                  title="缩小"
+                  aria-label="缩小窗口"
+                  className="flex h-[32px] w-[32px] items-center justify-center rounded-full text-white/82 transition-colors hover:bg-white/[0.14] hover:text-white active:scale-95"
+                >
+                  <Minus className="h-[15px] w-[15px]" aria-hidden="true" />
+                </button>
+              )}
+              {onToggleFullscreenWindow && (
+                <button
+                  type="button"
+                  onClick={onToggleFullscreenWindow}
+                  title={isFullscreen ? '还原' : '放大'}
+                  aria-label={isFullscreen ? '还原窗口' : '放大窗口'}
+                  className="flex h-[32px] w-[32px] items-center justify-center rounded-full text-white/82 transition-colors hover:bg-white/[0.14] hover:text-white active:scale-95"
+                >
+                  {isFullscreen ? (
+                    <Minimize2 className="h-[14px] w-[14px]" aria-hidden="true" />
+                  ) : (
+                    <Maximize2 className="h-[14px] w-[14px]" aria-hidden="true" />
+                  )}
+                </button>
+              )}
+              {onCloseWindow && (
+                <button
+                  type="button"
+                  onClick={onCloseWindow}
+                  title="关闭"
+                  aria-label="关闭窗口"
+                  className="flex h-[32px] w-[32px] items-center justify-center rounded-full text-white/82 transition-colors hover:bg-[#E5484D]/85 hover:text-white active:scale-95"
+                >
+                  <X className="h-[15px] w-[15px]" aria-hidden="true" />
+                </button>
+              )}
+            </div>
+          </div>
+        )}
 
         {/* Notifications handled by LucianBellMenu (#074) */}
 
